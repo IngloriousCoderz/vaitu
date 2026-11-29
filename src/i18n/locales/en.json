@@ -154,7 +154,8 @@
     "noCountries": "No countries found",
     "noRegions": "No regions found",
     "addValue": "Add \"{{term}}\"",
-    "searchOrAddRegion": "Search or add a region"
+    "searchOrAddRegion": "Search or add a region",
+    "typePlace": "Type a venue, a town or an address"
   },
   "pwa": {
     "updateReady": "New version available",
@@ -367,7 +368,6 @@
     "newTitle": "New job",
     "editTitle": "Edit job",
     "titleExample": "E.g. Sundance Beats",
-    "locationExample": "Venue Name",
     "regionExample": "E.g. Tuscany",
     "saveChanges": "Save changes",
     "saveJob": "Save job",
@@ -392,9 +392,10 @@
     "galleryHint": "Mini gallery on the job page. Up to {{count}}.",
     "addGalleryPhotos": "Add photos",
     "jobTitleExample": "E.g. Deep clean, two-bedroom apartment",
-    "propertyLocationExample": "Neighborhood or town, not the street address",
     "voiceWaitHint": "This can take a little while. You can wait here, or fill in the details yourself.",
-    "fillMyself": "I'll fill it in myself"
+    "fillMyself": "I'll fill it in myself",
+    "placeSearch": "Search for a venue or address",
+    "placeHint": "Only you and the colleague you select see the exact address"
   },
   "ranks": {
     "title": "Ranks",
@@ -557,7 +558,8 @@
       "assistant": "The poster pays"
     },
     "fee": "Fee to the poster",
-    "shortlist": "Shortlist places"
+    "shortlist": "Shortlist places",
+    "address": "Address"
   },
   "card": {
     "applied": "✓ Applied"

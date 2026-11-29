@@ -19,6 +19,7 @@ import { canonicalRegion } from "../data/regions/resolve.js"
 import { currentLocale, t } from "../i18n/index.js"
 import {
   firstError,
+  normalizeAddress,
   normalizeJob,
   normalizePay,
   validateJob,
@@ -148,6 +149,7 @@ export async function fetchJobDetail(id) {
     job: {
       ...view,
       pay: session ? await fetchJobPay(id) : null,
+      address: session ? await fetchJobAddress(id) : null,
       applicationStatus: session
         ? await fetchMyApplicationStatus(id, session.user.id)
         : null,
@@ -232,6 +234,30 @@ async function fetchJobPay(job_id) {
     .maybeSingle()
   if (error) throw error
   return data
+}
+
+const ADDRESS_COLUMNS =
+  "label, street, house_number, postcode, lat, lng, place_ref"
+
+// Only the poster and the colleague they selected can read it: anyone else
+// gets null.
+async function fetchJobAddress(job_id) {
+  const { data, error } = await supabase
+    .from("job_addresses")
+    .select("label")
+    .eq("job_id", job_id)
+    .maybeSingle()
+  if (error) throw error
+  return data?.label ?? null
+}
+
+// A place the poster typed in has no exact address: an older one goes.
+async function saveAddress(job_id, address) {
+  const row = normalizeAddress(address)
+  const { error } = row
+    ? await supabase.from("job_addresses").upsert({ job_id, ...row })
+    : await supabase.from("job_addresses").delete().eq("job_id", job_id)
+  if (error) throw error
 }
 
 async function savePay(job_id, pay, seeking) {
@@ -369,6 +395,7 @@ export async function createJob(payload) {
     .single()
   if (error) throw error
   await savePay(data.id, payload.pay, row.seeking)
+  await saveAddress(data.id, payload.address)
   return true
 }
 
@@ -380,7 +407,7 @@ export async function fetchJobForEdit(job_id) {
   const { data, error } = await supabase
     .from("jobs")
     .select(
-      "id, setting, profession, seeking, title, location, country, region, job_date, application_deadline, max_applicants, image_urls, details, description, job_pay(kind, amount_min, amount_max, currency, fee_kind, fee_amount)",
+      `id, setting, profession, seeking, title, location, city, country, region, job_date, application_deadline, max_applicants, image_urls, details, description, job_pay(${PAY_COLUMNS}), job_addresses(${ADDRESS_COLUMNS})`,
     )
     .eq("id", job_id)
     .eq("poster_id", user.id)
@@ -397,6 +424,7 @@ export async function updateJob(job_id, payload) {
     .eq("id", job_id)
   if (error) throw error
   if (payload.pay) await savePay(job_id, payload.pay, row.seeking)
+  if ("address" in payload) await saveAddress(job_id, payload.address)
   return true
 }
 

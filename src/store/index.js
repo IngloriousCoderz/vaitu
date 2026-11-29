@@ -19,6 +19,7 @@ import { Shell } from "../app/shell.js"
 import { AnalyticsConsent } from "../common/analytics-consent/index.js"
 import { LanguageSelect } from "../common/language-select/index.js"
 import { Notifications } from "../common/notifications/index.js"
+import { PlaceSearch } from "../common/place-search/index.js"
 import { PushPrompt } from "../common/push-prompt/index.js"
 import { Safety } from "../common/safety/index.js"
 import { Session } from "../common/session/index.js"
@@ -77,6 +78,7 @@ export const store = createStore({
     JobCreate,
     CoverCropper,
     TranslatedCombobox,
+    PlaceSearch,
     LanguageSelect,
     PwaUpdate: createPwaUpdate(),
     // Only release builds carry a release: a development build must not

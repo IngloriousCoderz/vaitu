@@ -44,6 +44,18 @@ export const entities = {
     label: "fields.region",
     isRequired: true,
   }),
+  placeCreate: {
+    type: "PlaceSearch",
+    isFullWidth: true,
+    isClearable: true,
+    isCreatable: true,
+    isRequired: true,
+    label: "fields.location",
+    placeholder: "create.placeSearch",
+    hint: "create.placeHint",
+    noOptionsMessage: "combobox.typePlace",
+    changeEvent: "#jobCreate:placeSelect",
+  },
   settingCreate: {
     type: "TranslatedCombobox",
     isSearchable: true,

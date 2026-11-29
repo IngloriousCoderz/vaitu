@@ -64,10 +64,6 @@ export const settings = Object.entries(settingSpecs).map(([id, spec]) => ({
   get titlePlaceholder() {
     return spec.isHome ? t("create.jobTitleExample") : null
   },
-  // Jobs are public, and this is someone's home.
-  get locationPlaceholder() {
-    return spec.isHome ? t("create.propertyLocationExample") : null
-  },
 }))
 
 function textField(field) {

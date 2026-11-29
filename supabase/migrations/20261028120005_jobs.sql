@@ -14,7 +14,10 @@ create table public.jobs (
   seeking text not null default 'substitute'
     check (seeking in ('substitute', 'assistant')),
   title text not null,
+  -- What anyone may read of where the job is: a venue with its town, a home
+  -- only by its town. The exact address is in job_addresses.
   location text not null,
+  city text check (char_length(city) <= 200),
   country text not null,
   region text not null,
   job_date date not null,
@@ -125,6 +128,7 @@ grant update (
   seeking,
   title,
   location,
+  city,
   country,
   region,
   job_date,

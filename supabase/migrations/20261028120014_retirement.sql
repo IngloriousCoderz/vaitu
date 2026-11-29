@@ -21,6 +21,7 @@ begin
 
   delete from public.notifications where job_id = p_job_id;
   delete from public.job_pay where job_id = p_job_id;
+  delete from public.job_addresses where job_id = p_job_id;
 
   select title into v_title from public.jobs where id = p_job_id;
 
@@ -42,6 +43,7 @@ begin
   set deleted_at = now(),
       title = '',
       location = '',
+      city = null,
       details = '{}'::jsonb,
       description = null,
       image_urls = '{}'

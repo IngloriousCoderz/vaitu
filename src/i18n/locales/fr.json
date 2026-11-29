@@ -156,7 +156,8 @@
     "noCountries": "Aucun pays trouvé",
     "noRegions": "Aucune région trouvée",
     "addValue": "Ajouter « {{term}} »",
-    "searchOrAddRegion": "Chercher ou ajouter une région"
+    "searchOrAddRegion": "Chercher ou ajouter une région",
+    "typePlace": "Saisissez un lieu, une commune ou une adresse"
   },
   "pwa": {
     "updateReady": "Nouvelle version disponible",
@@ -374,7 +375,6 @@
     "newTitle": "Nouvelle mission",
     "editTitle": "Modifier la mission",
     "titleExample": "Ex. Sundance Beats",
-    "locationExample": "Nom du lieu",
     "regionExample": "Ex. Toscane",
     "saveChanges": "Enregistrer les modifications",
     "saveJob": "Enregistrer la mission",
@@ -399,9 +399,10 @@
     "galleryHint": "Mini galerie sur la page de la mission. Jusqu'à {{count}}.",
     "addGalleryPhotos": "Ajouter des photos",
     "jobTitleExample": "Ex. Grand ménage, appartement deux pièces",
-    "propertyLocationExample": "Quartier ou commune, pas la rue",
     "voiceWaitHint": "Cela peut prendre un moment. Vous pouvez patienter ici ou remplir les champs vous-même.",
-    "fillMyself": "Je le remplis moi-même"
+    "fillMyself": "Je le remplis moi-même",
+    "placeSearch": "Chercher un lieu ou une adresse",
+    "placeHint": "Seuls vous et le collègue que vous sélectionnez voyez l'adresse exacte"
   },
   "ranks": {
     "title": "Niveaux",
@@ -565,7 +566,8 @@
       "assistant": "L'annonceur paie"
     },
     "fee": "Commission pour l'annonceur",
-    "shortlist": "Places dans la sélection"
+    "shortlist": "Places dans la sélection",
+    "address": "Adresse"
   },
   "card": {
     "applied": "✓ Candidaté"

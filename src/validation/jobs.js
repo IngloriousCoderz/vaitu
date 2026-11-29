@@ -46,6 +46,7 @@ export function normalizeJob(payload = {}) {
     seeking: payload.seeking ?? DEFAULT_SEEKING,
     title: payload.title?.trim(),
     location: payload.location?.trim(),
+    city: payload.city?.trim() || null,
     country: payload.country?.trim(),
     region: canonicalRegion(payload.region),
     job_date: payload.job_date,
@@ -56,6 +57,26 @@ export function normalizeJob(payload = {}) {
     ...("image_urls" in payload && {
       image_urls: [...(payload.image_urls ?? [])],
     }),
+  }
+}
+
+/**
+ * What gets written to job_addresses, or null when there is no exact address,
+ * such as a place the poster typed in.
+ * @param {Record<string, any> | null} [address]
+ */
+export function normalizeAddress(address) {
+  const label = address?.label?.trim()
+  if (!label) return null
+  const hasPoint = Number.isFinite(address.lat) && Number.isFinite(address.lng)
+  return {
+    label,
+    street: address.street?.trim() || null,
+    house_number: address.house_number?.trim() || null,
+    postcode: address.postcode?.trim() || null,
+    lat: hasPoint ? address.lat : null,
+    lng: hasPoint ? address.lng : null,
+    place_ref: address.place_ref?.trim() || null,
   }
 }
 

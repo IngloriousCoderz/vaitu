@@ -10,7 +10,8 @@ import styles from "./style.module.css"
 
 /**
  * Everything a colleague needs to decide on a job, as label and value pairs.
- * Pay only when it was loaded: visitors never see it.
+ * Pay and the exact address only when they were loaded: visitors never see
+ * them.
  * @param {Record<string, any>} job - A job view model (see toViewModel).
  */
 export function jobFacts(job) {
@@ -31,6 +32,8 @@ export function jobFacts(job) {
         : []
     }),
     [t("facts.place"), place(job)],
+    // Loaded only for the poster and the colleague they selected.
+    [t("facts.address"), job.address],
     [t("facts.jobDate"), formatDay(job.job_date)],
     [t("facts.deadline"), formatInstant(job.application_deadline)],
     ...(job.pay !== undefined && job.pay !== null

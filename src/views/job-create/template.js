@@ -116,16 +116,7 @@ export const template = {
               onField,
             }),
           )}
-          ${this.renderTextField({
-            label: t("fields.location"),
-            field: "location",
-            value: getFieldValue(entity, "location", ""),
-            placeholder:
-              setting.locationPlaceholder ?? t("create.locationExample"),
-            error: t(getFieldError(entity, "location")),
-            isRequired: true,
-            onField,
-          })}
+          <div class=${styles.field}>${api.render("placeCreate")}</div>
           <div class=${styles.field}>${api.render("countryCreate")}</div>
           ${when(
             country === ITALY,

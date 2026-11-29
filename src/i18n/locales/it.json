@@ -156,7 +156,8 @@
     "noCountries": "Nessun paese trovato",
     "noRegions": "Nessuna regione trovata",
     "addValue": "Aggiungi \"{{term}}\"",
-    "searchOrAddRegion": "Cerca o aggiungi una regione"
+    "searchOrAddRegion": "Cerca o aggiungi una regione",
+    "typePlace": "Scrivi una location, un paese o un indirizzo"
   },
   "pwa": {
     "updateReady": "Nuova versione disponibile",
@@ -374,7 +375,6 @@
     "newTitle": "Nuovo lavoro",
     "editTitle": "Modifica lavoro",
     "titleExample": "Es. Sundance Beats",
-    "locationExample": "Nome della location",
     "regionExample": "Es. Toscana",
     "saveChanges": "Salva modifiche",
     "saveJob": "Salva lavoro",
@@ -399,9 +399,10 @@
     "galleryHint": "Mini galleria nella pagina del lavoro. Fino a {{count}}.",
     "addGalleryPhotos": "Aggiungi foto",
     "jobTitleExample": "Es. Pulizia a fondo, bilocale",
-    "propertyLocationExample": "Quartiere o paese, non la via",
     "voiceWaitHint": "Può volerci un po'. Puoi aspettare qui oppure compilare i campi da solo.",
-    "fillMyself": "Lo compilo io"
+    "fillMyself": "Lo compilo io",
+    "placeSearch": "Cerca una location o un indirizzo",
+    "placeHint": "L'indirizzo esatto lo vedete solo tu e il collega che selezioni"
   },
   "ranks": {
     "title": "Livelli",
@@ -565,7 +566,8 @@
       "assistant": "L'inserzionista paga"
     },
     "fee": "Commissione all'inserzionista",
-    "shortlist": "Posti in shortlist"
+    "shortlist": "Posti in shortlist",
+    "address": "Indirizzo"
   },
   "card": {
     "applied": "✓ Candidato"

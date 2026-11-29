@@ -1,7 +1,13 @@
 import { describe, expect, it } from "vitest"
 
 import { t } from "../i18n/index.js"
-import { firstError, normalizeJob, normalizePay, validateJob } from "./jobs.js"
+import {
+  firstError,
+  normalizeAddress,
+  normalizeJob,
+  normalizePay,
+  validateJob,
+} from "./jobs.js"
 
 const validWedding = {
   setting: "wedding",
@@ -28,6 +34,27 @@ const validApartment = {
   title: "Deep clean",
   details: {},
 }
+
+describe("normalizeAddress", () => {
+  it("writes no address without a label", () => {
+    expect(normalizeAddress(null)).toBeNull()
+    expect(normalizeAddress({ label: "  ", street: "Via Roma" })).toBeNull()
+  })
+
+  it("trims it, and keeps a point only whole", () => {
+    expect(
+      normalizeAddress({ label: " Via Roma 10 ", street: " ", lat: 43.7 }),
+    ).toEqual({
+      label: "Via Roma 10",
+      street: null,
+      house_number: null,
+      postcode: null,
+      lat: null,
+      lng: null,
+      place_ref: null,
+    })
+  })
+})
 
 describe("normalizeJob", () => {
   it("trims the text fields", () => {

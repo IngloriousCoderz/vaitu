@@ -26,6 +26,7 @@ const PRIVATE_TABLES = [
   "job_agreements",
   "job_settlements",
   "job_pay",
+  "job_addresses",
   "push_tokens",
   "blocks",
 ]
@@ -119,6 +120,11 @@ beforeAll(async () => {
   cast.pendingId = await applyTo(cast.openJobId, cast.winner)
 
   cast.wonJobId = await postJob(cast.owner)
+  await must(
+    cast.owner.db
+      .from("job_addresses")
+      .insert({ job_id: cast.wonJobId, label: "Via Roma 10, Firenze" }),
+  )
   cast.wonApplicationId = await applyTo(cast.wonJobId, cast.winner)
   await must(
     cast.owner.db

@@ -162,7 +162,8 @@
     "noCountries": "لم يتم العثور على دول",
     "noRegions": "لم يتم العثور على مناطق",
     "addValue": "إضافة \"{{term}}\"",
-    "searchOrAddRegion": "ابحث عن منطقة أو أضفها"
+    "searchOrAddRegion": "ابحث عن منطقة أو أضفها",
+    "typePlace": "اكتب اسم مكان أو بلدة أو عنوانًا"
   },
   "pwa": {
     "updateReady": "يتوفر إصدار جديد",
@@ -389,7 +390,6 @@
     "newTitle": "عمل جديد",
     "editTitle": "تعديل العمل",
     "titleExample": "مثال: Sundance Beats",
-    "locationExample": "اسم المكان",
     "regionExample": "مثال: توسكانا",
     "saveChanges": "حفظ التغييرات",
     "saveJob": "حفظ العمل",
@@ -414,9 +414,10 @@
     "galleryHint": "معرض صغير في صفحة العمل. حتى {{count}}.",
     "addGalleryPhotos": "أضف صورًا",
     "jobTitleExample": "مثال: تنظيف شامل لشقة بغرفتي نوم",
-    "propertyLocationExample": "الحي أو البلدة، وليس عنوان الشارع",
     "voiceWaitHint": "قد يستغرق هذا بعض الوقت. يمكنك الانتظار هنا أو تعبئة الحقول بنفسك.",
-    "fillMyself": "سأعبّئها بنفسي"
+    "fillMyself": "سأعبّئها بنفسي",
+    "placeSearch": "ابحث عن مكان أو عنوان",
+    "placeHint": "لا يرى العنوان الدقيق إلا أنت والزميل الذي تختاره"
   },
   "ranks": {
     "title": "المراتب",
@@ -583,7 +584,8 @@
       "assistant": "يدفع ناشر العمل"
     },
     "fee": "عمولة ناشر العمل",
-    "shortlist": "مقاعد القائمة المختصرة"
+    "shortlist": "مقاعد القائمة المختصرة",
+    "address": "العنوان"
   },
   "card": {
     "applied": "✓ تم التقديم"

@@ -50,6 +50,8 @@ export const JobCreate = {
       seeking: DEFAULT_SEEKING,
       title: "",
       location: "",
+      city: "",
+      address: null,
       country: "",
       region: "",
       job_date: "",
@@ -60,6 +62,7 @@ export const JobCreate = {
       ...payToForm(null),
     }
     Form.create(entity)
+    entity.picked_place ??= null
     entity.cover_url ??= null
     entity.gallery_urls ??= []
     entity.loaded_image_urls ??= []
@@ -102,6 +105,9 @@ export const JobCreate = {
     // Copied while `values` is still a live draft: the save reads it after the
     // batch, when the draft is revoked.
     const details = JSON.parse(JSON.stringify(values.details ?? {}))
+    const address = values.address
+      ? JSON.parse(JSON.stringify(values.address))
+      : null
     const title = jobTitle(values)
     entity.error = null
     api.notify(`#${entity.id}:save`, {
@@ -111,6 +117,8 @@ export const JobCreate = {
       seeking: values.seeking,
       title,
       location: values.location,
+      city: values.city,
+      address,
       country: values.country,
       region: values.region,
       job_date: values.job_date,
@@ -196,6 +204,7 @@ export const JobCreate = {
 }
 
 function syncComboboxErrors(entity, api) {
+  api.notify("#placeCreate:errorSet", getFieldError(entity, "location"))
   api.notify("#countryCreate:errorSet", getFieldError(entity, "country"))
   api.notify("#regionCreate:errorSet", getFieldError(entity, "region"))
 }
@@ -226,6 +235,8 @@ function open(entity, { job_id } = {}, api) {
   clearJobImages(entity)
   releaseRecorder()
   clearPendingAudio()
+  entity.picked_place = null
+  api.notify("#placeCreate:valueSet", "")
   api.notify("#countryCreate:valueSet", "")
   api.notify("#regionCreate:valueSet", "")
   if (!job_id) handlers.jobTypeOptionsSync(entity, null, api)

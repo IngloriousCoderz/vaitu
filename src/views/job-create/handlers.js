@@ -66,6 +66,7 @@ import { detailsFor, settingById } from "../job-list/job-settings.js"
 import { localToday } from "../job-list/query.js"
 import { COVER_CROPPER } from "./cover-cropper.js"
 import { droppedImageUrls, mergeParsedDetails, payToForm } from "./helpers.js"
+import { placeFields, publicLocation } from "./place.js"
 
 const NO_ROOM = 0
 const PAY_FIELDS = ["pay_kind", "pay_min", "pay_max", "pay_currency"]
@@ -144,6 +145,43 @@ export function fieldSet(entity, { field, value }, api) {
   entity.error = null
 }
 
+/**
+ * A place from the search fills where the job is, its exact address apart.
+ * One typed in is only a location, with country and region left to pick.
+ * Clearing the search clears it all but country and region.
+ */
+export function placeSelect(entity, { options: [place] = [] } = {}, api) {
+  entity.picked_place = null
+  entity.error = null
+  api.notify("#placeCreate:errorSet", null)
+  if (!place) {
+    setPlace(entity, { location: "", city: "", address: null })
+    return
+  }
+  if (place.isCreated) {
+    setPlace(entity, {
+      location: String(place.value).trim(),
+      city: "",
+      address: null,
+    })
+    return
+  }
+  const setting = getFieldValue(entity, "setting", DEFAULT_SETTING)
+  const { country, region, ...fields } = placeFields(place, setting)
+  entity.picked_place = { name: place.name ?? null, city: place.city ?? null }
+  setPlace(entity, fields)
+  if (country) {
+    fieldSet(entity, { field: "country", value: country }, api)
+    api.notify("#countryCreate:valueSet", country)
+  }
+  const kept = regionForCountry(getFieldValue(entity, "country", ""), region)
+  if (kept) {
+    Form.fieldChange(entity, { path: "region", value: kept })
+    api.notify("#regionCreate:valueSet", kept)
+    api.notify("#regionCreate:errorSet", null)
+  }
+}
+
 export function jobDateSet(entity, { value }) {
   Form.fieldChange(entity, { path: "job_date", value })
   entity.error = null
@@ -172,6 +210,13 @@ export function jobTypeSelect(entity, { value }, api) {
   const isSameSetting = getFieldValue(entity, "setting", "") === setting
   Form.fieldChange(entity, { path: "setting", value: setting })
   Form.fieldChange(entity, { path: "profession", value: profession })
+  // A home shows only its town: what the place shows follows the setting.
+  if (entity.picked_place) {
+    Form.fieldChange(entity, {
+      path: "location",
+      value: publicLocation(entity.picked_place, setting),
+    })
+  }
   entity.error = null
   if (isSameSetting) {
     const kept = detailsFor({ setting, profession }).map((detail) => detail.id)
@@ -187,6 +232,7 @@ export function jobTypeSelect(entity, { value }, api) {
   Form.fieldChange(entity, { path: "details", value: {} })
   entity.errors = {}
   entity.isValid = true
+  api.notify("#placeCreate:errorSet", null)
   api.notify("#countryCreate:errorSet", null)
   api.notify("#regionCreate:errorSet", null)
 }
@@ -454,10 +500,13 @@ export const audioParse = handleRequest(
       }
       const previousCountry = getFieldValue(entity, "country", "")
       if (typeof fields.location === "string" && fields.location.trim()) {
-        Form.fieldChange(entity, {
-          path: "location",
-          value: fields.location.trim(),
+        entity.picked_place = null
+        setPlace(entity, {
+          location: fields.location.trim(),
+          city: "",
+          address: null,
         })
+        api.notify("#placeCreate:valueSet", fields.location.trim())
       }
       if (typeof fields.country === "string" && fields.country.trim()) {
         Form.fieldChange(entity, {
@@ -761,6 +810,8 @@ export const editLoad = handleRequest(
         seeking: row.seeking ?? DEFAULT_SEEKING,
         title: row.title ?? "",
         location: row.location ?? "",
+        city: row.city ?? "",
+        address: row.job_addresses ?? null,
         country,
         region,
         job_date: row.job_date ?? "",
@@ -785,6 +836,8 @@ export const editLoad = handleRequest(
       entity.audio_transcript = null
       entity.audio_error = null
       entity.voice_description = null
+      entity.picked_place = null
+      api.notify("#placeCreate:valueSet", row.location ?? "")
       api.notify("#countryCreate:valueSet", country)
       api.notify("#regionCreate:valueSet", region)
       jobTypeOptionsSync(entity, null, api)
@@ -792,6 +845,12 @@ export const editLoad = handleRequest(
   },
   { toError: (error) => errorKey(error, "errors.loadJob") },
 )
+
+function setPlace(entity, { location, city, address }) {
+  Form.fieldChange(entity, { path: "location", value: location })
+  Form.fieldChange(entity, { path: "city", value: city })
+  Form.fieldChange(entity, { path: "address", value: address })
+}
 
 function voiceError(error, fallback) {
   return SHOWN_VOICE_ERRORS.includes(error?.message) ? error.message : fallback

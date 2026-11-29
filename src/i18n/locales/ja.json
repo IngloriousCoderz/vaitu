@@ -152,7 +152,8 @@
     "noCountries": "国が見つかりません",
     "noRegions": "地域が見つかりません",
     "addValue": "「{{term}}」を追加",
-    "searchOrAddRegion": "地域を検索または追加"
+    "searchOrAddRegion": "地域を検索または追加",
+    "typePlace": "会場、市区町村、住所を入力してください"
   },
   "pwa": {
     "updateReady": "新しいバージョンがあります",
@@ -361,7 +362,6 @@
     "newTitle": "新しい仕事",
     "editTitle": "仕事を編集",
     "titleExample": "例：Sundance Beats",
-    "locationExample": "会場名",
     "regionExample": "例：トスカーナ",
     "saveChanges": "変更を保存",
     "saveJob": "仕事を保存",
@@ -386,9 +386,10 @@
     "galleryHint": "仕事ページのミニギャラリー。最大 {{count}} 枚。",
     "addGalleryPhotos": "写真を追加",
     "jobTitleExample": "例：2LDKの徹底清掃",
-    "propertyLocationExample": "番地ではなく地区名や市区町村名",
     "voiceWaitHint": "少し時間がかかる場合があります。このままお待ちいただくか、ご自身で入力してください。",
-    "fillMyself": "自分で入力する"
+    "fillMyself": "自分で入力する",
+    "placeSearch": "会場や住所を検索",
+    "placeHint": "正確な住所が見えるのは、あなたと選んだ仲間だけです"
   },
   "ranks": {
     "title": "ランク",
@@ -550,7 +551,8 @@
       "assistant": "投稿者の支払額"
     },
     "fee": "投稿者への紹介料",
-    "shortlist": "候補枠"
+    "shortlist": "候補枠",
+    "address": "住所"
   },
   "card": {
     "applied": "✓ 応募済み"
