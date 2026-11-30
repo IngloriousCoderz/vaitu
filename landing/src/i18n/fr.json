@@ -19,7 +19,11 @@
       "text": "publier, candidater et choisir"
     }
   ],
-  "cta": "Commencer",
+  "cta": "Ouvrir dans le navigateur",
+  "stores": {
+    "appStore": { "lead": "Télécharger dans l’", "name": "App Store" },
+    "googlePlay": { "lead": "Disponible sur", "name": "Google Play" }
+  },
   "nameOrigin": "Le nom vient de l'expression italienne « vai tu », qui veut dire « vas-y toi ». C'est ce qu'on dit à un collègue en lui passant une mission.",
   "howTitle": "Comment ça marche",
   "steps": [

@@ -19,7 +19,11 @@
       "text": "publishing, applying and choosing"
     }
   ],
-  "cta": "Get started",
+  "cta": "Open in browser",
+  "stores": {
+    "appStore": { "lead": "Download on the", "name": "App Store" },
+    "googlePlay": { "lead": "Get it on", "name": "Google Play" }
+  },
   "nameOrigin": "The name comes from the Italian phrase “vai tu”, meaning “you go”. It's what you tell a colleague when you pass them a job.",
   "howTitle": "How it works",
   "steps": [

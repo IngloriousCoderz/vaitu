@@ -19,7 +19,11 @@
       "text": "投稿・応募・選択"
     }
   ],
-  "cta": "はじめる",
+  "cta": "ブラウザで開く",
+  "stores": {
+    "appStore": { "lead": "ダウンロード", "name": "App Store" },
+    "googlePlay": { "lead": "入手先", "name": "Google Play" }
+  },
   "nameOrigin": "名前はイタリア語の「vai tu」（あなたが行って）に由来します。仕事を同業者に任せるときの言葉です。",
   "howTitle": "使い方",
   "steps": [

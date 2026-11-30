@@ -19,7 +19,11 @@
       "text": "pubblicare, candidarsi e scegliere"
     }
   ],
-  "cta": "Inizia",
+  "cta": "Apri nel browser",
+  "stores": {
+    "appStore": { "lead": "Scarica su", "name": "App Store" },
+    "googlePlay": { "lead": "Disponibile su", "name": "Google Play" }
+  },
   "nameOrigin": "Il nome viene da “vai tu”. È quello che dici a un collega quando gli passi un lavoro.",
   "howTitle": "Come funziona",
   "steps": [
