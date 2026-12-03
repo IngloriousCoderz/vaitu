@@ -3,6 +3,7 @@ import menuOutline from "@iconify-icons/material-symbols/menu-outline"
 import notificationsOutline from "@iconify-icons/material-symbols/notifications-outline"
 import { AppBar } from "@inglorious/ui/app-bar"
 import { Button } from "@inglorious/ui/button"
+import { ConsentBanner } from "@inglorious/ui/consent-banner"
 import { Flex } from "@inglorious/ui/flex"
 import { Icon } from "@inglorious/ui/icon"
 import { IconButton } from "@inglorious/ui/icon-button"
@@ -108,9 +109,9 @@ export const App = {
       this.renderOfflineBar(api) ||
       this.renderUpdateBar(api, update) ||
       this.renderReactivatedBar(api, shell)
+    // The push pill waits for the analytics answer, so only one asks at a time.
     const pushPromptBar =
-      this.renderAnalyticsPrompt(api, analytics, update) ||
-      this.renderPushPrompt(api, pushPrompt, update)
+      !analytics?.isAsking && this.renderPushPrompt(api, pushPrompt, update)
 
     return this.renderShell({
       appBar: when(showWide, () => this.renderAppBar(api, router.route)),
@@ -123,6 +124,7 @@ export const App = {
              stretch and shrink-wraps to its content width. -->
         <section class=${styles.page}>${api.render(router.route)}</section>
         ${api.render("safety")} ${api.render("toasts")}
+        ${this.renderAnalyticsConsent(api, analytics)}
       `,
       tabbar: this.renderTabbar(api, chrome),
       fab: when(chrome.hasFab, () =>
@@ -157,15 +159,16 @@ export const App = {
     })
   },
 
-  renderAnalyticsPrompt(api, analytics, update) {
-    if (!analytics?.isAsking) return ""
-    return PromptBar.render({
+  renderAnalyticsConsent(api, analytics) {
+    return ConsentBanner.render({
+      isOpen: analytics?.isAsking ?? false,
+      position: "bottom-center",
       message: t("analytics.prompt"),
-      askLabel: t("analytics.accept"),
-      declineLabel: t("analytics.decline"),
-      isStacked: Boolean(update),
-      onAsk: () => api.notify("#analytics:analyticsConsent", true),
-      onDecline: () => api.notify("#analytics:analyticsConsent", false),
+      acceptLabel: t("analytics.accept"),
+      rejectLabel: t("analytics.decline"),
+      closeLabel: t("analytics.close"),
+      onAccept: () => api.notify("#analytics:analyticsConsent", true),
+      onReject: () => api.notify("#analytics:analyticsConsent", false),
     })
   },
 

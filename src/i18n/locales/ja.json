@@ -642,7 +642,8 @@
   "analytics": {
     "prompt": "Vaituの使われ方を計測してもよいですか？改善に役立てます。広告には使わず、データを販売することもありません。",
     "accept": "許可する",
-    "decline": "許可しない"
+    "decline": "許可しない",
+    "close": "閉じて拒否"
   },
   "reputation": {
     "badgesTitle": "バッジ",

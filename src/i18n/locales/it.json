@@ -665,7 +665,8 @@
   "analytics": {
     "prompt": "Possiamo misurare come usi Vaitu? Ci aiuta a migliorarla. Niente pubblicità, e i tuoi dati non vengono venduti.",
     "accept": "Consenti",
-    "decline": "No, grazie"
+    "decline": "No, grazie",
+    "close": "Chiudi e rifiuta"
   },
   "reputation": {
     "badgesTitle": "Distintivi",

@@ -7,11 +7,13 @@
 
 .shellTabbar {
   --iw-snackbar-offset-bottom: var(--vtabbar-height);
+  --iw-consent-banner-offset-bottom: var(--vtabbar-height);
 }
 
 @media (min-width: 48rem) {
   .shellTabbar {
     --iw-snackbar-offset-bottom: initial;
+    --iw-consent-banner-offset-bottom: initial;
   }
 }
 

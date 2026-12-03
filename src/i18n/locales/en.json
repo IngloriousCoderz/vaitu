@@ -653,7 +653,8 @@
   "analytics": {
     "prompt": "May we measure how you use Vaitu? It helps us make it better. No ads, and your data is not sold.",
     "accept": "Allow",
-    "decline": "No thanks"
+    "decline": "No thanks",
+    "close": "Close and decline"
   },
   "reputation": {
     "badgesTitle": "Badges",

@@ -7,11 +7,13 @@ stream, and the Android and iOS apps to theirs. One adapter covers all three
 
 ## Consent
 
-Nothing is measured before an answer. The first visit shows a pill, in the
-push pill's place and before it, asking to measure usage. "Allow" starts
-measuring and "No thanks" is kept, so the pill never comes back. Either answer
-is remembered on the device, and Preferences → Usage statistics changes it
-just as easily. The type is `createAnalytics` from `@inglorious/web/analytics`
+Nothing is measured before an answer. The first visit shows a consent banner
+(`ConsentBanner` from `@inglorious/ui/consent-banner`) asking to measure usage,
+and the push pill waits until it is answered. "Allow" starts measuring, and "No
+thanks" or closing the banner is kept as a no, so it never comes back. Both
+buttons look the same, so neither is nudged. Either answer is remembered on the
+device, and Preferences → Usage statistics changes it just as easily. The type
+is `createAnalytics` from `@inglorious/web/analytics`
 (`src/common/analytics-consent/`).
 
 What that means in practice:
