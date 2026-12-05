@@ -1,5 +1,5 @@
 import { createCaptcha } from "@inglorious/supabase"
-import { isNative } from "@inglorious/web/native"
+import { isNative } from "@inglorious/web/app"
 import { createClient } from "@supabase/supabase-js"
 
 import { CAPTCHA_ELEMENT_ID, SUPABASE_API_PORT } from "../constants/index.js"

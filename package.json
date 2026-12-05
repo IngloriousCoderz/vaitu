@@ -104,9 +104,9 @@
     "@inglorious/motion": "^9.1.0",
     "@inglorious/store": "^12.9.6",
     "@inglorious/supabase": "^0.14.0",
-    "@inglorious/ui": "^9.22.0",
-    "@inglorious/utils": "^5.10.0",
-    "@inglorious/web": "^6.32.0",
+    "@inglorious/ui": "^9.22.2",
+    "@inglorious/utils": "^5.11.0",
+    "@inglorious/web": "^6.34.0",
     "@supabase/supabase-js": "^2.119.2",
     "firebase": "^13.4.0",
     "fix-webm-duration": "^1.0.6"

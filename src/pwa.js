@@ -1,4 +1,4 @@
-import { isNative } from "@inglorious/web/native"
+import { isNative } from "@inglorious/web/app"
 import { registerSW } from "virtual:pwa-register"
 
 // The PwaUpdate type in the store keeps the installed app on this worker's

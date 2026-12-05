@@ -31,7 +31,7 @@ does the rest:
 Anything not yet saved when the app goes to the background, such as a
 half-filled job form, is lost in that reload.
 
-The rules live in `@inglorious/web/pwa` (`watchPwaUpdate`), wired in `src/pwa.js`; the pill is `src/common/update-bar/`. The check never runs
+The rules live in `@inglorious/web/app/pwa` (`watchPwaUpdate`), wired in `src/pwa.js`; the pill is `src/common/update-bar/`. The check never runs
 inside the native apps.
 
 To try it locally, run `pnpm build && pnpm preview` and open the app. Then
@@ -202,7 +202,7 @@ answer. It never blocks someone because a check failed. It also means an
 install that has only ever run offline isn't blocked until it gets a
 connection.
 
-The check is `@inglorious/web/native/update` with the `supabaseNativeUpdate` adapter, wired in `src/native-update.js`; the page is `src/common/update-required/`.
+The check is `@inglorious/web/app/update` with the `supabaseNativeUpdate` adapter, wired in `src/native-update.js`; the page is `src/common/update-required/`.
 
 ### Store links
 
