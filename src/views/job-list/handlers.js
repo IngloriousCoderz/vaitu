@@ -176,7 +176,6 @@ export const regionsFetch = handleRequest(
         refetch(entity, api)
       }
       api.notify("#preferences:favoriteOptionsSync")
-      api.notify("#onboarding:favoriteOptionsSync")
     },
     error(entity) {
       entity.status = "error"

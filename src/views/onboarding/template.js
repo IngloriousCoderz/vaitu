@@ -50,10 +50,6 @@ export const template = {
             ${ErrorLabel.render({ error: countryError })}
           </div>
           <div class=${styles.field}>
-            ${api.render("favoriteRegionOnboarding")}
-            <p class=${styles.hint}>${t("fields.favoriteRegionsHint")}</p>
-          </div>
-          <div class=${styles.field}>
             ${Input.render({
               id: "onboarding-website",
               label: t("fields.websiteOptional"),

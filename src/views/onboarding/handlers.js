@@ -3,32 +3,10 @@ import { Form, getFieldValue } from "@inglorious/web/form"
 
 import { supabase } from "../../api/client.js"
 import { errorKey } from "../../api/errors.js"
-import {
-  favoriteRegionOptions,
-  uniqueRegions,
-} from "../../data/regions/resolve.js"
 
 export function fieldSet(entity, { field, value }) {
   Form.fieldChange(entity, { path: field, value })
   entity.error = null
-}
-
-export function favoriteRegionsSet(entity, { value }, api) {
-  Form.fieldChange(entity, {
-    path: "favorite_regions",
-    value: uniqueRegions(value),
-  })
-  favoriteOptionsSync(entity, null, api)
-}
-
-export function favoriteOptionsSync(entity, _, api) {
-  const favorites = [...getFieldValue(entity, "favorite_regions", [])]
-  const regions = api.getEntity("jobList")?.regions ?? []
-  api.notify("#favoriteRegionOnboarding:valueSet", favorites)
-  api.notify(
-    "#favoriteRegionOnboarding:optionsSet",
-    favoriteRegionOptions(regions, favorites),
-  )
 }
 
 export function professionToggle(entity, professionId) {
@@ -67,14 +45,13 @@ export function saveSubmit(entity, _, api) {
   api.notify(`#${entity.id}:save`, {
     ...entity.values,
     professions: [...entity.values.professions],
-    favorite_regions: [...entity.values.favorite_regions],
   })
 }
 
 export const save = handleRequest(
   "save",
   {
-    async run({ country, website, phone, professions, favorite_regions }) {
+    async run({ country, website, phone, professions }) {
       const {
         data: { user },
       } = await supabase.auth.getUser()
@@ -92,7 +69,6 @@ export const save = handleRequest(
                 : `https://${site}`,
           phone: (phone ?? "").trim(),
           professions,
-          favorite_regions,
           onboarded_at: new Date().toISOString(),
         })
         .eq("id", user.id)

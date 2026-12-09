@@ -18,7 +18,6 @@ export const Onboarding = {
       website: "",
       phone: "",
       professions: [],
-      favorite_regions: [],
     }
     Form.create(entity)
     entity.status ??= "idle"

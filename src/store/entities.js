@@ -70,11 +70,6 @@ export const entities = {
     label: "fields.profession",
     isRequired: true,
   },
-  favoriteRegionOnboarding: favoriteRegionsSelect(
-    "onboarding",
-    "favoriteRegionsSet",
-    "preferences.favoriteRegions",
-  ),
   favoriteRegionPreferences: favoriteRegionsSelect(
     "preferences",
     "favoriteRegionsSet",
