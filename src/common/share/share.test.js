@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest"
 
 import { t } from "../../i18n/index.js"
-import { publicUrl, Share } from "./index.js"
+import { Share } from "./index.js"
 
 function started() {
   const entity = { id: "share", type: "Share" }
@@ -37,13 +37,5 @@ describe("Share", () => {
       message: t("share.failed"),
       color: "error",
     })
-  })
-})
-
-describe("publicUrl", () => {
-  it("builds the address on the page's own origin in a browser", () => {
-    vi.stubGlobal("location", { origin: "https://app.example.net" })
-    expect(publicUrl("/jobs/abc")).toBe("https://app.example.net/jobs/abc")
-    vi.unstubAllGlobals()
   })
 })

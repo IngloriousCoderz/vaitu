@@ -1,12 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import {
-  isPreviewAgent,
-  jobIdFromPath,
-  jobPreview,
-  previewLocale,
-  previewPage,
-} from "./job-preview.js"
+import { jobIdFromPath, jobPreview, previewLocale } from "./job-preview.js"
 
 const ID = "18009ab8-fe19-4440-b255-0256153b5e3d"
 const URL = `https://app.example.net/jobs/${ID}`
@@ -31,24 +25,6 @@ describe("jobIdFromPath", () => {
   })
 })
 
-describe("isPreviewAgent", () => {
-  it("tells preview fetchers from browsers", () => {
-    expect(isPreviewAgent("WhatsApp/2.23.20.0 A")).toBe(true)
-    expect(
-      isPreviewAgent(
-        "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)",
-      ),
-    ).toBe(true)
-    expect(isPreviewAgent("TelegramBot (like TwitterBot)")).toBe(true)
-    expect(
-      isPreviewAgent(
-        "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
-      ),
-    ).toBe(false)
-    expect(isPreviewAgent(null)).toBe(false)
-  })
-})
-
 describe("previewLocale", () => {
   it("prefers the fetcher's language, then the job's country", () => {
     expect(previewLocale("fr-FR,fr;q=0.9", "Italy")).toBe("fr")
@@ -64,37 +40,22 @@ describe("jobPreview", () => {
     expect(preview).toEqual({
       title: JOB.title,
       description:
-        "sabato 12 giugno 2027 · Villa Medicea, Firenze · Servizio completo, dalla preparazione alla festa.",
+        "sabato 12 giugno 2027 · Villa Medicea, Firenze · Servizio completo,\n\ndalla preparazione alla festa.",
       image: JOB.image_urls[0],
       url: URL,
+      siteName: "Vaitu",
       locale: "it",
     })
   })
 
-  it("falls back to the site's image and cuts a long description", () => {
+  it("falls back to the site's image, and to the facts alone", () => {
     const preview = jobPreview(
-      { ...JOB, image_urls: [], description: "a".repeat(500) },
+      { ...JOB, image_urls: [], description: null },
       { url: URL, locale: "en", fallbackImage: "https://example.net/og.png" },
     )
     expect(preview.image).toBe("https://example.net/og.png")
-    expect(preview.description.endsWith("…")).toBe(true)
-    expect(preview.description.length).toBeLessThan(250)
-  })
-})
-
-describe("previewPage", () => {
-  it("escapes what the poster wrote and asks not to be indexed", () => {
-    const page = previewPage(
-      jobPreview(
-        { ...JOB, title: '"><script>alert(1)</script>' },
-        { url: URL, locale: "it" },
-      ),
-    )
-    expect(page).not.toContain("<script>")
-    expect(page).toContain("&quot;&gt;&lt;script&gt;")
-    expect(page).toContain('<meta name="robots" content="noindex" />')
-    expect(page).toContain(
-      '<meta property="og:image" content="https://cdn.example.net/cover.jpg" />',
+    expect(preview.description).toBe(
+      "Saturday, June 12, 2027 · Villa Medicea, Firenze",
     )
   })
 })

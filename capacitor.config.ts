@@ -25,6 +25,8 @@ const config: CapacitorConfig = {
       autoDeleteBundles: true,
     },
     SystemBars: {
+      // Capacitor 8's default, which @inglorious/ui's safe areas read.
+      insetsHandling: "css",
       initialViewportFitValueHint: "cover",
     },
     // In the foreground the app shows the news as a toast: only the badge.

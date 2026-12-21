@@ -1,6 +1,6 @@
 {
   "name": "vaitu",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "type": "module",
   "private": true,
   "description": "Pass on the jobs you can't take, and find the ones you can",
@@ -44,7 +44,7 @@
     "prepare": "husky"
   },
   "liveUpdate": {
-    "minBuild": 6
+    "minBuild": 7
   },
   "native": {
     "appLinks": {
@@ -97,16 +97,16 @@
     "@capacitor/preferences": "^9.0.2",
     "@capacitor/share": "^9.0.2",
     "@capawesome/capacitor-live-update": "^9.0.2",
-    "@capgo/capacitor-native-biometric": "^9.0.1",
+    "@capgo/capacitor-native-biometric": "^9.0.2",
     "@iconify-icons/material-symbols": "^2.0.13",
-    "@inglorious/firebase": "^0.2.1",
+    "@inglorious/firebase": "^1.0.0",
     "@inglorious/i18n": "^2.1.2",
     "@inglorious/motion": "^9.1.0",
-    "@inglorious/store": "^12.9.6",
+    "@inglorious/store": "^12.11.1",
     "@inglorious/supabase": "^0.14.0",
     "@inglorious/ui": "^9.22.2",
-    "@inglorious/utils": "^5.11.0",
-    "@inglorious/web": "^6.34.0",
+    "@inglorious/utils": "^5.15.0",
+    "@inglorious/web": "^6.36.0",
     "@supabase/supabase-js": "^2.120.1",
     "firebase": "^13.5.1",
     "fix-webm-duration": "^1.0.6"
@@ -116,17 +116,17 @@
     "@capacitor/cli": "^9.2.0",
     "@capacitor/ios": "^9.2.0",
     "@changesets/cli": "^3.2.0",
-    "@inglorious/capacitor": "^0.6.0",
+    "@inglorious/capacitor": "^0.7.0",
     "@inglorious/eslint-config": "^1.2.2",
     "@inglorious/vite-plugin-hmr": "^1.1.1",
     "@vite-pwa/assets-generator": "^2.0.0",
     "eslint": "^10.17.0",
     "husky": "^9.1.7",
-    "lint-staged": "^17.7.0",
+    "lint-staged": "^17.7.1",
     "prettier": "^3.10.3",
     "rollup-plugin-minify-template-literals": "^2.2.0",
     "svgo": "^4.1.0",
-    "typescript": "^7.0.2",
+    "typescript": "^7.1.2",
     "vite": "^8.4.4",
     "vite-plugin-image-optimizer": "^2.0.3",
     "vite-plugin-pwa": "^2.0.0",

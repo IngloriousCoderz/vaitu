@@ -3,13 +3,13 @@
 // (src/common/share/job-preview.js). Everyone else, and any request it can't
 // answer, goes on to the app untouched.
 
+import { isPreviewAgent, previewPage } from "@inglorious/web/link-preview"
+
 import {
-  isPreviewAgent,
   JOB_COLUMNS,
   jobIdFromPath,
   jobPreview,
   previewLocale,
-  previewPage,
 } from "./src/common/share/job-preview.js"
 
 export const config = { matcher: "/jobs/:path*" }
