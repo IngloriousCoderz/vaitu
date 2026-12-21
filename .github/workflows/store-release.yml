@@ -70,7 +70,8 @@ jobs:
   ios:
     needs: version
     if: inputs.platforms != 'android'
-    runs-on: macos-latest
+    # The App Store takes only builds made with the current iOS SDK.
+    runs-on: xcode-27
     steps:
       - uses: actions/checkout@v5
         with:
