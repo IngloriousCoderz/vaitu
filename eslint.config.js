@@ -8,6 +8,7 @@ const nodeFiles = [
   "scripts/**",
   "supabase/snippets/**",
   "*.config.js",
+  "middleware.js",
   "landing/src/site.config.js",
 ]
 

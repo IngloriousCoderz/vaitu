@@ -343,6 +343,7 @@
     "noneWithStatus": "Aucune candidature avec ce statut."
   },
   "received": {
+    "title": "Candidatures",
     "summary": "{{shortlisted}} présélectionnées · {{received}} reçues",
     "reopenAssigned": "Rouvrir cette mission ? Les candidatures gardent leur statut et vous pourrez de nouveau ajuster la présélection.",
     "reopenClosed": "Rouvrir cette mission ? Les candidatures seront de nouveau acceptées.",
@@ -354,13 +355,6 @@
     "reopen": "Rouvrir la mission",
     "none": "Pas encore de candidature.",
     "noneReceived": "Aucune candidature reçue.",
-    "status": "Statut",
-    "names": "Noms",
-    "location": "Lieu",
-    "jobDate": "Date",
-    "deadline": "Date limite de candidature",
-    "shortlist": "Présélection",
-    "created": "Créé le",
     "shortlistAction": "Présélectionner",
     "reject": "Refuser",
     "backToPending": "Remettre en attente",
@@ -589,7 +583,6 @@
   "detail": {
     "description": "À propos du travail",
     "postedBy": "Publié par {{name}}",
-    "reviewApplications": "Voir les candidatures reçues",
     "closed": "Les candidatures sont closes pour cette mission.",
     "sent": "Candidature envoyée !",
     "feedback": "Vous recevrez une réponse d'ici quelques jours.",
@@ -597,6 +590,8 @@
     "applyTitle": "Candidater à cette mission",
     "completeFirst": "Complétez votre profil (votre nom, plus un site web, une page sociale ou un numéro de téléphone) avant de candidater.",
     "completeProfile": "Compléter le profil",
+    "signInToApply": "Connectez-vous ou créez un compte pour postuler : vous reviendrez directement à ce travail.",
+    "signIn": "Se connecter pour postuler",
     "forwarded_one": "Seul {{count}} nom sera transmis à l'annonceur.",
     "forwarded_other": "Seuls {{count}} noms seront transmis à l'annonceur.",
     "forwarded_many": "Seuls {{count}} noms seront transmis à l'annonceur.",
@@ -619,6 +614,11 @@
     "withdrawn": "Vous avez retiré cette candidature.",
     "withdrawnOpen": "Vous avez retiré cette candidature. La mission est toujours ouverte : vous pouvez postuler à nouveau.",
     "applyAgain": "Postuler à nouveau"
+  },
+  "share": {
+    "label": "Partager",
+    "copied": "Lien copié",
+    "failed": "Impossible de partager le lien"
   },
   "toasts": {
     "won": "Le travail est à vous !"

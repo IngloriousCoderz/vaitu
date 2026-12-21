@@ -30,13 +30,12 @@ const blockSend = handleRequest(
       entity.isOpen = false
       api.notify("#jobList:load")
       const router = api.getEntity("router")
-      if (router.route === "jobDetail") {
-        api.notify("#router:navigate", paths.jobs)
-      }
-      if (router.route === "applicationsReceived") {
-        const { job_id } = api.getEntity("applicationsReceived")
-        api.notify("#applicationsReceived:load", job_id)
-      }
+      if (router.route !== "jobDetail") return
+      // On their own job, the poster blocked an applicant: the list drops
+      // them. Anyone else blocked the poster, whose job goes.
+      const { job_id } = api.getEntity("applicationsReceived")
+      if (job_id) api.notify("#applicationsReceived:load", job_id)
+      else api.notify("#router:navigate", paths.jobs)
     },
   },
   { toError: () => "safety.blockFailed" },

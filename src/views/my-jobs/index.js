@@ -31,8 +31,7 @@ export const MyJobs = {
     const id = entity.id
     return this.renderMyJobs({
       entity,
-      onOpenJob: (job_id) =>
-        api.notify("#router:navigate", paths.receivedApplications(job_id)),
+      onOpenJob: (job_id) => api.notify("#router:navigate", paths.job(job_id)),
       onEdit: (job_id) => api.notify("#router:navigate", paths.editJob(job_id)),
       onAskDelete: (job_id) => api.notify(`#${id}:deleteAsk`, job_id),
       onDelete: (job_id) => api.notify(`#${id}:jobRemove`, job_id),

@@ -199,10 +199,6 @@
   --iw-badge-on-accent: #8c4632;
 }
 
-.actions {
-  margin-top: var(--iw-space-4);
-}
-
 @media (min-width: 48rem) {
   .stage {
     display: grid;
@@ -241,8 +237,7 @@
   }
 
   .panel .sectionTitle,
-  .panel .closedBox,
-  .panel .actions {
+  .panel .closedBox {
     margin-top: 0;
   }
 

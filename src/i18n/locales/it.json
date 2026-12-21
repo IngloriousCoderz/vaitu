@@ -343,6 +343,7 @@
     "noneWithStatus": "Nessuna candidatura con questo stato."
   },
   "received": {
+    "title": "Candidature",
     "summary": "{{shortlisted}} in shortlist · {{received}} ricevute",
     "reopenAssigned": "Riaprire questo lavoro? Le candidature mantengono il loro stato e potrai modificare di nuovo la shortlist.",
     "reopenClosed": "Riaprire questo lavoro? Si potranno di nuovo inviare candidature.",
@@ -354,13 +355,6 @@
     "reopen": "Riapri lavoro",
     "none": "Ancora nessuna candidatura.",
     "noneReceived": "Nessuna candidatura ricevuta.",
-    "status": "Stato",
-    "names": "Nomi",
-    "location": "Location",
-    "jobDate": "Data",
-    "deadline": "Scadenza candidature",
-    "shortlist": "Shortlist",
-    "created": "Creato",
     "shortlistAction": "Metti in shortlist",
     "reject": "Rifiuta",
     "backToPending": "Rimetti in attesa",
@@ -589,7 +583,6 @@
   "detail": {
     "description": "Dettagli del lavoro",
     "postedBy": "Pubblicato da {{name}}",
-    "reviewApplications": "Rivedi le candidature ricevute",
     "closed": "Le candidature per questo lavoro sono chiuse.",
     "sent": "Candidatura inviata!",
     "feedback": "Riceverai una risposta entro pochi giorni.",
@@ -597,6 +590,8 @@
     "applyTitle": "Candidati per questo lavoro",
     "completeFirst": "Completa il tuo profilo (nome, più un sito web, una pagina social o un numero di telefono) prima di candidarti.",
     "completeProfile": "Completa il profilo",
+    "signInToApply": "Accedi o crea un account per candidarti: tornerai subito a questo lavoro.",
+    "signIn": "Accedi per candidarti",
     "forwarded_one": "Solo {{count}} nome sarà inoltrato all'inserzionista.",
     "forwarded_other": "Solo {{count}} nomi saranno inoltrati all'inserzionista.",
     "forwarded_many": "Solo {{count}} nomi saranno inoltrati all'inserzionista.",
@@ -619,6 +614,11 @@
     "withdrawn": "Hai ritirato questa candidatura.",
     "withdrawnOpen": "Hai ritirato questa candidatura. Il lavoro è ancora aperto: puoi candidarti di nuovo.",
     "applyAgain": "Candidati di nuovo"
+  },
+  "share": {
+    "label": "Condividi",
+    "copied": "Link copiato",
+    "failed": "Impossibile condividere il link"
   },
   "toasts": {
     "won": "Hai ottenuto il lavoro!"

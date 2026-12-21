@@ -9,7 +9,6 @@ export interface FeedItem {
   job_id: string | null
   application_id: string | null
   job_title: string | null
-  job_status: string | null
   applicant_name: string | null
   poster_name: string | null
 }
@@ -68,27 +67,23 @@ function fill(line: string, values: Record<string, string>) {
   return line.replace(/\{\{(\w+)\}\}/g, (_, key) => values[key] ?? "")
 }
 
+// What the poster acts on among their job's applications.
+const POSTER_TYPES = new Set([
+  "application_received",
+  "application_withdrawn",
+  "job_outcome_due",
+  "agreement_confirmed",
+  "agreement_rejected",
+  "settlement_contested",
+])
+
 function destination(item: FeedItem) {
-  if (
-    item.type === "application_received" ||
-    item.type === "application_withdrawn"
-  ) {
-    if (!item.job_id) return "/jobs"
-    return item.job_status === "open"
-      ? `/jobs/${item.job_id}/applications`
-      : `/jobs/${item.job_id}`
-  }
   if (item.type === "job_cancelled") return "/applications"
-  if (item.type === "settlement_contested") {
-    if (item.application_id) return `/applications/${item.application_id}`
-    return item.job_id ? `/jobs/${item.job_id}/applications` : "/jobs"
+  if (item.type === "settlement_contested" && item.application_id) {
+    return `/applications/${item.application_id}`
   }
-  if (
-    item.type === "job_outcome_due" ||
-    item.type === "agreement_confirmed" ||
-    item.type === "agreement_rejected"
-  ) {
-    return item.job_id ? `/jobs/${item.job_id}/applications` : "/jobs"
+  if (POSTER_TYPES.has(item.type) && item.job_id) {
+    return `/jobs/${item.job_id}/applications`
   }
   if (
     item.type === "application_selected" ||

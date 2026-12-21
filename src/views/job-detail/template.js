@@ -1,7 +1,10 @@
+import flagOutline from "@iconify-icons/material-symbols/flag-outline"
 import { Badge } from "@inglorious/ui/badge"
 import { Button } from "@inglorious/ui/button"
 import { Chip } from "@inglorious/ui/chip"
 import { Flex } from "@inglorious/ui/flex"
+import { Icon } from "@inglorious/ui/icon"
+import { IconButton } from "@inglorious/ui/icon-button"
 import { Input } from "@inglorious/ui/input"
 import { Lightbox } from "@inglorious/ui/lightbox"
 import { Textarea } from "@inglorious/ui/textarea"
@@ -24,7 +27,7 @@ import {
 import { JobFacts } from "../../common/job-facts/index.js"
 import { LoadStatus } from "../../common/load-status/index.js"
 import { Page } from "../../common/page/index.js"
-import { SafetyButton } from "../../common/safety/index.js"
+import { ShareButton } from "../../common/share/index.js"
 import {
   COVER_IMAGES,
   COVER_INDEX,
@@ -48,16 +51,34 @@ export const template = {
     return this.renderJobDetail(props, api)
   },
 
+  // In the header's top right, where a page's own actions go.
+  renderHeaderActions({ onShare, onReport }) {
+    return html`
+      ${when(onShare, () => ShareButton.render({ onClick: onShare }))}
+      ${when(onReport, () =>
+        IconButton.render({
+          icon: Icon.render({ icon: flagOutline, size: "lg" }),
+          variant: "ghost",
+          color: "secondary",
+          shape: "round",
+          ariaLabel: t("safety.open"),
+          title: t("safety.open"),
+          onClick: onReport,
+        }),
+      )}
+    `
+  },
+
   renderJobDetail({
     entity,
     isSignedIn,
     profileComplete,
+    onSignIn,
     onOpenJobs,
     onField,
     onSubmit,
     onCompleteProfile,
-    onOpenApplications,
-    onReport,
+    applications,
     onPhotoOpen,
     onPhotoClose,
     onPhotoStep,
@@ -167,7 +188,6 @@ export const template = {
                             badges: entity.posterStats.badges,
                           }),
                         )}
-                        ${when(onReport, () => SafetyButton.render({ onClick: onReport }))}
                         <p class=${styles.countdown}>
                           ${
                             showClock
@@ -182,18 +202,8 @@ export const template = {
                       </div>
                       <div class=${styles.panel}>
                         ${when(
-                          onOpenApplications,
-                          () => html`
-                            <div class=${styles.actions}>
-                              ${Button.render({
-                                variant: "outline",
-                                shape: "pill",
-                                isFullWidth: true,
-                                children: t("detail.reviewApplications"),
-                                onClick: onOpenApplications,
-                              })}
-                            </div>
-                          `,
+                          applications,
+                          () => applications.panel,
                           () =>
                             when(
                               liveClosed || isApplicationClosed(job),
@@ -203,17 +213,23 @@ export const template = {
                                 </div>
                               `,
                               () =>
-                                this.renderForm({
-                                  entity,
-                                  profileComplete,
-                                  onField,
-                                  onSubmit,
-                                  onCompleteProfile,
-                                }),
+                                when(
+                                  isSignedIn,
+                                  () =>
+                                    this.renderForm({
+                                      entity,
+                                      profileComplete,
+                                      onField,
+                                      onSubmit,
+                                      onCompleteProfile,
+                                    }),
+                                  () => this.renderSignIn({ onSignIn }),
+                                ),
                             ),
                         )}
                       </div>
                     </div>
+                    ${when(applications, () => applications.list)}
                   `,
                 ),
             })
@@ -295,6 +311,24 @@ export const template = {
           size: "md",
           isFullWidth: true,
           onClick: onOpenJobs,
+        })}
+      </div>
+    `
+  },
+
+  // A visitor from a shared link: signing in or up brings them back here.
+  renderSignIn({ onSignIn }) {
+    return html`
+      <h3 class=${styles.sectionTitle}>${t("detail.applyTitle")}</h3>
+      <p class=${styles.feedback}>${t("detail.signInToApply")}</p>
+      <div class=${styles.completeProfile}>
+        ${Button.render({
+          children: t("detail.signIn"),
+          color: "primary",
+          shape: "pill",
+          size: "md",
+          isFullWidth: true,
+          onClick: onSignIn,
         })}
       </div>
     `

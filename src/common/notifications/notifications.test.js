@@ -307,21 +307,15 @@ describe("Notifications.sessionEnd", () => {
 })
 
 describe("pathFor", () => {
-  it("a received application visits the review page while the job is open", () => {
-    expect(pathFor(notification({ job_status: "open" }))).toBe(
+  it("what the poster acts on visits their job, scrolled to the applications", () => {
+    expect(pathFor(notification())).toBe("/jobs/e1/applications")
+    expect(
+      pathFor(
+        notification({ type: "application_withdrawn", application_id: null }),
+      ),
+    ).toBe("/jobs/e1/applications")
+    expect(pathFor(notification({ type: "job_outcome_due" }))).toBe(
       "/jobs/e1/applications",
-    )
-  })
-
-  it("a received application on a closed job visits the job itself", () => {
-    expect(pathFor(notification({ job_status: "closed" }))).toBe("/jobs/e1")
-  })
-
-  it("a withdrawal visits the job's received applications", () => {
-    const withdrawn = { type: "application_withdrawn", application_id: null }
-    expect(pathFor(notification(withdrawn))).toBe("/jobs/e1/applications")
-    expect(pathFor(notification({ ...withdrawn, job_status: "closed" }))).toBe(
-      "/jobs/e1",
     )
   })
 
@@ -329,11 +323,9 @@ describe("pathFor", () => {
     expect(pathFor(notification({ type: "application_selected" }))).toBe(
       "/applications/a1",
     )
-    expect(
-      pathFor(
-        notification({ type: "application_rejected", job_status: "open" }),
-      ),
-    ).toBe("/applications/a1")
+    expect(pathFor(notification({ type: "application_rejected" }))).toBe(
+      "/applications/a1",
+    )
   })
 
   it("everything about a job lands on the job", () => {
@@ -414,7 +406,6 @@ function notification(over = {}) {
     job_id: "e1",
     application_id: "a1",
     job_title: "The Marchetti wedding",
-    job_status: "open",
     applicant_name: "Test Poster",
     ...over,
   }

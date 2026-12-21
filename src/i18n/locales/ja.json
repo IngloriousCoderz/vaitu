@@ -330,6 +330,7 @@
     "noneWithStatus": "この状態の応募はありません。"
   },
   "received": {
+    "title": "応募",
     "summary": "候補{{shortlisted}}件・受信{{received}}件",
     "reopenAssigned": "この仕事を再開しますか？応募の状態はそのままで、候補をもう一度調整できます。",
     "reopenClosed": "この仕事を再開しますか？新しい応募をまた受け付けます。",
@@ -341,13 +342,6 @@
     "reopen": "仕事を再開",
     "none": "まだ応募はありません。",
     "noneReceived": "受け取った応募はありません。",
-    "status": "状態",
-    "names": "名前",
-    "location": "会場",
-    "jobDate": "日付",
-    "deadline": "応募締切",
-    "shortlist": "候補",
-    "created": "作成日",
     "shortlistAction": "候補にする",
     "reject": "不採用にする",
     "backToPending": "審査中に戻す",
@@ -568,7 +562,6 @@
   "detail": {
     "description": "仕事の詳細",
     "postedBy": "投稿者：{{name}}",
-    "reviewApplications": "受け取った応募を確認する",
     "closed": "この仕事の応募は締め切られました。",
     "sent": "応募しました！",
     "feedback": "数日以内に結果をお知らせします。",
@@ -576,6 +569,8 @@
     "applyTitle": "この仕事に応募",
     "completeFirst": "応募する前にプロフィール（名前と、ウェブサイト・SNSページ・電話番号のいずれか）を完成させてください。",
     "completeProfile": "プロフィールを完成させる",
+    "signInToApply": "応募するにはログインするか、アカウントを作成してください。すぐにこの仕事に戻ります。",
+    "signIn": "ログインして応募",
     "forwarded_other": "投稿者に送られるのは{{count}}名だけです。",
     "motivation": "あなたがこの仕事に最適な理由は？",
     "motivationPlaceholder": "あなたのストーリーを聞かせてください…",
@@ -596,6 +591,11 @@
     "withdrawn": "この応募は取り下げました。",
     "withdrawnOpen": "この応募は取り下げました。仕事はまだ募集中なので、もう一度応募できます。",
     "applyAgain": "もう一度応募する"
+  },
+  "share": {
+    "label": "共有",
+    "copied": "リンクをコピーしました",
+    "failed": "リンクを共有できませんでした"
   },
   "toasts": {
     "won": "仕事が決まりました！"

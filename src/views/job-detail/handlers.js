@@ -14,6 +14,7 @@ import {
   NO_TIME_LEFT,
 } from "../../constants/index.js"
 import { paths } from "../../routes.js"
+import { signInTarget } from "../../store/guards.js"
 
 export function fieldSet(entity, { field, value }) {
   Form.fieldChange(entity, { path: field, value })
@@ -55,7 +56,7 @@ export function prefill(entity, profile) {
 
 export function applicationSubmit(entity, _, api) {
   if (!signedInId(api)) {
-    api.notify("#router:navigate", paths.login)
+    api.notify("#router:navigate", signInTarget(paths.job(entity.job_id)))
     return
   }
   api.notify(`#${entity.id}:apply`, {
@@ -124,6 +125,10 @@ export const load = handleRequest(
       entity.job = job
       entity.posterStats = posterStats
       entity.posterName = posterName
+      // The poster sees the applications on their own job's page.
+      if (job.posterId && job.posterId === signedInId(api)) {
+        api.notify("#applicationsReceived:open", job.id)
+      }
       if (needsClock(job)) {
         const id = entity.id
         startTick("clock", () => api.notify(`#${id}:clockTick`))

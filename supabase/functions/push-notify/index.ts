@@ -29,7 +29,7 @@ serve(
       .eq("id", id)
       .is("pushed_at", null)
       .select(
-        "user_id, type, job_id, application_id, applicant_name, job_title, jobs(title, status, poster:profiles!jobs_poster_id_fkey(full_name)), applications(applicant:profiles!applications_applicant_id_fkey(full_name)), recipient:profiles!notifications_user_id_fkey(locale)",
+        "user_id, type, job_id, application_id, applicant_name, job_title, jobs(title, poster:profiles!jobs_poster_id_fkey(full_name)), applications(applicant:profiles!applications_applicant_id_fkey(full_name)), recipient:profiles!notifications_user_id_fkey(locale)",
       )
       .maybeSingle()
     if (error) throw error
@@ -48,7 +48,6 @@ serve(
         job_id: data.job_id,
         application_id: data.application_id,
         job_title: job?.title ?? data.job_title ?? null,
-        job_status: job?.status ?? null,
         applicant_name:
           one(one(data.applications)?.applicant)?.full_name ??
           data.applicant_name ??

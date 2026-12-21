@@ -1,48 +1,34 @@
 import { handleRequest } from "@inglorious/store/async"
 import { Form } from "@inglorious/web/form"
 
-import { answerSettlement, proposeAgreement } from "../../api/agreements.js"
-import { fetchApplicants } from "../../api/applications.js"
-import { supabase } from "../../api/client.js"
-import { errorKey } from "../../api/errors.js"
+import { answerSettlement, proposeAgreement } from "../../../api/agreements.js"
+import { fetchApplicants } from "../../../api/applications.js"
+import { supabase } from "../../../api/client.js"
+import { errorKey } from "../../../api/errors.js"
 import {
   fetchProfileReviews,
   fetchProfileStats,
   submitJobReview,
-} from "../../api/reputation.js"
-import { jobTypeTags } from "../../common/job-card/index.js"
-import { suggestedDealAmount } from "../../common/pay.js"
+} from "../../../api/reputation.js"
+import { suggestedDealAmount } from "../../../common/pay.js"
 import {
   DATETIME_LOCAL_LENGTH,
-  FIRST_INDEX,
-  MIN_PHOTOS_TO_NAVIGATE,
   NO_RATING,
   REQUEST_TIMEOUT_MS,
-} from "../../constants/index.js"
-import { canonicalRegion } from "../../data/regions/resolve.js"
-import { emptyReview, isReviewDue } from "./helpers.js"
+} from "../../../constants/index.js"
+import {
+  APPLICATIONS_ID,
+  APPLICATIONS_TITLE_ID,
+  emptyReview,
+  isPast,
+  isReviewDue,
+  SIDE_PANEL_QUERY,
+} from "./helpers.js"
 
 export function expandToggle(entity, application_id) {
   entity.expanded_application_id =
     entity.expanded_application_id === application_id ? null : application_id
   entity.confirming_assign = null
-}
-
-export function photoOpen(entity, index) {
-  entity.photoIndex = index ?? FIRST_INDEX
-  entity.isPhotoPreviewOpen = true
-}
-
-export function photoClose(entity) {
-  entity.isPhotoPreviewOpen = false
-}
-
-export function photoStep(entity, delta) {
-  if (!entity.isPhotoPreviewOpen) return
-  const urls = entity.job_recap?.image_urls ?? []
-  const n = urls.length
-  if (n < MIN_PHOTOS_TO_NAVIGATE) return
-  entity.photoIndex = ((entity.photoIndex ?? FIRST_INDEX) + delta + n) % n
 }
 
 export function reviewFieldSet(entity, { field, value }) {
@@ -64,9 +50,10 @@ export function reviewSubmit(entity, application_id, api) {
   })
 }
 
-export function assignAsk(entity, application_id) {
+export function assignAsk(entity, application_id, api) {
+  const { seeking, pay } = jobOf(api)
   entity.confirming_assign = application_id
-  entity.assign_amount = suggestedDealAmount(entity.seeking, entity.pay)
+  entity.assign_amount = suggestedDealAmount(seeking, pay)
   entity.confirming_reopen = false
 }
 
@@ -117,15 +104,6 @@ export const load = handleRequest(
   {
     async run(job_id) {
       if (!job_id) throw new Error("errors.noJobForApplications")
-
-      const { data: job, error: jobError } = await supabase
-        .from("jobs")
-        .select(
-          "id, setting, title, profession, seeking, status, max_applicants, application_deadline, location, country, region, job_date, created_at, image_urls, details, job_pay(kind, amount_min, amount_max, currency, fee_kind, fee_amount)",
-        )
-        .eq("id", job_id)
-        .single()
-      if (jobError) throw jobError
       const { data: items, error } = await supabase
         .from("applications")
         .select(
@@ -144,45 +122,26 @@ export const load = handleRequest(
         fetchProfileReviews(applicantIds),
         fetchApplicants(items.map((item) => item.id)),
       ])
-      return {
-        job,
-        items: items.map((item) => ({
-          ...item,
-          applicant: applicants[item.id] ?? null,
-          stats: stats[item.applicant_id] ?? null,
-          reviews: reviews[item.applicant_id] ?? [],
-        })),
-      }
+      return items.map((item) => ({
+        ...item,
+        applicant: applicants[item.id] ?? null,
+        stats: stats[item.applicant_id] ?? null,
+        reviews: reviews[item.applicant_id] ?? [],
+      }))
     },
-    success(entity, { job, items }) {
-      entity.job_title = job.title
-      entity.pay = job.job_pay ?? null
-      entity.seeking = job.seeking
-      entity.job_status = job.status
-      entity.job_deadline = job.application_deadline
-      entity.max_applicants = job.max_applicants
-      const [setting, profession] = jobTypeTags(job)
-      entity.job_recap = {
-        status: job.status,
-        setting,
-        profession,
-        location: [job.location, canonicalRegion(job.region), job.country]
-          .filter(Boolean)
-          .join(", "),
-        job_date: job.job_date,
-        application_deadline: job.application_deadline,
-        created_at: job.created_at,
-        image_urls: [...(job.image_urls ?? [])],
-        names:
-          job.details?.spouse_first_name_1 && job.details?.spouse_first_name_2
-            ? `${job.details.spouse_first_name_1} & ${job.details.spouse_first_name_2}`
-            : (job.details?.headliner ?? null),
-        job_type: { setting: job.setting, profession: job.profession },
-        details: { ...job.details },
-      }
+    success(entity, items, api) {
       entity.items = items
-      const due = items.find((item) => isReviewDue(item, job.job_date))
+      const { job_date } = jobOf(api)
+      const due = items.find((item) => isReviewDue(item, job_date))
       if (due) entity.expanded_application_id ??= due.id
+      if (entity.isScrollDue) {
+        entity.isScrollDue = false
+        scrollIntoViewSoon(
+          window.matchMedia(SIDE_PANEL_QUERY).matches
+            ? APPLICATIONS_ID
+            : APPLICATIONS_TITLE_ID,
+        )
+      }
     },
   },
   { toError: (error) => errorKey(error, "errors.loadApplications") },
@@ -280,7 +239,7 @@ export const winnerAssign = handleRequest(
     },
     success(entity, job_id, api) {
       entity.confirming_assign = null
-      api.notify(`#${entity.id}:load`, job_id)
+      api.notify("#jobDetail:load", job_id)
     },
   },
   {
@@ -293,15 +252,11 @@ export const jobReopen = handleRequest(
   "jobReopen",
   {
     async run({ job_id, application_deadline }) {
-      let deadline = null
-      if (application_deadline) {
-        deadline =
-          application_deadline.length === DATETIME_LOCAL_LENGTH
-            ? new Date(application_deadline).toISOString()
-            : application_deadline
-        if (new Date(deadline).getTime() <= Date.now()) {
-          throw new Error("validation.futureDeadline")
-        }
+      const deadline = application_deadline
+        ? toInstant(application_deadline)
+        : null
+      if (deadline && isPast(deadline)) {
+        throw new Error("validation.futureDeadline")
       }
       const { error } = await supabase.rpc("reopen_job", {
         p_job_id: job_id,
@@ -313,7 +268,7 @@ export const jobReopen = handleRequest(
     success(entity, job_id, api) {
       entity.confirming_reopen = false
       entity.reopen_deadline = ""
-      api.notify(`#${entity.id}:load`, job_id)
+      api.notify("#jobDetail:load", job_id)
     },
   },
   {
@@ -321,6 +276,20 @@ export const jobReopen = handleRequest(
     toError: (error) => errorKey(error, "errors.reopenJob"),
   },
 )
+
+// Once the list this update shows is on the page.
+function scrollIntoViewSoon(id) {
+  requestAnimationFrame(() =>
+    document
+      .getElementById(id)
+      ?.scrollIntoView({ behavior: "smooth", block: "start" }),
+  )
+}
+
+// The job these applications are for, as its page loaded it.
+function jobOf(api) {
+  return api.getEntity("jobDetail").job ?? {}
+}
 
 export function clearReopenError(entity) {
   if (!entity.errors) return
@@ -331,13 +300,15 @@ export function clearReopenError(entity) {
 function validateReopen(values) {
   const errors = {}
   const value = values.reopen_deadline
-  if (!value) return errors
-  const iso =
-    value.length === DATETIME_LOCAL_LENGTH
-      ? new Date(value).toISOString()
-      : value
-  if (new Date(iso).getTime() <= Date.now()) {
+  if (value && isPast(toInstant(value))) {
     errors.reopen_deadline = "validation.futureDeadline"
   }
   return errors
+}
+
+// A datetime-local field's value, read in the device's time zone.
+function toInstant(value) {
+  return value.length === DATETIME_LOCAL_LENGTH
+    ? new Date(value).toISOString()
+    : value
 }

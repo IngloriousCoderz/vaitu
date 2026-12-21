@@ -1,6 +1,5 @@
 import { App as AppPlugin } from "@capacitor/app"
 import { SystemBars as SystemBarsPlugin } from "@capacitor/core"
-import { Share as SharePlugin } from "@capacitor/share"
 import { LiveUpdate as LiveUpdatePlugin } from "@capawesome/capacitor-live-update"
 import { createStore } from "@inglorious/store"
 import { liveUpdateManifestUrl } from "@inglorious/supabase"
@@ -11,7 +10,6 @@ import { createPwaUpdate } from "@inglorious/web/app/pwa"
 import { createSystemBars } from "@inglorious/web/app/system-bars"
 import { Keyboard } from "@inglorious/web/device/keyboard"
 import { NetworkStatus } from "@inglorious/web/device/network-status"
-import { createShare } from "@inglorious/web/device/share"
 import { Router, setRoutes } from "@inglorious/web/router"
 
 import { liveAlways, livePage, liveSession } from "../api/live.js"
@@ -23,6 +21,7 @@ import { PlaceSearch } from "../common/place-search/index.js"
 import { PushPrompt } from "../common/push-prompt/index.js"
 import { Safety } from "../common/safety/index.js"
 import { Session } from "../common/session/index.js"
+import { Share } from "../common/share/index.js"
 import { Toasts } from "../common/toasts/index.js"
 import { TranslatedCombobox } from "../common/translated-combobox/index.js"
 import { NativeUpdate } from "../common/update-required/index.js"
@@ -31,11 +30,11 @@ import { routes } from "../routes"
 import { About } from "../views/about/index.js"
 import { ApplicationDetail } from "../views/application-detail/index.js"
 import { ApplicationList } from "../views/application-list/index.js"
-import { ApplicationsReceived } from "../views/applications-received/index.js"
 import { Authentication } from "../views/authentication/index.js"
 import { EraseAccount } from "../views/erase-account/index.js"
 import { CoverCropper } from "../views/job-create/cover-cropper.js"
 import { JobCreate } from "../views/job-create/index.js"
+import { ApplicationsReceived } from "../views/job-detail/applications/index.js"
 import { JobDetail } from "../views/job-detail/index.js"
 import { JobList, searchDebounce } from "../views/job-list/index.js"
 import { MyJobs } from "../views/my-jobs/index.js"
@@ -69,7 +68,8 @@ export const store = createStore({
     ],
     ApplicationsReceived: [
       ApplicationsReceived,
-      livePage(["applications", "jobs"], (e) => e.job_id),
+      // A section of the job's page, live while it shows one.
+      livePage(["applications"], (e) => e.job_id, "jobDetail"),
     ],
     Profile: [Profile, livePage(["applications"])],
     Notifications: [Notifications, liveSession(["notifications"])],
@@ -96,8 +96,7 @@ export const store = createStore({
     NetworkStatus,
     NativeUpdate,
     PushPrompt,
-    // The share sheet in the app, a download for files in a browser.
-    Share: createShare({ plugin: SharePlugin }),
+    Share,
     AnalyticsConsent,
     NotFound,
     Onboarding,

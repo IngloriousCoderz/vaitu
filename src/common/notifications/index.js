@@ -65,28 +65,23 @@ const readAll = optimistic(
 
 const viewportWatchers = new Map()
 
+// What the poster acts on among their job's applications.
+const POSTER_TYPES = new Set([
+  "application_received",
+  "application_withdrawn",
+  "job_outcome_due",
+  "agreement_confirmed",
+  "agreement_rejected",
+  "settlement_contested",
+])
+
 export function pathFor(item) {
-  if (
-    item.type === "application_received" ||
-    item.type === "application_withdrawn"
-  ) {
-    return item.job_status === "open" && item.job_id
-      ? paths.receivedApplications(item.job_id)
-      : item.job_id
-        ? paths.job(item.job_id)
-        : paths.jobs
-  }
   if (item.type === "job_cancelled") return paths.applications
-  if (item.type === "settlement_contested") {
-    if (item.application_id) return paths.application(item.application_id)
-    return item.job_id ? paths.receivedApplications(item.job_id) : paths.jobs
+  if (item.type === "settlement_contested" && item.application_id) {
+    return paths.application(item.application_id)
   }
-  if (
-    item.type === "job_outcome_due" ||
-    item.type === "agreement_confirmed" ||
-    item.type === "agreement_rejected"
-  ) {
-    return item.job_id ? paths.receivedApplications(item.job_id) : paths.jobs
+  if (POSTER_TYPES.has(item.type) && item.job_id) {
+    return paths.jobApplications(item.job_id)
   }
   if (
     item.type === "application_selected" ||

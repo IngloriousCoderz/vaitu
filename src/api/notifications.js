@@ -10,7 +10,7 @@ export async function fetchMyNotifications() {
   const { data, error } = await supabase
     .from("notifications")
     .select(
-      "id, type, is_read, created_at, job_id, application_id, applicant_name, job_title, jobs(id, title, status, setting)",
+      "id, type, is_read, created_at, job_id, application_id, applicant_name, job_title, jobs(id, title, setting)",
     )
     .eq("user_id", user.id)
     .order("created_at", { ascending: false })
@@ -31,7 +31,6 @@ export async function fetchMyNotifications() {
     job_id: row.job_id,
     application_id: row.application_id,
     job_title: row.jobs?.title ?? row.job_title ?? null,
-    job_status: row.jobs?.status ?? null,
     applicant_name:
       applicants[row.application_id]?.full_name ?? row.applicant_name ?? null,
     poster_name: posters[row.job_id] ?? null,

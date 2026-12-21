@@ -16,7 +16,8 @@ export const routes = {
   "/jobs/:jobId/edit": "jobCreate",
 
   "/jobs/:jobId": "jobDetail",
-  "/jobs/:jobId/applications": "applicationsReceived",
+  // The job's page, scrolled to the applications its poster received.
+  "/jobs/:jobId/applications": "jobDetail",
   "/applications/:applicationId": "applicationDetail",
   "/notifications": "notifications",
   "/ranks": "ranks",
@@ -33,8 +34,8 @@ export const paths = {
   myJobs: "/jobs/mine",
   newJob: "/jobs/new",
   job: (jobId) => `/jobs/${jobId}`,
+  jobApplications: (jobId) => `/jobs/${jobId}/applications`,
   editJob: (jobId) => `/jobs/${jobId}/edit`,
-  receivedApplications: (jobId) => `/jobs/${jobId}/applications`,
   applications: "/applications",
   applicationsByStatus: (status) => `/applications?status=${status}`,
   application: (applicationId) => `/applications/${applicationId}`,

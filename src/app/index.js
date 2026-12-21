@@ -22,6 +22,7 @@ import { UpdateBar } from "../common/update-bar/index.js"
 import { NO_UNREAD, NOTIFICATION_BADGE_MAX } from "../constants/index.js"
 import { t } from "../i18n/index.js"
 import { paths } from "../routes"
+import { signInTarget } from "../store/guards.js"
 import { AppDrawer } from "./drawer/index.js"
 import { Fab } from "./fab/index.js"
 import styles from "./style.module.css"
@@ -46,7 +47,6 @@ const CHROME = {
   profile: { tab: "profile" },
   jobDetail: { isTabbarRendered: false },
   jobCreate: { isHidden: true },
-  applicationsReceived: { isHidden: true },
   ranks: { isHidden: true },
   preferences: { tab: "preferences", isHidden: true },
   about: { tab: "about", isHidden: true },
@@ -104,6 +104,9 @@ export const App = {
     }
 
     const showWide = !NO_WIDE_CHROME.has(router.route)
+    // A visitor with no account on a public page, such as a shared job: no
+    // navigation into pages they can't open, just a way to sign in.
+    const isGuest = !api.getEntity("session").user
 
     const updatebar =
       this.renderOfflineBar(api) ||
@@ -114,9 +117,11 @@ export const App = {
       !analytics?.isAsking && this.renderPushPrompt(api, pushPrompt, update)
 
     return this.renderShell({
-      appBar: when(showWide, () => this.renderAppBar(api, router.route)),
-      drawer: when(showWide, () => this.renderDrawer(api, chrome)),
-      isDrawerHidden: shell.isDrawerHidden,
+      appBar: when(showWide, () =>
+        this.renderAppBar(api, router.route, isGuest),
+      ),
+      drawer: when(showWide && !isGuest, () => this.renderDrawer(api, chrome)),
+      isDrawerHidden: shell.isDrawerHidden || isGuest,
       isDrawerCollapsed: shell.isDrawerCollapsed,
       content: html`
         <!-- Wrapped so the page is not a direct flex child of main: a .page
@@ -127,7 +132,7 @@ export const App = {
         ${this.renderAnalyticsConsent(api, analytics)}
       `,
       tabbar: this.renderTabbar(api, chrome),
-      fab: when(chrome.hasFab, () =>
+      fab: when(chrome.hasFab && !isGuest, () =>
         Fab.render({
           pillCount: [updatebar, pushPromptBar].filter(Boolean).length,
           onClick: () => api.notify("#router:navigate", paths.newJob),
@@ -202,7 +207,7 @@ export const App = {
     })
   },
 
-  renderAppBar(api, route) {
+  renderAppBar(api, route, isGuest) {
     const entity = api.getEntity(route)
     const type = entity && api.getType(entity.type)
     const { title, subtitle, back, actions, isBrand } =
@@ -215,18 +220,20 @@ export const App = {
         back,
         () => BackButton.render({ fallback: back }, api),
         () =>
-          IconButton.render({
-            icon: Icon.render({ icon: menuOutline, size: "lg" }),
-            variant: "ghost",
-            color: "secondary",
-            shape: "round",
-            ariaLabel: t("nav.toggle"),
-            className: styles.menuButton,
-            onClick: () =>
-              api.notify("#shell:drawerToggle", {
-                isWide: window.matchMedia(SIDEBAR_QUERY).matches,
-              }),
-          }),
+          when(!isGuest, () =>
+            IconButton.render({
+              icon: Icon.render({ icon: menuOutline, size: "lg" }),
+              variant: "ghost",
+              color: "secondary",
+              shape: "round",
+              ariaLabel: t("nav.toggle"),
+              className: styles.menuButton,
+              onClick: () =>
+                api.notify("#shell:drawerToggle", {
+                  isWide: window.matchMedia(SIDEBAR_QUERY).matches,
+                }),
+            }),
+          ),
       ),
       title: when(
         isBrand,
@@ -236,7 +243,26 @@ export const App = {
         () => title,
       ),
       subtitle,
-      trailing: html`${actions ?? nothing}${this.renderGlobalActions(api, route)}`,
+      trailing: when(
+        isGuest,
+        () => html`${actions ?? nothing}${this.renderGuestActions(api)}`,
+        () =>
+          html`${actions ?? nothing}${this.renderGlobalActions(api, route)}`,
+      ),
+    })
+  },
+
+  renderGuestActions(api) {
+    return Button.render({
+      children: t("auth.logIn"),
+      color: "primary",
+      shape: "pill",
+      size: "md",
+      onClick: () =>
+        api.notify(
+          "#router:navigate",
+          signInTarget(api.getEntity("router").path),
+        ),
     })
   },
 

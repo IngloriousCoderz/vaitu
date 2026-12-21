@@ -5,8 +5,10 @@ import { paths } from "../routes"
 // Deny-by-default: a new route needs a session unless opted out.
 
 const PRE_LOGIN_ROUTES = new Set(["authentication", "onboarding"])
-// The links in the deactivation and notification emails work signed out.
-const PUBLIC_ROUTES = new Set(["eraseAccount", "unsubscribe"])
+// The links in the deactivation and notification emails work signed out, and
+// so does a job's page, for a link shared with colleagues who have no account
+// yet: what a visitor may read of it is up to the database.
+const PUBLIC_ROUTES = new Set(["eraseAccount", "unsubscribe", "jobDetail"])
 
 /**
  * Where a signed-out visitor goes, carrying where they were headed.
@@ -29,6 +31,19 @@ export function signInTarget(path) {
  */
 export function landingForSession(router) {
   return safePath(router.query?.from) ?? paths.jobs
+}
+
+/**
+ * Onboarding for a new account, carrying where the visitor was headed so they
+ * get there once it is done.
+ * @param {{query?: object}} router - The router entity.
+ * @returns {string} A path.
+ */
+export function onboardingTarget(router) {
+  const from = safePath(router?.query?.from)
+  return from
+    ? `${paths.onboarding}?from=${encodeURIComponent(from)}`
+    : paths.onboarding
 }
 
 /**

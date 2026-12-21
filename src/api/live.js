@@ -10,15 +10,19 @@ const source = realtimeSource(supabase)
  * A page: live while its route is open, which is when its `load` would run
  * anyway. Opening it again loads it fresh.
  * @param {string[]} tables
- * @param {(entity: object) => unknown} [payload] What its `load` takes.
+ * @param {(entity: object) => unknown} [payload] What its `load` takes: no
+ *   reload while it is null, as for a section with nothing open.
+ * @param {string} [route] The page's route, for a section of another page.
  */
-export function livePage(tables, payload) {
+export function livePage(tables, payload, route) {
   return withLiveReload({
     source,
     tables,
     payload,
     isLive: (entity, api) =>
-      signedInId(api) != null && api.getEntity("router")?.route === entity.id,
+      signedInId(api) != null &&
+      api.getEntity("router")?.route === (route ?? entity.id) &&
+      (!payload || payload(entity) != null),
   })
 }
 

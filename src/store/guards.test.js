@@ -8,6 +8,7 @@ import {
   isPreLoginPath,
   isPreLoginRoute,
   landingForSession,
+  onboardingTarget,
   routeGuard,
   signInTarget,
 } from "./guards.js"
@@ -39,6 +40,18 @@ describe("landingForSession", () => {
       paths.jobs,
     )
     expect(landingForSession({})).toBe(paths.jobs)
+  })
+})
+
+describe("onboardingTarget", () => {
+  it("carries where the visitor was headed through onboarding", () => {
+    expect(onboardingTarget({ query: { from: "/jobs/abc" } })).toBe(
+      `${paths.onboarding}?from=${encodeURIComponent("/jobs/abc")}`,
+    )
+    expect(onboardingTarget({ query: { from: "//example.com" } })).toBe(
+      paths.onboarding,
+    )
+    expect(onboardingTarget({})).toBe(paths.onboarding)
   })
 })
 
@@ -158,5 +171,14 @@ describe("the public page", () => {
     routeGuard({}, { route: "unsubscribe", path: "/unsubscribe" }, api)
     expect(api.notify).not.toHaveBeenCalled()
     expect(isPreLoginPath(paths.unsubscribe)).toBe(true)
+  })
+
+  it("leaves a signed-out visitor on a shared job", () => {
+    const api = createMockApi({
+      session: { type: "Session", user: null, isOnboardingDue: false },
+    })
+    const notify = vi.spyOn(api, "notify")
+    routeGuard({}, { route: "jobDetail", path: paths.job("abc") }, api)
+    expect(notify).not.toHaveBeenCalled()
   })
 })

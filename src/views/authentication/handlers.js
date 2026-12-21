@@ -3,8 +3,7 @@ import { Form } from "@inglorious/web/form"
 import { sessionUser } from "../../common/session/index.js"
 import { MIN_PASSWORD_LENGTH } from "../../constants/index.js"
 import { currentLocale } from "../../i18n/index.js"
-import { paths } from "../../routes.js"
-import { landingForSession } from "../../store/guards.js"
+import { landingForSession, onboardingTarget } from "../../store/guards.js"
 
 const ROUTER = "router"
 
@@ -34,9 +33,10 @@ export function clearAuthErrors(entity) {
   entity.isValid = true
 }
 
+// Back where the visitor was headed before signing up, such as a shared job.
 export function onboardingFinish(entity, _, api) {
   api.notify("sessionUpdate", { isOnboardingDue: false })
-  api.notify("#router:navigate", paths.jobs)
+  api.notify("#router:navigate", landingForSession(api.getEntity(ROUTER)))
 }
 
 export function emailBack(entity) {
@@ -101,7 +101,7 @@ export function signedIn(entity, { user, isNew }, api) {
   }
   api.notify("#router:navigate", {
     to: isOnboardingDue
-      ? paths.onboarding
+      ? onboardingTarget(api.getEntity(ROUTER))
       : landingForSession(api.getEntity(ROUTER)),
     replace: true,
   })

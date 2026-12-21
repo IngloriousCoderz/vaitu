@@ -3,11 +3,8 @@ import globeOutline from "@iconify-icons/material-symbols/globe-outline"
 import keyboardArrowDownOutline from "@iconify-icons/material-symbols/keyboard-arrow-down-outline"
 import locationOnOutline from "@iconify-icons/material-symbols/location-on-outline"
 import { Button } from "@inglorious/ui/button"
-import { Card } from "@inglorious/ui/card"
-import { Flex } from "@inglorious/ui/flex"
 import { Icon } from "@inglorious/ui/icon"
 import { Input } from "@inglorious/ui/input"
-import { Lightbox } from "@inglorious/ui/lightbox"
 import { RadioGroup } from "@inglorious/ui/radio-group"
 import { Rating } from "@inglorious/ui/rating"
 import { Textarea } from "@inglorious/ui/textarea"
@@ -15,323 +12,175 @@ import { html, nothing } from "@inglorious/web"
 import { when } from "@inglorious/web/directives/when"
 import { getFieldError } from "@inglorious/web/form"
 
-import { Badges } from "../../common/badges/index.js"
-import { ConfirmDialog } from "../../common/confirm-dialog/index.js"
-import { ErrorAlert } from "../../common/error-alert/index.js"
-import { isSettlementOpen, JobDeal } from "../../common/job-deal/index.js"
-import { LoadStatus } from "../../common/load-status/index.js"
-import { Page } from "../../common/page/index.js"
-import { formatFee, formatPay, hasDeal } from "../../common/pay.js"
-import { telUrl, websiteLabel } from "../../common/profile.js"
-import { ProfileAvatar } from "../../common/profile-avatar/index.js"
-import { SafetyButton } from "../../common/safety/index.js"
-import { StatusChip } from "../../common/status-chip/index.js"
+import { Badges } from "../../../common/badges/index.js"
+import { ConfirmDialog } from "../../../common/confirm-dialog/index.js"
+import { ErrorAlert } from "../../../common/error-alert/index.js"
+import { isSettlementOpen, JobDeal } from "../../../common/job-deal/index.js"
+import { LoadStatus } from "../../../common/load-status/index.js"
+import { hasDeal } from "../../../common/pay.js"
+import { telUrl, websiteLabel } from "../../../common/profile.js"
+import { ProfileAvatar } from "../../../common/profile-avatar/index.js"
+import { SafetyButton } from "../../../common/safety/index.js"
+import { StatusChip } from "../../../common/status-chip/index.js"
+import { DATETIME_LOCAL_LENGTH } from "../../../constants/index.js"
+import { t } from "../../../i18n/index.js"
 import {
-  COVER_IMAGES,
-  COVER_INDEX,
-  DATE_ISO_LENGTH,
-  DATETIME_LOCAL_LENGTH,
-  FIRST_INDEX,
-} from "../../constants/index.js"
-import { detailLabel } from "../../data/job-taxonomy.js"
-import { currentLocale, t } from "../../i18n/index.js"
-import { detailsFor } from "../job-list/job-settings.js"
-import { isReviewDue } from "./helpers.js"
+  APPLICATIONS_ID,
+  APPLICATIONS_TITLE_ID,
+  isPast,
+  isReviewDue,
+} from "./helpers.js"
 import styles from "./style.module.css"
 
 const OUTCOMES = ["completed", "no_show", "cancelled"]
 
 export const template = {
-  render(props, api) {
-    return this.renderApplicationsReceived(props, api)
-  },
-
-  renderApplicationsReceived({
+  // Where anyone else applies: how the shortlist stands, and reopening the job
+  // once it has closed.
+  renderApplicationsPanel({
     entity,
-    onToggle,
-    onSelect,
-    onReject,
-    onUnshortlist,
-    onUnreject,
-    onAskAssign,
-    onAssign,
-    onCancelAssign,
-    onAssignAmount,
-    onDealDraft,
-    onDealPropose,
-    onDealSettle,
+    job,
     onAskReopen,
     onReopenDeadline,
     onReopen,
     onCancelReopen,
-    onReviewField,
-    onReviewSubmit,
-    onReport,
-    onPhotoOpen,
-    onPhotoClose,
-    onPhotoStep,
   }) {
-    const { items, status, error } = entity
-    const selected_count = items.filter(
-      (i) => i.status === "shortlisted",
-    ).length
-    const max_reached =
-      entity.max_applicants != null && selected_count >= entity.max_applicants
-    const photos = entity.job_recap?.image_urls ?? []
-
-    return Page.render({
-      variant: "stickyFlat",
-      wide: true,
-      children: [
-        Lightbox.render({
-          images: photos,
-          index: entity.photoIndex,
-          isOpen: entity.isPhotoPreviewOpen,
-          label: t("common.photoPreview"),
-          closeLabel: t("common.photoClose"),
-          previousLabel: t("common.photoPrevious"),
-          nextLabel: t("common.photoNext"),
-          onStep: onPhotoStep,
-          onClose: onPhotoClose,
-        }),
-        html`
-          <header class=${styles.header}>
-            ${when(
-              entity.job_status === "assigned" ||
-                entity.job_status === "closed",
+    const isAssigned = job.status === "assigned"
+    const needsDeadline = isPast(job.application_deadline)
+    return html`
+      <h3 id=${APPLICATIONS_TITLE_ID} class=${styles.title}>
+        ${t("received.title")}
+      </h3>
+      <p class=${styles.summary}>
+        ${t("received.summary", {
+          shortlisted: shortlistedCount(entity.items),
+          received: entity.items.length,
+        })}
+      </p>
+      ${when(
+        isAssigned || job.status === "closed",
+        () => html`
+          ${Button.render({
+            children: t("received.reopen"),
+            color: "primary",
+            shape: "pill",
+            size: "md",
+            isFullWidth: true,
+            onClick: onAskReopen,
+          })}
+          ${ConfirmDialog.render({
+            id: "reopen-confirm",
+            isOpen: entity.confirming_reopen,
+            message: isAssigned
+              ? t("received.reopenAssigned")
+              : t("received.reopenClosed"),
+            children: when(
+              needsDeadline,
               () => html`
-                ${Button.render({
-                  children: t("received.reopen"),
-                  color: "primary",
-                  shape: "pill",
-                  size: "md",
-                  isFullWidth: true,
-                  onClick: onAskReopen,
-                })}
-                ${ConfirmDialog.render({
-                  id: "reopen-confirm",
-                  isOpen: entity.confirming_reopen,
-                  message:
-                    entity.job_status === "assigned"
-                      ? t("received.reopenAssigned")
-                      : t("received.reopenClosed"),
-                  children: when(
-                    deadlinePast(entity.job_deadline),
-                    () => html`
-                      <div class=${styles.field}>
-                        <span>${t("received.newDeadline")}</span>
-                        ${Input.render({
-                          id: "received-reopen-deadline",
-                          inputType: "datetime-local",
-                          value: entity.reopen_deadline ?? "",
-                          isFullWidth: true,
-                          error: t(getFieldError(entity, "reopen_deadline")),
-                          onChange: onReopenDeadline,
-                        })}
-                      </div>
-                    `,
-                  ),
-                  error: entity.saveStatus === "error" ? error : null,
-                  confirmLabel: t("received.yesReopen"),
-                  busyLabel: t("received.reopening"),
-                  cancelLabel:
-                    entity.job_status === "assigned"
-                      ? t("received.keepAssigned")
-                      : t("received.keepClosed"),
-                  tone: "primary",
-                  isBusy: entity.saveStatus === "loading",
-                  isDisabled:
-                    deadlinePast(entity.job_deadline) &&
-                    (entity.reopen_deadline ?? "").length !==
-                      DATETIME_LOCAL_LENGTH,
-                  onConfirm: onReopen,
-                  onCancel: onCancelReopen,
-                })}
+                <div class=${styles.field}>
+                  <span>${t("received.newDeadline")}</span>
+                  ${Input.render({
+                    id: "received-reopen-deadline",
+                    inputType: "datetime-local",
+                    value: entity.reopen_deadline,
+                    isFullWidth: true,
+                    error: t(getFieldError(entity, "reopen_deadline")),
+                    onChange: onReopenDeadline,
+                  })}
+                </div>
               `,
-            )}
-          </header>
-
-          ${when(entity.job_recap, () =>
-            this.renderRecap(
-              entity.job_recap,
-              selected_count,
-              entity.max_applicants,
-              entity.seeking,
-              entity.pay,
-              onPhotoOpen,
             ),
-          )}
-
-          <main class=${styles.list}>
-            ${LoadStatus.render({
-              isError: status === "error" && !items.length,
-              error,
-              isLoading: status === "loading" && !items.length,
-              isEmpty: !items.length,
-              emptyText:
-                entity.job_status === "open"
-                  ? t("received.none")
-                  : t("received.noneReceived"),
-              content: () =>
-                items.map((item) =>
-                  this.renderApplicant({
-                    item,
-                    expanded: entity.expanded_application_id === item.id,
-                    max_reached,
-                    confirming_assign: entity.confirming_assign === item.id,
-                    assign_amount: entity.assign_amount,
-                    seeking: entity.seeking,
-                    has_deal: hasDeal(entity.seeking, entity.pay),
-                    deal_draft: entity.deal_draft,
-                    is_deal_busy: entity.dealStatus === "loading",
-                    deal_error: entity.dealError,
-                    onAssignAmount,
-                    onDealDraft,
-                    onDealPropose,
-                    onDealSettle,
-                    status: entity.saveStatus,
-                    error,
-                    job_assigned: entity.job_status === "assigned",
-                    job_date: entity.job_recap?.job_date,
-                    review: {
-                      ...entity.review,
-                      status: entity.reviewStatus,
-                      error: entity.reviewError,
-                    },
-                    onReviewField,
-                    onReviewSubmit,
-                    onReport,
-                    onToggle,
-                    onSelect,
-                    onReject,
-                    onUnshortlist,
-                    onUnreject,
-                    onAskAssign,
-                    onAssign,
-                    onCancelAssign,
-                  }),
-                ),
-            })}
-            ${ErrorAlert.render({
-              error:
-                (status === "error" || entity.saveStatus === "error") &&
-                items.length
-                  ? error
-                  : null,
-              className: styles.error,
-            })}
-          </main>
+            error: entity.saveStatus === "error" ? entity.error : null,
+            confirmLabel: t("received.yesReopen"),
+            busyLabel: t("received.reopening"),
+            cancelLabel: isAssigned
+              ? t("received.keepAssigned")
+              : t("received.keepClosed"),
+            tone: "primary",
+            isBusy: entity.saveStatus === "loading",
+            isDisabled:
+              needsDeadline &&
+              entity.reopen_deadline.length !== DATETIME_LOCAL_LENGTH,
+            onConfirm: onReopen,
+            onCancel: onCancelReopen,
+          })}
         `,
-      ],
-    })
+      )}
+    `
   },
 
-  renderRecap(recap, shortlisted, maxApplicants, seeking, pay, onPhotoOpen) {
-    const fee = seeking === "substitute" ? formatFee(pay) : null
-    const photos = recap.image_urls ?? []
-    const rows = [
-      [t("received.status"), translatedValue("status.", recap.status)],
-      [t("fields.setting"), recap.setting],
-      [t("fields.profession"), recap.profession],
-      ...(recap.names ? [[t("received.names"), recap.names]] : []),
-      ...detailsFor(recap.job_type).flatMap((detail) => {
-        const values = recap.details[detail.id] ?? []
-        return values.length
-          ? [[detail.label, values.map(detailLabel).join(", ")]]
-          : []
-      }),
-      [t("pay.seeking"), t(`pay.seekingKinds.${seeking}`)],
-      [t("received.location"), recap.location || "—"],
-      [t("received.jobDate"), formatDay(recap.job_date)],
-      [t("received.deadline"), formatDeadline(recap.application_deadline)],
-      [t(`pay.title.${seeking}`), formatPay(pay)],
-      ...(fee ? [[t("pay.feeTitle"), fee]] : []),
-      [t("received.shortlist"), `${shortlisted}/${maxApplicants ?? "—"}`],
-      [
-        t("received.created"),
-        formatDay((recap.created_at ?? "").slice(FIRST_INDEX, DATE_ISO_LENGTH)),
-      ],
-    ]
-    return Card.render({
-      element: "div",
-      className: styles.recap,
-      body: html`
-        ${when(
-          photos.length,
-          () =>
-            html`<div class=${styles.recapPhotos}>
-              <button
-                type="button"
-                class=${styles.recapCover}
-                @click=${() => onPhotoOpen(COVER_INDEX)}
-              >
-                <img src=${photos[COVER_INDEX]} alt="" />
-              </button>
-              ${when(photos.length > COVER_IMAGES, () =>
-                Flex.render({
-                  gap: "sm",
-                  wrap: "wrap",
-                  className: styles.recapGallery,
-                  children: photos.slice(COVER_IMAGES).map(
-                    (url, i) =>
-                      html`<button
-                        type="button"
-                        class=${styles.recapThumb}
-                        @click=${() => onPhotoOpen(i + COVER_IMAGES)}
-                      >
-                        <img src=${url} alt="" />
-                      </button>`,
-                  ),
-                }),
-              )}
-            </div>`,
-        )}
-        <dl class=${styles.recapList}>
-          ${rows.map(
-            ([label, value]) => html`
-              <div class=${styles.recapRow}>
-                <dt>${label}</dt>
-                <dd>${value}</dd>
-              </div>
-            `,
-          )}
-        </dl>
-      `,
-    })
+  renderApplicationsList({ entity, job, ...callbacks }) {
+    const { items, status, error } = entity
+    const isMaxReached =
+      job.max_applicants != null &&
+      shortlistedCount(items) >= job.max_applicants
+
+    return html`
+      <section id=${APPLICATIONS_ID} class=${styles.list}>
+        ${LoadStatus.render({
+          isError: status === "error" && !items.length,
+          error,
+          isLoading: status === "loading" && !items.length,
+          isEmpty: !items.length,
+          emptyText:
+            job.status === "open"
+              ? t("received.none")
+              : t("received.noneReceived"),
+          content: () =>
+            items.map((item) =>
+              this.renderApplicant({
+                ...callbacks,
+                item,
+                job,
+                entity,
+                isExpanded: entity.expanded_application_id === item.id,
+                isMaxReached,
+              }),
+            ),
+        })}
+        ${ErrorAlert.render({
+          error:
+            (status === "error" || entity.saveStatus === "error") &&
+            items.length
+              ? error
+              : null,
+          className: styles.error,
+        })}
+      </section>
+    `
   },
 
   renderApplicant({
     item,
-    expanded,
-    max_reached,
-    confirming_assign,
-    assign_amount,
-    seeking,
-    has_deal,
-    deal_draft,
-    is_deal_busy,
-    deal_error,
+    job,
+    entity,
+    isExpanded: expanded,
+    isMaxReached: max_reached,
     onAssignAmount,
     onDealDraft,
     onDealPropose,
     onDealSettle,
-    status,
-    error,
-    job_assigned,
-    job_date,
-    review,
     onReviewField,
     onReviewSubmit,
     onReport,
     onToggle,
     onSelect,
     onReject,
-    onUnshortlist,
-    onUnreject,
+    onBackToPending,
     onAskAssign,
     onAssign,
     onCancelAssign,
   }) {
+    const { seeking, job_date } = job
+    const has_deal = hasDeal(seeking, job.pay)
+    const job_assigned = job.status === "assigned"
+    const status = entity.saveStatus
+    const { error } = entity
+    const review = {
+      ...entity.review,
+      status: entity.reviewStatus,
+      error: entity.reviewError,
+    }
     const applicant = item.applicant ?? {}
     return html`
       <article class=${styles.card}>
@@ -421,9 +270,9 @@ export const template = {
                     job_date,
                     review: item.job_reviews,
                   }),
-                  draft: deal_draft,
-                  isBusy: is_deal_busy,
-                  error: deal_error,
+                  draft: entity.deal_draft,
+                  isBusy: entity.dealStatus === "loading",
+                  error: entity.dealError,
                   onDraft: onDealDraft,
                   onPropose: () => onDealPropose(item.id),
                   onSettle: (isSettled) => onDealSettle(item.id, isSettled),
@@ -472,7 +321,7 @@ export const template = {
                           variant: "outline",
                           shape: "pill",
                           size: "md",
-                          onClick: () => onUnreject(item.id),
+                          onClick: () => onBackToPending(item.id),
                         })}
                       `,
                     )}
@@ -495,12 +344,12 @@ export const template = {
                       variant: "outline",
                       shape: "pill",
                       size: "md",
-                      onClick: () => onUnshortlist(item.id),
+                      onClick: () => onBackToPending(item.id),
                     })}
                   </div>
                   ${ConfirmDialog.render({
                     id: `assign-confirm-${item.id}`,
-                    isOpen: confirming_assign,
+                    isOpen: entity.confirming_assign === item.id,
                     message: t("received.assignConfirm"),
                     children: has_deal
                       ? Input.render({
@@ -508,7 +357,7 @@ export const template = {
                           label: t(`deal.amountLabel.${seeking}`),
                           hint: t(`deal.amountHint.${seeking}`),
                           inputType: "number",
-                          value: assign_amount,
+                          value: entity.assign_amount,
                           isFullWidth: true,
                           onChange: onAssignAmount,
                         })
@@ -639,36 +488,6 @@ export const template = {
   },
 }
 
-function deadlinePast(iso) {
-  if (!iso) return false
-  return new Date(iso).getTime() <= Date.now()
-}
-
-function formatDay(iso) {
-  if (!iso) return "—"
-  return new Date(`${iso}T00:00`).toLocaleDateString(currentLocale(), {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  })
-}
-
-function formatDeadline(iso) {
-  if (!iso) return "—"
-  return new Date(iso).toLocaleString(currentLocale(), {
-    month: "short",
-    day: "numeric",
-    hour: "numeric",
-    minute: "2-digit",
-  })
-}
-
-function prettyValue(value) {
-  if (!value) return "—"
-  return value.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())
-}
-
-function translatedValue(prefix, value) {
-  if (!value) return "—"
-  return t(`${prefix}${value}`, { defaultValue: prettyValue(value) })
+function shortlistedCount(items) {
+  return items.filter((item) => item.status === "shortlisted").length
 }

@@ -336,6 +336,7 @@
     "noneWithStatus": "Nothing with this status."
   },
   "received": {
+    "title": "Applications",
     "summary": "{{shortlisted}} shortlisted · {{received}} received",
     "reopenAssigned": "Reopen this job? Applications keep their status and you can adjust the shortlist again.",
     "reopenClosed": "Reopen this job? New applications will be accepted again.",
@@ -347,13 +348,6 @@
     "reopen": "Reopen job",
     "none": "No applications yet.",
     "noneReceived": "No applications received.",
-    "status": "Status",
-    "names": "Names",
-    "location": "Location",
-    "jobDate": "Date",
-    "deadline": "Application deadline",
-    "shortlist": "Shortlist",
-    "created": "Created",
     "shortlistAction": "Shortlist",
     "reject": "Reject",
     "backToPending": "Back to pending",
@@ -578,7 +572,6 @@
   "detail": {
     "description": "About the job",
     "postedBy": "Posted by {{name}}",
-    "reviewApplications": "Review the applications you received",
     "closed": "Applications are closed for this job.",
     "sent": "Application sent!",
     "feedback": "You will receive feedback within a few days.",
@@ -586,6 +579,8 @@
     "applyTitle": "Apply for this job",
     "completeFirst": "Complete your profile (your name, plus a website, social page or phone number) before applying.",
     "completeProfile": "Complete profile",
+    "signInToApply": "Sign in or create an account to apply: you'll come straight back to this job.",
+    "signIn": "Sign in to apply",
     "forwarded_one": "Only {{count}} name will be forwarded to the poster.",
     "forwarded_other": "Only {{count}} names will be forwarded to the poster.",
     "motivation": "Why are you the ideal candidate for this job?",
@@ -607,6 +602,11 @@
     "withdrawn": "You withdrew this application.",
     "withdrawnOpen": "You withdrew this application. The job is still open, so you can apply again.",
     "applyAgain": "Apply again"
+  },
+  "share": {
+    "label": "Share",
+    "copied": "Link copied",
+    "failed": "Couldn't share the link"
   },
   "toasts": {
     "won": "You got the job!"

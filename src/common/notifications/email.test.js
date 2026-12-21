@@ -33,7 +33,6 @@ function row(fields = {}) {
     job_id: "e1",
     application_id: "a1",
     job_title: "Ada & Ben",
-    job_status: "open",
     applicant_name: "Carla",
     poster_name: "Luca",
     ...fields,

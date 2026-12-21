@@ -32,7 +32,6 @@ function notification(fields = {}) {
     job_id: "e1",
     application_id: "a1",
     job_title: "Ada & Ben",
-    job_status: "open",
     applicant_name: "Carla",
     poster_name: "Luca",
     ...fields,
@@ -53,7 +52,6 @@ describe("push-notify's copies", () => {
   it.each(TYPES)("lands a %s push where the feed's row lands", (type) => {
     for (const fields of [
       { type },
-      { type, job_status: "closed" },
       { type, job_id: null },
       { type, application_id: null },
     ]) {

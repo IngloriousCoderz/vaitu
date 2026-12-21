@@ -16,7 +16,6 @@ const TAB_POSITIONS = {
 const SLIDING_ROUTES = new Set([
   "jobDetail",
   "jobCreate",
-  "applicationsReceived",
   "applicationDetail",
   "ranks",
 ])
