@@ -29,7 +29,7 @@ The rest, client IDs and secrets, go to Supabase only. The local stack reads the
 - The web client lists `http://localhost:5173` and `https://app.vaitu.net` as JavaScript origins and redirect URIs.
 - The iOS client's URL scheme, `com.googleusercontent.apps.…`, goes in `native.urlSchemes` too, so Google comes back to the app.
 - An **Android** client for `it.ingloriouscoderz.vaitu` lists the SHA-1 fingerprint of each key that signs the app: the debug key, the upload key and Play's app signing key.
-- In Supabase, the Google provider takes the web and iOS client IDs, separated by a comma, and the web client's secret.
+- In Supabase, the Google provider takes the web and iOS client IDs, separated by a comma. An ID token needs no secret.
 
 ### Apple
 

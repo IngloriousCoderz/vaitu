@@ -116,7 +116,7 @@
     "@inglorious/supabase": "^0.16.0",
     "@inglorious/ui": "^9.22.2",
     "@inglorious/utils": "^5.15.0",
-    "@inglorious/web": "^6.38.0",
+    "@inglorious/web": "^6.38.1",
     "@supabase/supabase-js": "^2.121.0",
     "firebase": "^13.5.1",
     "fix-webm-duration": "^1.0.6"
