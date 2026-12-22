@@ -5,11 +5,15 @@ import { getFieldError, getFieldValue } from "@inglorious/web/form"
 import { ErrorAlert } from "../../common/error-alert/index.js"
 import { FormActions } from "../../common/form-actions/index.js"
 import { t } from "../../i18n/index.js"
+import { OtherWays } from "./other-ways.js"
 import styles from "./style.module.css"
 import { SubmitButton } from "./submit-button"
 
 export const EmailStep = {
-  render({ entity, isBusy, error, onField, onCheckEmail }, api) {
+  render(
+    { entity, isBusy, error, onField, onCheckEmail, onProvider, onPasskey },
+    api,
+  ) {
     return html`
       <div class=${styles.step} key="email">
         <form
@@ -50,6 +54,7 @@ export const EmailStep = {
             }),
           })}
         </form>
+        ${OtherWays.render({ entity, isBusy, onProvider, onPasskey })}
         <div class=${styles.language}>${api.render("language")}</div>
       </div>
     `

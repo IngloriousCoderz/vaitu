@@ -61,6 +61,34 @@
   border: 0;
 }
 
+.otherWays {
+  display: flex;
+  flex-direction: column;
+  gap: var(--iw-space-2);
+  margin-top: var(--iw-space-4);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: var(--iw-space-3);
+  margin: 0 0 var(--iw-space-2);
+  font-size: var(--iw-font-size-sm);
+  color: var(--vmuted-text);
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid currentColor;
+  opacity: 0.3;
+}
+
+.otherWays .subtitle {
+  margin-top: var(--iw-space-2);
+}
+
 .language {
   display: flex;
   justify-content: center;

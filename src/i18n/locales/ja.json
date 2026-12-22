@@ -253,7 +253,10 @@
     "invalidCredentials": "メールアドレスかパスワードが違います。",
     "accountExists": "このメールアドレスのアカウントはすでにあります。",
     "rateLimited": "試行回数が多すぎます。数分後にもう一度お試しください。",
-    "resetPassword": "パスワードを変更できませんでした。もう一度お試しください。"
+    "resetPassword": "パスワードを変更できませんでした。もう一度お試しください。",
+    "passkeyExists": "このデバイスには、すでにこのアカウントのパスキーがあります。",
+    "identityExists": "そのアカウントは、すでに別のVaituアカウントへのログインに使われています。",
+    "lastIdentity": "ログインできる方法がこれしか残っていません。"
   },
   "auth": {
     "welcome": "Vaituへようこそ",
@@ -290,7 +293,16 @@
     "newPassword": "新しいパスワード",
     "resetSubmit": "保存してログイン",
     "codeOffer": "代わりにメールでコードを受け取る",
-    "signInCodeSent": "<strong>{{email}}</strong> にログインコードを送りました。"
+    "signInCodeSent": "<strong>{{email}}</strong> にログインコードを送りました。",
+    "or": "または",
+    "continueWith": {
+      "google": "Googleで続ける",
+      "apple": "Appleで続ける",
+      "microsoft": "Microsoftで続ける",
+      "facebook": "Facebookで続ける",
+      "linkedin": "LinkedInで続ける"
+    },
+    "passkeySignIn": "パスキーでログイン"
   },
   "onboarding": {
     "title": "プロフィールを完成させましょう",
@@ -424,7 +436,12 @@
     "deactivateConfirm": "アカウントを無効化しますか？募集中の仕事は削除され、応募は取り下げられます。これから行う当選済みの仕事も含まれ、辞退として記録されます。当選者の決まった過去の仕事と統計は残ります。戻るには再度サインインしてください。アカウントを完全に消去するリンクもメールでお送りします。",
     "yesDeactivate": "はい、無効化する",
     "deactivating": "無効化中…",
-    "deleteAccount": "アカウントを削除"
+    "deleteAccount": "アカウントを削除",
+    "passkeyAdd": "パスキーを追加",
+    "passkeyAdded": "パスキーを追加しました。次回からはパスキーでログインできます。",
+    "waysIn": "ログイン方法",
+    "connect": "{{provider}}を連携",
+    "disconnect": "{{provider}}の連携を解除"
   },
   "preferences": {
     "title": "設定",

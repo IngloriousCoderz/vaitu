@@ -17,6 +17,7 @@ const ERRORS = {
   weakPassword: "errors.weakPassword",
   invalidCredentials: "errors.invalidCredentials",
   accountExists: "errors.accountExists",
+  passkeyExists: "errors.passkeyExists",
   rateLimited: "errors.rateLimited",
   captcha: "errors.captcha",
   network: "errors.offline",
@@ -57,7 +58,9 @@ export const template = {
   },
 }
 
-function errorFor({ error, step }) {
+function errorFor({ error, step, isSigningInElsewhere }) {
   if (!error) return null
-  return ERRORS[error] ?? STEP_ERRORS[step]
+  return (
+    ERRORS[error] ?? (isSigningInElsewhere ? "errors.login" : STEP_ERRORS[step])
+  )
 }

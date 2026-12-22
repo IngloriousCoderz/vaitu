@@ -256,7 +256,10 @@
     "invalidCredentials": "Wrong email or password.",
     "accountExists": "There's already an account with this email.",
     "rateLimited": "Too many attempts. Try again in a few minutes.",
-    "resetPassword": "We couldn't change your password. Please try again."
+    "resetPassword": "We couldn't change your password. Please try again.",
+    "passkeyExists": "This device already has a passkey for your account.",
+    "identityExists": "That account already logs in to another Vaitu account.",
+    "lastIdentity": "It's the only way left to log in."
   },
   "auth": {
     "welcome": "Welcome to Vaitu",
@@ -293,7 +296,16 @@
     "newPassword": "New password",
     "resetSubmit": "Save and log in",
     "codeOffer": "Email me a code instead",
-    "signInCodeSent": "We sent a sign-in code to <strong>{{email}}</strong>."
+    "signInCodeSent": "We sent a sign-in code to <strong>{{email}}</strong>.",
+    "or": "or",
+    "continueWith": {
+      "google": "Continue with Google",
+      "apple": "Continue with Apple",
+      "microsoft": "Continue with Microsoft",
+      "facebook": "Continue with Facebook",
+      "linkedin": "Continue with LinkedIn"
+    },
+    "passkeySignIn": "Log in with a passkey"
   },
   "onboarding": {
     "title": "Complete your profile",
@@ -431,7 +443,12 @@
     "deactivateConfirm": "Deactivate your account? Your open jobs are deleted and your applications are withdrawn, including wins for jobs still to come, which count as dropouts. Past jobs with winners and your stats stay. To come back, sign in again. We'll also email you a link to erase your account for good.",
     "yesDeactivate": "Yes, deactivate",
     "deactivating": "Deactivating…",
-    "deleteAccount": "Delete account"
+    "deleteAccount": "Delete account",
+    "passkeyAdd": "Add a passkey",
+    "passkeyAdded": "Passkey added: next time, log in with it.",
+    "waysIn": "Ways to log in",
+    "connect": "Connect {{provider}}",
+    "disconnect": "Disconnect {{provider}}"
   },
   "preferences": {
     "title": "Preferences",

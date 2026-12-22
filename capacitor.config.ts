@@ -33,6 +33,19 @@ const config: CapacitorConfig = {
     FirebaseMessaging: {
       presentationOptions: ["badge"],
     },
+    // Only the SDKs of the providers signing in natively: the others go
+    // through the system browser, and Facebook's would add the advertising ID
+    // permission.
+    SocialLogin: {
+      providers: {
+        google: true,
+        apple: true,
+        facebook: false,
+        twitter: false,
+      },
+    },
+    // The site whose passkeys the app shares: it serves public/.well-known.
+    CapacitorPasskey: { origin: "https://app.vaitu.net" },
   },
   experimental: {
     ios: {

@@ -1,9 +1,12 @@
+import { CapacitorPasskey } from "@capgo/capacitor-passkey"
+import { SocialLogin } from "@capgo/capacitor-social-login"
 import { supabaseAuth } from "@inglorious/supabase"
 
 import { REQUEST_TIMEOUT_MS } from "../constants/index.js"
 import { captcha, supabase } from "./client.js"
 
 const STATUS_TOO_MANY_REQUESTS = 429
+const APP_ID = "it.ingloriouscoderz.vaitu"
 
 const auth = supabaseAuth(supabase, {
   captcha,
@@ -16,7 +19,8 @@ const auth = supabaseAuth(supabase, {
  * after a while and says when it is rate-limited, signing in tells whether
  * the account still owes its onboarding, which decides where the app goes
  * next, and a sign-in code never creates an account, which only sign-up does,
- * with a name and the terms accepted.
+ * with a name and the terms accepted. A provider or a passkey signs in the
+ * same way, a provider creating the account on first use.
  */
 export const authAdapter = {
   ...auth,
@@ -38,6 +42,21 @@ export const authAdapter = {
     return withOnboarding(await auth.updatePassword(password))
   },
 
+  async signInWithIdToken(provider, credentials) {
+    const { user, isNew } = await auth.signInWithIdToken(provider, credentials)
+    return { user: await withOnboarding(user), isNew }
+  },
+
+  async finishRedirect(callbackUrl) {
+    const signIn = await auth.finishRedirect(callbackUrl)
+    if (!signIn) return null
+    return { user: await withOnboarding(signIn.user), isNew: signIn.isNew }
+  },
+
+  async signInWithPasskey() {
+    return withOnboarding(await auth.signInWithPasskey())
+  },
+
   errorCode(error) {
     if (error?.context?.status === STATUS_TOO_MANY_REQUESTS) {
       return "rateLimited"
@@ -45,6 +64,28 @@ export const authAdapter = {
     return auth.errorCode(error)
   },
 }
+
+// In the browser, the providers' popups come back to this address, which
+// their consoles list.
+export const socialLogin = {
+  plugin: SocialLogin,
+  google: {
+    webClientId: import.meta.env.VITE_GOOGLE_WEB_CLIENT_ID,
+    iOSClientId: import.meta.env.VITE_GOOGLE_IOS_CLIENT_ID,
+    // Only the ID token is needed, not access to Google's APIs.
+    skipAuthOnlyAuthorizationAfterSignIn: true,
+    redirectUrl: globalThis.location?.origin,
+  },
+  apple: {
+    clientId: import.meta.env.VITE_APPLE_SERVICES_ID,
+    redirectUrl: globalThis.location?.origin,
+  },
+  // native.urlSchemes registers it: the system browser comes back to it.
+  callbackScheme: APP_ID,
+}
+
+// The browser's WebAuthn, for passkeys in the native app.
+export const passkey = { plugin: CapacitorPasskey }
 
 async function withOnboarding(user) {
   const { data, error } = await supabase

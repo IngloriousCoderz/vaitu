@@ -100,7 +100,12 @@ Until both are set, notifications still reach the bell but no push is sent.
 cloud project these live under Authentication → URL Configuration:
 
 - **Site URL** → `https://app.vaitu.net`
-- **Redirect URLs** → add `https://app.vaitu.net/**`, plus any preview domain
+- **Redirect URLs** → add `https://app.vaitu.net/**`, plus any preview domain,
+  and `it.ingloriouscoderz.vaitu://**` for the app's sign-ins through the
+  system browser
+
+The sign-in providers, manual linking and passkeys are set up as
+[Sign-in](sign-in.md#keys) describes.
 
 Neither affects CORS. Signup asks for `<origin>/onboarding` as the
 confirmation link's target; an origin missing from Redirect URLs falls back to
@@ -151,14 +156,18 @@ and terms. It is required.
 it, the app sends no CAPTCHA token, which only works while CAPTCHA protection
 is off in Supabase.
 
+`VITE_GOOGLE_WEB_CLIENT_ID`, `VITE_GOOGLE_IOS_CLIENT_ID` and
+`VITE_APPLE_SERVICES_ID` are the client IDs of Google's and Apple's sign-in
+(see [Sign-in](sign-in.md#keys)).
+
 `VITE_CONTACT_EMAIL` receives the requests for new professions. Without it, the
 "Profession missing?" link is hidden. Adding the profession is described in
 [Job taxonomy](job-taxonomy.md#adding-a-setting-or-a-profession).
 
 ```bash
 # Vercel: VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY, VITE_CONTACT_EMAIL,
-# VITE_SITE_URL, VITE_TURNSTILE_SITE_KEY and the
-# six VITE_FIREBASE_*
+# VITE_SITE_URL, VITE_TURNSTILE_SITE_KEY, VITE_GOOGLE_WEB_CLIENT_ID,
+# VITE_GOOGLE_IOS_CLIENT_ID, VITE_APPLE_SERVICES_ID and the six VITE_FIREBASE_*
 # set in Project Settings → Environment Variables (Production), then redeploy
 pnpm build          # emits dist/
 ```

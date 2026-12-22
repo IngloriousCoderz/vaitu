@@ -1,7 +1,7 @@
 import { createAuth } from "@inglorious/web/auth"
 import { Form } from "@inglorious/web/form"
 
-import { authAdapter } from "../../api/auth.js"
+import { authAdapter, passkey, socialLogin } from "../../api/auth.js"
 import { sessionUser } from "../../common/session/index.js"
 import { MIN_PASSWORD_LENGTH } from "../../constants/index.js"
 import {
@@ -11,14 +11,28 @@ import {
 } from "../../store/guards.js"
 import * as handlers from "./handlers.js"
 import { clearAuthErrors } from "./handlers.js"
+import { PROVIDERS } from "./other-ways.js"
 import { template } from "./template.js"
 
 const ROUTER = "router"
+const SOCIAL_LOGIN_PARAM = "social-login"
+const SOCIAL_LOGIN_KEY = "vaitu-social-login"
 
 const auth = createAuth({
   adapter: authAdapter,
-  methods: ["password", "code"],
+  methods: [
+    "password",
+    "code",
+    "google",
+    "apple",
+    "microsoft",
+    "facebook",
+    "linkedin",
+    "passkey",
+  ],
   minPasswordLength: MIN_PASSWORD_LENGTH,
+  socialLogin,
+  passkey,
 })
 
 export const Authentication = {
@@ -29,6 +43,11 @@ export const Authentication = {
 
   create(entity, payload, api) {
     auth.create(entity, payload, api)
+    if (!isSocialLoginShown()) {
+      entity.methods = entity.methods.filter(
+        (method) => !PROVIDERS.includes(method),
+      )
+    }
     entity.initialValues = {
       email: "",
       password: "",
@@ -41,6 +60,7 @@ export const Authentication = {
     entity.isConfirmPasswordVisible ??= false
     entity.tokenHash ??= null
     entity.announcedId ??= null
+    entity.isSigningInElsewhere ??= false
   },
 
   routeChange(entity, payload) {
@@ -55,7 +75,7 @@ export const Authentication = {
   // `sessionStart` or `sessionEnd`.
   sessionChange(entity, user, api) {
     const wasReady = entity.isReady
-    auth.sessionChange(entity, user)
+    auth.sessionChange(entity, user, api)
     const id = user?.id ?? null
     if (wasReady && id === entity.announcedId) return
     entity.announcedId = id
@@ -98,6 +118,9 @@ export const Authentication = {
           onReset: () => api.notify(`#${id}:resetFormSubmit`),
           onVerifyLink: () =>
             api.notify(`#${id}:linkSubmit`, { tokenHash: entity.tokenHash }),
+          onProvider: (provider) =>
+            api.notify(`#${id}:providerChoose`, provider),
+          onPasskey: () => api.notify(`#${id}:passkeyChoose`),
           onBackToEmail: () => api.notify(`#${id}:emailBack`),
           onTogglePassword: (inputId) => {
             api.notify(`#${id}:passwordToggle`)
@@ -134,4 +157,16 @@ function open(entity, tokenHash) {
   entity.isCodeResent = false
   clearAuthErrors(entity)
   Form.reset(entity)
+}
+
+// Until they go live, the providers show only in a browser that opened the
+// app with `?social-login=true`, and hide again with `?social-login=false`.
+function isSocialLoginShown() {
+  const storage = globalThis.localStorage
+  const param = new URLSearchParams(globalThis.location?.search).get(
+    SOCIAL_LOGIN_PARAM,
+  )
+  if (param === "true") storage?.setItem(SOCIAL_LOGIN_KEY, param)
+  if (param === "false") storage?.removeItem(SOCIAL_LOGIN_KEY)
+  return storage?.getItem(SOCIAL_LOGIN_KEY) === "true"
 }

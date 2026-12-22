@@ -16,7 +16,9 @@ and what stays open on purpose.
 - **Edge functions** check the session, or the service role for the ones only
   the database calls (`push-notify`, `send-emails`).
 - **Turnstile** on signup, login and resending the confirmation: Supabase Auth
-  checks the token, so a script can't make accounts in bulk. See
+  checks the token, so a script can't make accounts in bulk. Google's and
+  Apple's sign-ins send one too; Microsoft, Facebook and LinkedIn leave bots
+  to the provider's own checks. See
   [Deploying](deploying.md#dashboard-settings-that-no-migration-can-set).
 - **Daily limits** on what costs money or reaches other people: voice
   messages per user and in total (see [Voice AI](voice-ai.md#notes)), reports

@@ -45,8 +45,15 @@ security definer
 set search_path = public
 as $$
 begin
+  -- Sign-up's own field, or the name a sign-in provider gives.
   insert into public.profiles (id, full_name)
-  values (new.id, nullif(new.raw_user_meta_data ->> 'full_name', ''))
+  values (
+    new.id,
+    coalesce(
+      nullif(new.raw_user_meta_data ->> 'full_name', ''),
+      nullif(new.raw_user_meta_data ->> 'name', '')
+    )
+  )
   on conflict (id) do nothing;
   return new;
 end;
@@ -55,6 +62,28 @@ $$;
 create trigger on_auth_user_created
   after insert on auth.users
   for each row execute function public.handle_new_user();
+
+-- Apple gives its name to the app alone, which sets it on the account right
+-- after the sign-in that created the profile.
+create or replace function public.handle_user_named()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  update public.profiles
+  set full_name = nullif(new.raw_user_meta_data ->> 'full_name', '')
+  where id = new.id and full_name is null;
+  return new;
+end;
+$$;
+
+create trigger on_auth_user_named
+  after update of raw_user_meta_data on auth.users
+  for each row
+  when (old.raw_user_meta_data ->> 'full_name' is distinct from new.raw_user_meta_data ->> 'full_name')
+  execute function public.handle_user_named();
 
 -- Reads is_active without RLS (avoids jobs ↔ profiles policy recursion).
 create or replace function public.is_active_profile(profile_id uuid)

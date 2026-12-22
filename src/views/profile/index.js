@@ -3,9 +3,19 @@ import { pageRouteChange } from "@inglorious/web/router"
 
 import { t } from "../../i18n/index.js"
 import { paths } from "../../routes.js"
+import { PROVIDERS } from "../authentication/other-ways.js"
 import * as handlers from "./handlers.js"
 import { closeAvatarCrop } from "./handlers.js"
 import { template } from "./template.js"
+
+const AUTHENTICATION = "authentication"
+const AUTH_ERRORS = {
+  passkeyExists: "errors.passkeyExists",
+  identityExists: "errors.identityExists",
+  lastIdentity: "errors.lastIdentity",
+  network: "errors.offline",
+  unknown: "errors.save",
+}
 
 const {
   load,
@@ -91,10 +101,38 @@ export const Profile = {
         onOpenPreferences: () =>
           api.notify("#router:navigate", paths.preferences),
         onOpenAbout: () => api.notify("#router:navigate", paths.about),
+        waysIn: waysInProps(api),
       },
       api,
     )
   },
+}
+
+// Passkeys and providers are added through the sign-in, which holds what
+// this device can use and the ways in the account already has.
+function waysInProps(api) {
+  const auth = api.getEntity(AUTHENTICATION)
+  if (!auth?.methods) return null
+  const hasPasskey = auth.methods.includes("passkey")
+  const providers = PROVIDERS.filter((provider) =>
+    auth.methods.includes(provider),
+  ).map((provider) => ({
+    provider,
+    identity: auth.identities.find((way) => way.provider === provider),
+  }))
+  if (!hasPasskey && !providers.length) return null
+  return {
+    hasPasskey,
+    isPasskeyAdded: auth.isPasskeyAdded,
+    providers,
+    identities: auth.identities,
+    isBusy: auth.status === "loading",
+    error: auth.error && AUTH_ERRORS[auth.error],
+    onPasskeyAdd: () => api.notify(`#${AUTHENTICATION}:passkeyAdd`),
+    onLink: (provider) =>
+      api.notify(`#${AUTHENTICATION}:identityLink`, provider),
+    onUnlink: (id) => api.notify(`#${AUTHENTICATION}:identityUnlink`, id),
+  }
 }
 
 function open(entity, _, api) {

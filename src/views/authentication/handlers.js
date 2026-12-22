@@ -47,10 +47,23 @@ export function emailBack(entity) {
   clearAuthErrors(entity)
 }
 
+// A provider or a passkey signs in from the email step: a failure is worded
+// after the sign-in, not the email check.
+export function providerChoose(entity, provider, api) {
+  entity.isSigningInElsewhere = true
+  api.notify(`#${entity.id}:providerSignIn`, provider)
+}
+
+export function passkeyChoose(entity, _, api) {
+  entity.isSigningInElsewhere = true
+  api.notify(`#${entity.id}:passkeySignIn`)
+}
+
 // Each form checks its own fields, then hands what was typed to the sign-in
 // steps of createAuth.
 
 export function emailFormSubmit(entity, _, api) {
+  entity.isSigningInElsewhere = false
   Form.validate(entity, { validate: validateEmail })
   if (!entity.isValid) return
   api.notify(`#${entity.id}:emailSubmit`, entity.values.email)

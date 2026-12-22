@@ -13,6 +13,8 @@ vi.mock("../../api/auth.js", () => ({
       return () => {}
     },
   },
+  socialLogin: undefined,
+  passkey: undefined,
 }))
 
 const { Authentication } = await import("./index.js")

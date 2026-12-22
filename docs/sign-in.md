@@ -1,0 +1,66 @@
+# Sign-in
+
+People sign in with Supabase Auth: a password, a code sent by email, Google, Apple, Microsoft, Facebook, LinkedIn, or a passkey. The `authentication` view is `createAuth` from `@inglorious/web/auth`, and `src/api/auth.js` adds to `supabaseAuth` whether the account still owes its onboarding.
+
+Only sign-up creates an account by email, with a name and the terms accepted. A provider creates one on its first sign-in, with the name it gives (Apple tells it to the app alone, on the first sign-in, and the app puts it on the account, which fills the profile), and the buttons sit above the same notice of the terms. A new account goes to the onboarding either way. Once signed in, the profile page's **Ways to log in** connects the other providers to the account and disconnects them, all but the last way in, and adds a passkey, which signs in from then on. Supabase links a provider by itself only when it gives the same address as the account; connecting it by hand covers the rest, such as Apple's Hide My Email or a Gmail address typed with dots that Google gives without. A provider account that already logs in to another Vaitu account can't be connected.
+
+Until they go live, the providers stay hidden: a browser that opens the app with `?social-login=true`, such as `https://app.vaitu.net/?social-login=true`, shows them from then on, and `?social-login=false` hides them again. The apps never show them, and passkeys don't depend on it.
+
+## How each one works
+
+- **Google and Apple** sign in natively in the app, and with a popup in the browser, through `@capgo/capacitor-social-login`: the provider's ID token goes to Supabase. The Android app doesn't offer Apple.
+- **Microsoft, Facebook and LinkedIn** go to the provider's page through Supabase. In the browser the page itself leaves and comes back to where it was; in the app the system browser opens and comes back to `it.ingloriouscoderz.vaitu://auth`, which `native.urlSchemes` in `package.json` registers.
+- **Passkeys** run Supabase's WebAuthn. The app shares the site's passkeys through `@capgo/capacitor-passkey`, with `plugins.CapacitorPasskey.origin` in `capacitor.config.ts` set to `https://app.vaitu.net`.
+
+## Keys
+
+The app needs three public client IDs, in `.env.local` locally and in Vercel's environment variables:
+
+| Variable                    | Where it comes from                                                                       |
+| --------------------------- | ----------------------------------------------------------------------------------------- |
+| `VITE_GOOGLE_WEB_CLIENT_ID` | Google Cloud → APIs & Services → Credentials, a **Web application** OAuth client          |
+| `VITE_GOOGLE_IOS_CLIENT_ID` | The same, an **iOS** client for `it.ingloriouscoderz.vaitu`                               |
+| `VITE_APPLE_SERVICES_ID`    | Apple Developer → Identifiers, a Services ID with Sign in with Apple, for `app.vaitu.net` |
+
+The rest, client IDs and secrets, go to Supabase only. The local stack reads them from `supabase/.env`: copy `supabase/.env.example` and fill it in.
+
+### Google
+
+- The web client lists `http://localhost:5173` and `https://app.vaitu.net` as JavaScript origins and redirect URIs.
+- The iOS client's URL scheme, `com.googleusercontent.apps.…`, goes in `native.urlSchemes` too, so Google comes back to the app.
+- An **Android** client for `it.ingloriouscoderz.vaitu` lists the SHA-1 fingerprint of each key that signs the app: the debug key, the upload key and Play's app signing key.
+- In Supabase, the Google provider takes the web and iOS client IDs, separated by a comma, and the web client's secret.
+
+### Apple
+
+- The App ID has Sign in with Apple on; `native.ios.entitlements` already asks for it.
+- The Services ID is configured for `app.vaitu.net`, with `https://app.vaitu.net` as return URL. Apple accepts no `localhost`: try the web sign-in on the deployed site.
+- In Supabase, the Apple provider takes the Services ID and `it.ingloriouscoderz.vaitu`, separated by a comma. An ID token needs no secret.
+
+### Microsoft, Facebook and LinkedIn
+
+Each provider's app lists Supabase's callback: `https://utzdcnnjxulwlsuhzjaq.supabase.co/auth/v1/callback`, and `http://127.0.0.1:54321/auth/v1/callback` for the local stack.
+
+- **Microsoft**: in the Azure portal, App registrations, an app for accounts in any organizational directory and personal Microsoft accounts, with the callback as a Web redirect URI and a client secret. In Supabase it is the **Azure** provider.
+- **Facebook**: in Meta for Developers, an app with Facebook Login and the callback among its valid OAuth redirect URIs. Until the app is live, only its developers and testers sign in.
+- **LinkedIn**: in LinkedIn Developers, an app on the Inglorious Coderz page, with the **Sign In with LinkedIn using OpenID Connect** product and the callback among its redirect URLs. In Supabase it is **LinkedIn (OIDC)**.
+
+Supabase redirects only to the addresses under Authentication → URL Configuration: with `https://app.vaitu.net/**`, add `it.ingloriouscoderz.vaitu://**`. `supabase/config.toml` lists both kinds for the local stack.
+
+### Ways to log in
+
+Connecting providers needs manual linking: `supabase/config.toml` turns it on locally, and in the cloud project it is **Allow manual linking** under Authentication → Sign In / Providers.
+
+### Passkeys
+
+The local stack has passkeys on, with `localhost` as relying party: open the app at `http://localhost:5173`, not at the LAN address, since passkeys need a secure page. In the cloud project, turn passkeys on under Authentication, with `app.vaitu.net` as relying party ID and `https://app.vaitu.net` as origin, plus `android:apk-key-hash:<hash>` for each key that signs the Android app, `<hash>` being its SHA-256 fingerprint in base64url:
+
+```bash
+echo C1:0B:…:07 | tr -d : | xxd -r -p | base64 | tr '+/' '-_' | tr -d =
+```
+
+`pnpm mobile:sync` adds `webcredentials` to `public/.well-known/apple-app-site-association` and `get_login_creds` to `assetlinks.json`, which the site serves once deployed.
+
+## A new store build
+
+The URL scheme, the Sign in with Apple entitlement and the two plugins are native: they reach the apps with a store build, not a live update.

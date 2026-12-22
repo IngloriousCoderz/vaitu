@@ -75,7 +75,8 @@ Read in this order: each guide assumes the ones before it.
 7. [Reputation](docs/reputation.md): job reports, reviews, ranks and badges, and the history they rest on.
 8. [Moderation](docs/moderation.md): reports, blocks and how to act on them.
 9. [Analytics](docs/analytics.md): usage statistics, only with consent.
-10. [Mobile](docs/mobile.md): running the Android and iOS apps.
-11. [Deploying](docs/deploying.md): pushing the backend and the frontend to production.
-12. [Releasing updates](docs/releasing-updates.md): how a new version reaches web and native users, and how to make it mandatory.
-13. [Security](docs/security.md): how the data is guarded, the authorization tests and the ZAP scan, and what stays open on purpose.
+10. [Sign-in](docs/sign-in.md): passwords, codes, Google, Apple, Microsoft, Facebook, LinkedIn and passkeys, and their keys.
+11. [Mobile](docs/mobile.md): running the Android and iOS apps.
+12. [Deploying](docs/deploying.md): pushing the backend and the frontend to production.
+13. [Releasing updates](docs/releasing-updates.md): how a new version reaches web and native users, and how to make it mandatory.
+14. [Security](docs/security.md): how the data is guarded, the authorization tests and the ZAP scan, and what stays open on purpose.

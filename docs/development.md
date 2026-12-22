@@ -28,6 +28,10 @@ This picks up where [Getting started](../README.md#getting-started) leaves off: 
 device, replace `127.0.0.1` with your computer LAN IP (see
 [Mobile](mobile.md)) — the emulator uses `10.0.2.2` instead.
 
+The sign-in providers need their client IDs there too, and their keys in
+`supabase/.env` (see [Sign-in](sign-in.md#keys)): without them, only email and
+passkeys work.
+
 Keep `VITE_TURNSTILE_SITE_KEY=` empty there: the local stack has no CAPTCHA,
 and an empty key makes the app skip Turnstile. To see the widget at work, run
 `pnpm dev` with Cloudflare's test key `1x00000000000000000000AA`, which always

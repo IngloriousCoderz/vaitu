@@ -260,7 +260,10 @@
     "invalidCredentials": "Email o password sbagliate.",
     "accountExists": "Esiste già un account con questa email.",
     "rateLimited": "Troppi tentativi. Riprova tra qualche minuto.",
-    "resetPassword": "Non siamo riusciti a cambiare la password. Riprova."
+    "resetPassword": "Non siamo riusciti a cambiare la password. Riprova.",
+    "passkeyExists": "Questo dispositivo ha già una passkey per il tuo account.",
+    "identityExists": "Quell'account accede già a un altro account Vaitu.",
+    "lastIdentity": "È l'unico modo rimasto per accedere."
   },
   "auth": {
     "welcome": "Benvenuto su Vaitu",
@@ -297,7 +300,16 @@
     "newPassword": "Nuova password",
     "resetSubmit": "Salva e accedi",
     "codeOffer": "Mandami un codice via email",
-    "signInCodeSent": "Abbiamo mandato un codice di accesso a <strong>{{email}}</strong>."
+    "signInCodeSent": "Abbiamo mandato un codice di accesso a <strong>{{email}}</strong>.",
+    "or": "oppure",
+    "continueWith": {
+      "google": "Continua con Google",
+      "apple": "Continua con Apple",
+      "microsoft": "Continua con Microsoft",
+      "facebook": "Continua con Facebook",
+      "linkedin": "Continua con LinkedIn"
+    },
+    "passkeySignIn": "Accedi con una passkey"
   },
   "onboarding": {
     "title": "Completa il tuo profilo",
@@ -439,7 +451,12 @@
     "deactivateConfirm": "Disattivi l'account? I tuoi lavori aperti verranno eliminati e le tue candidature ritirate, compresi i lavori ottenuti ancora da svolgere, che contano come abbandoni. Restano i lavori passati con i vincitori e le tue statistiche. Per tornare, accedi di nuovo. Ti invieremo anche via email un link per cancellare l'account definitivamente.",
     "yesDeactivate": "Sì, disattiva",
     "deactivating": "Disattivazione…",
-    "deleteAccount": "Elimina account"
+    "deleteAccount": "Elimina account",
+    "passkeyAdd": "Aggiungi una passkey",
+    "passkeyAdded": "Passkey aggiunta: la prossima volta accedi con quella.",
+    "waysIn": "Modi di accedere",
+    "connect": "Collega {{provider}}",
+    "disconnect": "Scollega {{provider}}"
   },
   "preferences": {
     "title": "Preferenze",

@@ -5,8 +5,8 @@ import { getFieldError, getFieldValue } from "@inglorious/web/form"
 
 import { ErrorAlert } from "../../common/error-alert/index.js"
 import { FormActions } from "../../common/form-actions/index.js"
-import { legalUrl } from "../../common/legal-links.js"
 import { t, trans } from "../../i18n/index.js"
+import { LegalNotice } from "./legal-notice.js"
 import { PasswordField } from "./password-field.js"
 import styles from "./style.module.css"
 import { SubmitButton } from "./submit-button"
@@ -95,26 +95,7 @@ export const SignupStep = {
               onToggle: onToggleConfirmPassword,
             })}
           </div>
-          <p class=${styles.subtitle}>
-            ${trans("auth.acceptLegal", {
-              components: {
-                terms: (children) =>
-                  html`<a
-                    href=${legalUrl("terms")}
-                    target="_blank"
-                    rel="noopener"
-                    >${children}</a
-                  >`,
-                privacy: (children) =>
-                  html`<a
-                    href=${legalUrl("privacy")}
-                    target="_blank"
-                    rel="noopener"
-                    >${children}</a
-                  >`,
-              },
-            })}
-          </p>
+          ${LegalNotice.render()}
           ${ErrorAlert.render({ error, className: styles.error })}
           ${FormActions.render({
             children: SubmitButton.render({

@@ -260,7 +260,10 @@
     "invalidCredentials": "E-mail ou mot de passe incorrect.",
     "accountExists": "Un compte existe déjà avec cet e-mail.",
     "rateLimited": "Trop de tentatives. Réessayez dans quelques minutes.",
-    "resetPassword": "Nous n'avons pas pu changer votre mot de passe. Réessayez."
+    "resetPassword": "Nous n'avons pas pu changer votre mot de passe. Réessayez.",
+    "passkeyExists": "Cet appareil a déjà une clé d'accès pour votre compte.",
+    "identityExists": "Ce compte sert déjà à se connecter à un autre compte Vaitu.",
+    "lastIdentity": "C'est le seul moyen de connexion qui reste."
   },
   "auth": {
     "welcome": "Bienvenue sur Vaitu",
@@ -297,7 +300,16 @@
     "newPassword": "Nouveau mot de passe",
     "resetSubmit": "Enregistrer et se connecter",
     "codeOffer": "M'envoyer plutôt un code par e-mail",
-    "signInCodeSent": "Nous avons envoyé un code de connexion à <strong>{{email}}</strong>."
+    "signInCodeSent": "Nous avons envoyé un code de connexion à <strong>{{email}}</strong>.",
+    "or": "ou",
+    "continueWith": {
+      "google": "Continuer avec Google",
+      "apple": "Continuer avec Apple",
+      "microsoft": "Continuer avec Microsoft",
+      "facebook": "Continuer avec Facebook",
+      "linkedin": "Continuer avec LinkedIn"
+    },
+    "passkeySignIn": "Se connecter avec une clé d'accès"
   },
   "onboarding": {
     "title": "Complétez votre profil",
@@ -439,7 +451,12 @@
     "deactivateConfirm": "Désactiver votre compte ? Vos missions ouvertes seront supprimées et vos candidatures retirées, y compris les missions obtenues encore à venir, qui comptent comme des abandons. Restent les missions passées avec leurs gagnants et vos statistiques. Pour revenir, reconnectez-vous. Nous vous enverrons aussi par e-mail un lien pour effacer définitivement votre compte.",
     "yesDeactivate": "Oui, désactiver",
     "deactivating": "Désactivation…",
-    "deleteAccount": "Supprimer le compte"
+    "deleteAccount": "Supprimer le compte",
+    "passkeyAdd": "Ajouter une clé d'accès",
+    "passkeyAdded": "Clé d'accès ajoutée : la prochaine fois, connectez-vous avec.",
+    "waysIn": "Moyens de connexion",
+    "connect": "Associer {{provider}}",
+    "disconnect": "Dissocier {{provider}}"
   },
   "preferences": {
     "title": "Préférences",

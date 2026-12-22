@@ -25,6 +25,14 @@ import { AVATAR_CROPPER } from "./avatar-cropper.js"
 import { displayWebsite } from "./helpers.js"
 import styles from "./style.module.css"
 
+const PROVIDER_NAMES = {
+  google: "Google",
+  apple: "Apple",
+  microsoft: "Microsoft",
+  facebook: "Facebook",
+  linkedin: "LinkedIn",
+}
+
 export const template = {
   render(props, api) {
     return this.renderProfile(props, api)
@@ -51,6 +59,7 @@ export const template = {
       onOpenRanks,
       onOpenPreferences,
       onOpenAbout,
+      waysIn,
     },
     api,
   ) {
@@ -244,6 +253,7 @@ export const template = {
                     onEdit,
                     onOpenPreferences,
                     onOpenAbout,
+                    waysIn,
                     onLogout,
                     onDeactivateAsk,
                     onDeleteAsk,
@@ -331,6 +341,63 @@ export const template = {
     })
   },
 
+  // Each provider connects or disconnects, but never the last way in.
+  renderWaysIn(waysIn) {
+    if (!waysIn) return nothing
+    return html`<div class=${styles.waysIn}>
+      <p class=${styles.waysInTitle}>${t("profile.waysIn")}</p>
+      ${waysIn.providers.map(({ provider, identity }) =>
+        this.renderWayIn(waysIn, provider, identity),
+      )}
+      ${waysIn.hasPasskey ? this.renderPasskey(waysIn) : nothing}
+      ${ErrorAlert.render({ error: waysIn.error })}
+    </div>`
+  },
+
+  renderWayIn(waysIn, provider, identity) {
+    const name = PROVIDER_NAMES[provider]
+    if (!identity) {
+      return Button.render({
+        children: t("profile.connect", { provider: name }),
+        variant: "outline",
+        shape: "pill",
+        size: "md",
+        isFullWidth: true,
+        isDisabled: waysIn.isBusy,
+        onClick: () => waysIn.onLink(provider),
+      })
+    }
+    const isLastWayIn = waysIn.identities.every((way) => way === identity)
+    return Button.render({
+      children: t("profile.disconnect", { provider: name }),
+      variant: "ghost",
+      color: "secondary",
+      shape: "pill",
+      size: "md",
+      isFullWidth: true,
+      isDisabled: waysIn.isBusy || isLastWayIn,
+      onClick: () => waysIn.onUnlink(identity.id),
+    })
+  },
+
+  // Once added, the button gives way to the news: one passkey per device.
+  renderPasskey(waysIn) {
+    if (waysIn.isPasskeyAdded) {
+      return html`<p class=${styles.passkeyAdded}>
+        ${t("profile.passkeyAdded")}
+      </p>`
+    }
+    return Button.render({
+      children: t("profile.passkeyAdd"),
+      variant: "outline",
+      shape: "pill",
+      size: "md",
+      isFullWidth: true,
+      isDisabled: waysIn.isBusy,
+      onClick: waysIn.onPasskeyAdd,
+    })
+  },
+
   renderEditField({
     label,
     field,
@@ -365,6 +432,7 @@ export const template = {
     onEdit,
     onOpenPreferences,
     onOpenAbout,
+    waysIn,
     onLogout,
     onDeactivateAsk,
     onDeleteAsk,
@@ -398,6 +466,7 @@ export const template = {
           isFullWidth: true,
           onClick: onOpenAbout,
         }),
+        this.renderWaysIn(waysIn),
         Button.render({
           children: t("profile.logOut"),
           variant: "ghost",
