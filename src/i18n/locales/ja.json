@@ -437,9 +437,18 @@
     "yesDeactivate": "はい、無効化する",
     "deactivating": "無効化中…",
     "deleteAccount": "アカウントを削除",
-    "passkeyAdd": "パスキーを追加",
-    "passkeyAdded": "パスキーを追加しました。次回からはパスキーでログインできます。",
     "waysIn": "ログイン方法"
+  },
+  "waysIn": {
+    "accounts": "連携済みアカウント",
+    "passkeys": "パスキー",
+    "passkeysHint": "デバイスごとに1つ。Face ID、指紋、画面ロックでログインできます。",
+    "noPasskeys": "パスキーはまだありません。",
+    "passkeyName": "パスキー",
+    "passkeyCreated": "{{date}}に追加",
+    "passkeyRemove": "削除",
+    "passkeyAdd": "パスキーを追加",
+    "passkeyAdded": "パスキーを追加しました。次回からはパスキーでログインできます。"
   },
   "preferences": {
     "title": "設定",

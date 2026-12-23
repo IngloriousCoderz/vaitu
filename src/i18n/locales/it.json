@@ -452,9 +452,18 @@
     "yesDeactivate": "Sì, disattiva",
     "deactivating": "Disattivazione…",
     "deleteAccount": "Elimina account",
-    "passkeyAdd": "Aggiungi una passkey",
-    "passkeyAdded": "Passkey aggiunta: la prossima volta accedi con quella.",
     "waysIn": "Modi di accedere"
+  },
+  "waysIn": {
+    "accounts": "Account collegati",
+    "passkeys": "Passkey",
+    "passkeysHint": "Una per dispositivo: accedi con Face ID, l'impronta o il blocco schermo.",
+    "noPasskeys": "Ancora nessuna passkey.",
+    "passkeyName": "Passkey",
+    "passkeyCreated": "Aggiunta il {{date}}",
+    "passkeyRemove": "Rimuovi",
+    "passkeyAdd": "Aggiungi una passkey",
+    "passkeyAdded": "Passkey aggiunta: la prossima volta accedi con quella."
   },
   "preferences": {
     "title": "Preferenze",

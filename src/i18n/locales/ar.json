@@ -470,9 +470,18 @@
     "yesDeactivate": "نعم، إلغاء التفعيل",
     "deactivating": "جارٍ إلغاء التفعيل…",
     "deleteAccount": "حذف الحساب",
-    "passkeyAdd": "إضافة مفتاح مرور",
-    "passkeyAdded": "تمت إضافة مفتاح المرور: سجّل الدخول به في المرة القادمة.",
     "waysIn": "طرق تسجيل الدخول"
+  },
+  "waysIn": {
+    "accounts": "الحسابات المرتبطة",
+    "passkeys": "مفاتيح المرور",
+    "passkeysHint": "مفتاح لكل جهاز: سجّل الدخول باستخدام Face ID أو البصمة أو قفل الشاشة.",
+    "noPasskeys": "لا توجد مفاتيح مرور بعد.",
+    "passkeyName": "مفتاح مرور",
+    "passkeyCreated": "أُضيف في {{date}}",
+    "passkeyRemove": "إزالة",
+    "passkeyAdd": "إضافة مفتاح مرور",
+    "passkeyAdded": "تمت إضافة مفتاح المرور: سجّل الدخول به في المرة القادمة."
   },
   "preferences": {
     "title": "التفضيلات",

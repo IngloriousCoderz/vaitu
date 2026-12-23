@@ -18,6 +18,7 @@ const SLIDING_ROUTES = new Set([
   "jobCreate",
   "applicationDetail",
   "ranks",
+  "waysIn",
 ])
 
 function isTabSwitch({ from, to }) {

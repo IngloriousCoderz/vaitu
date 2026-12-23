@@ -444,9 +444,18 @@
     "yesDeactivate": "Yes, deactivate",
     "deactivating": "Deactivating…",
     "deleteAccount": "Delete account",
-    "passkeyAdd": "Add a passkey",
-    "passkeyAdded": "Passkey added: next time, log in with it.",
     "waysIn": "Ways to log in"
+  },
+  "waysIn": {
+    "accounts": "Connected accounts",
+    "passkeys": "Passkeys",
+    "passkeysHint": "One per device: log in with Face ID, a fingerprint or the screen lock.",
+    "noPasskeys": "No passkeys yet.",
+    "passkeyName": "Passkey",
+    "passkeyCreated": "Added on {{date}}",
+    "passkeyRemove": "Remove",
+    "passkeyAdd": "Add a passkey",
+    "passkeyAdded": "Passkey added: next time, log in with it."
   },
   "preferences": {
     "title": "Preferences",

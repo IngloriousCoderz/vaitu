@@ -48,6 +48,7 @@ const CHROME = {
   jobDetail: { isTabbarRendered: false },
   jobCreate: { isHidden: true },
   ranks: { isHidden: true },
+  waysIn: { tab: "profile", isHidden: true },
   preferences: { tab: "preferences", isHidden: true },
   about: { tab: "about", isHidden: true },
   eraseAccount: { isTabbarRendered: false },

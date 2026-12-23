@@ -8,7 +8,6 @@ import { Icon } from "@inglorious/ui/icon"
 import { IconButton } from "@inglorious/ui/icon-button"
 import { Input } from "@inglorious/ui/input"
 import { Progress } from "@inglorious/ui/progress"
-import { Switch } from "@inglorious/ui/switch"
 import { html, nothing } from "@inglorious/web"
 import { when } from "@inglorious/web/directives/when"
 
@@ -19,7 +18,6 @@ import { LoadStatus } from "../../common/load-status/index.js"
 import { Page } from "../../common/page/index.js"
 import { telUrl, websiteLabel } from "../../common/profile.js"
 import { ProfileAvatar } from "../../common/profile-avatar/index.js"
-import { PROVIDER_NAMES, withLogo } from "../../common/providers.js"
 import { progressLabel, tierProgress } from "../../common/tiers.js"
 import { NO_POINTS } from "../../constants/index.js"
 import { t } from "../../i18n/index.js"
@@ -53,7 +51,8 @@ export const template = {
       onOpenRanks,
       onOpenPreferences,
       onOpenAbout,
-      waysIn,
+      hasWaysIn,
+      onOpenWaysIn,
     },
     api,
   ) {
@@ -247,7 +246,8 @@ export const template = {
                     onEdit,
                     onOpenPreferences,
                     onOpenAbout,
-                    waysIn,
+                    hasWaysIn,
+                    onOpenWaysIn,
                     onLogout,
                     onDeactivateAsk,
                     onDeleteAsk,
@@ -335,52 +335,6 @@ export const template = {
     })
   },
 
-  renderWaysIn(waysIn) {
-    if (!waysIn) return nothing
-    return html`<div class=${styles.waysIn}>
-      <p class=${styles.waysInTitle}>${t("profile.waysIn")}</p>
-      ${waysIn.providers.map(({ provider, identity }) =>
-        this.renderWayIn(waysIn, provider, identity),
-      )}
-      ${waysIn.hasPasskey ? this.renderPasskey(waysIn) : nothing}
-      ${ErrorAlert.render({ error: waysIn.error })}
-    </div>`
-  },
-
-  // On while the account logs in with the provider; the last way in stays on.
-  renderWayIn(waysIn, provider, identity) {
-    const isLastWayIn =
-      Boolean(identity) && waysIn.identities.every((way) => way === identity)
-    return Switch.render({
-      label: withLogo(provider, PROVIDER_NAMES[provider]),
-      description: identity?.email,
-      labelPlacement: "start",
-      isFullWidth: true,
-      isChecked: Boolean(identity),
-      isDisabled: waysIn.isBusy || isLastWayIn,
-      onChange: () =>
-        identity ? waysIn.onUnlink(identity.id) : waysIn.onLink(provider),
-    })
-  },
-
-  // Once added, the button gives way to the news: one passkey per device.
-  renderPasskey(waysIn) {
-    if (waysIn.isPasskeyAdded) {
-      return html`<p class=${styles.passkeyAdded}>
-        ${t("profile.passkeyAdded")}
-      </p>`
-    }
-    return Button.render({
-      children: t("profile.passkeyAdd"),
-      variant: "outline",
-      shape: "pill",
-      size: "md",
-      isFullWidth: true,
-      isDisabled: waysIn.isBusy,
-      onClick: waysIn.onPasskeyAdd,
-    })
-  },
-
   renderEditField({
     label,
     field,
@@ -415,7 +369,8 @@ export const template = {
     onEdit,
     onOpenPreferences,
     onOpenAbout,
-    waysIn,
+    hasWaysIn,
+    onOpenWaysIn,
     onLogout,
     onDeactivateAsk,
     onDeleteAsk,
@@ -441,6 +396,16 @@ export const template = {
           isFullWidth: true,
           onClick: onOpenPreferences,
         }),
+        hasWaysIn
+          ? Button.render({
+              children: t("profile.waysIn"),
+              variant: "outline",
+              shape: "pill",
+              size: "md",
+              isFullWidth: true,
+              onClick: onOpenWaysIn,
+            })
+          : nothing,
         Button.render({
           children: t("nav.about"),
           variant: "outline",
@@ -449,7 +414,6 @@ export const template = {
           isFullWidth: true,
           onClick: onOpenAbout,
         }),
-        this.renderWaysIn(waysIn),
         Button.render({
           children: t("profile.logOut"),
           variant: "ghost",

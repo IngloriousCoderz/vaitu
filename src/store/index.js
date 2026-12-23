@@ -45,6 +45,7 @@ import { AvatarCropper } from "../views/profile/avatar-cropper.js"
 import { Profile } from "../views/profile/index.js"
 import { Ranks } from "../views/ranks/index.js"
 import { Unsubscribe } from "../views/unsubscribe/index.js"
+import { WaysIn } from "../views/ways-in/index.js"
 import { entities } from "./entities"
 import { guards } from "./guards"
 import { middlewares } from "./middlewares"
@@ -104,6 +105,7 @@ export const store = createStore({
     About,
     AvatarCropper,
     Ranks,
+    WaysIn,
     Safety,
     EraseAccount,
     Unsubscribe,

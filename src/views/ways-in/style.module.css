@@ -1,0 +1,41 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--iw-space-2);
+}
+
+.sectionTitle {
+  font-family: var(--vtitle-font);
+  font-weight: var(--vtitle-weight);
+  font-size: var(--iw-font-size-xl);
+  margin: var(--iw-space-6) 0 var(--iw-space-1);
+}
+
+.section:first-child .sectionTitle {
+  margin-top: var(--iw-space-2);
+}
+
+.sectionHint,
+.empty {
+  margin: 0;
+  font-size: var(--iw-font-size-sm);
+  color: var(--vmuted-text);
+}
+
+.passkey {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--iw-space-2);
+  padding: var(--iw-space-2) 0;
+}
+
+.passkeyText {
+  display: flex;
+  flex-direction: column;
+}
+
+.passkeyDate {
+  font-size: var(--iw-font-size-sm);
+  color: var(--vmuted-text);
+}

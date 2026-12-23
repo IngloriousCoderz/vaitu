@@ -5,6 +5,7 @@ import {
   appleKeyFromEnv,
   currentUser,
   json,
+  revokeAppleTokens,
   saveAppleToken,
   serve,
 } from "npm:@inglorious/supabase@^0.18.0/edge"
@@ -12,7 +13,8 @@ import {
 import { admin } from "../_shared/supabase.ts"
 
 // Keeps the refresh token of the caller's Sign in with Apple, which
-// erase-account revokes along with the account.
+// erase-account revokes along with the account, or, with `revoke`, revokes it
+// once Apple is disconnected from the account.
 serve(
   async (req) => {
     const key = appleKeyFromEnv()
@@ -27,7 +29,12 @@ serve(
     const user = await currentUser(db, req)
     if (!user) return json({ error: "Not logged in" }, STATUS_CODE.Unauthorized)
 
-    const { code, idToken, redirectUri } = await req.json()
+    const { code, idToken, redirectUri, revoke } = await req.json()
+    if (revoke === true) {
+      await revokeAppleTokens(db, user.id, key)
+      return json({ revoked: true })
+    }
+
     if (typeof code !== "string" || typeof idToken !== "string") {
       return json(
         { error: "code and idToken required" },

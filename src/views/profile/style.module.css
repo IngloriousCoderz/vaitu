@@ -169,23 +169,3 @@ button.stat {
   letter-spacing: 0.033em;
   color: var(--vmuted-text);
 }
-
-.waysIn {
-  display: flex;
-  flex-direction: column;
-  gap: var(--iw-space-2);
-}
-
-.waysInTitle {
-  margin: var(--iw-space-2) 0 0;
-  font-size: var(--iw-font-size-sm);
-  color: var(--vmuted-text);
-  text-align: center;
-}
-
-.passkeyAdded {
-  margin: 0;
-  font-size: var(--iw-font-size-sm);
-  color: var(--vmuted-text);
-  text-align: center;
-}
