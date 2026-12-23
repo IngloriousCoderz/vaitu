@@ -454,9 +454,7 @@
     "deleteAccount": "Elimina account",
     "passkeyAdd": "Aggiungi una passkey",
     "passkeyAdded": "Passkey aggiunta: la prossima volta accedi con quella.",
-    "waysIn": "Modi di accedere",
-    "connect": "Collega {{provider}}",
-    "disconnect": "Scollega {{provider}}"
+    "waysIn": "Modi di accedere"
   },
   "preferences": {
     "title": "Preferenze",

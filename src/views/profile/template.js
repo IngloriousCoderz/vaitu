@@ -8,6 +8,7 @@ import { Icon } from "@inglorious/ui/icon"
 import { IconButton } from "@inglorious/ui/icon-button"
 import { Input } from "@inglorious/ui/input"
 import { Progress } from "@inglorious/ui/progress"
+import { Switch } from "@inglorious/ui/switch"
 import { html, nothing } from "@inglorious/web"
 import { when } from "@inglorious/web/directives/when"
 
@@ -18,20 +19,13 @@ import { LoadStatus } from "../../common/load-status/index.js"
 import { Page } from "../../common/page/index.js"
 import { telUrl, websiteLabel } from "../../common/profile.js"
 import { ProfileAvatar } from "../../common/profile-avatar/index.js"
+import { PROVIDER_NAMES, withLogo } from "../../common/providers.js"
 import { progressLabel, tierProgress } from "../../common/tiers.js"
 import { NO_POINTS } from "../../constants/index.js"
 import { t } from "../../i18n/index.js"
 import { AVATAR_CROPPER } from "./avatar-cropper.js"
 import { displayWebsite } from "./helpers.js"
 import styles from "./style.module.css"
-
-const PROVIDER_NAMES = {
-  google: "Google",
-  apple: "Apple",
-  microsoft: "Microsoft",
-  facebook: "Facebook",
-  linkedin: "LinkedIn",
-}
 
 export const template = {
   render(props, api) {
@@ -341,7 +335,6 @@ export const template = {
     })
   },
 
-  // Each provider connects or disconnects, but never the last way in.
   renderWaysIn(waysIn) {
     if (!waysIn) return nothing
     return html`<div class=${styles.waysIn}>
@@ -354,29 +347,19 @@ export const template = {
     </div>`
   },
 
+  // On while the account logs in with the provider; the last way in stays on.
   renderWayIn(waysIn, provider, identity) {
-    const name = PROVIDER_NAMES[provider]
-    if (!identity) {
-      return Button.render({
-        children: t("profile.connect", { provider: name }),
-        variant: "outline",
-        shape: "pill",
-        size: "md",
-        isFullWidth: true,
-        isDisabled: waysIn.isBusy,
-        onClick: () => waysIn.onLink(provider),
-      })
-    }
-    const isLastWayIn = waysIn.identities.every((way) => way === identity)
-    return Button.render({
-      children: t("profile.disconnect", { provider: name }),
-      variant: "ghost",
-      color: "secondary",
-      shape: "pill",
-      size: "md",
+    const isLastWayIn =
+      Boolean(identity) && waysIn.identities.every((way) => way === identity)
+    return Switch.render({
+      label: withLogo(provider, PROVIDER_NAMES[provider]),
+      description: identity?.email,
+      labelPlacement: "start",
       isFullWidth: true,
+      isChecked: Boolean(identity),
       isDisabled: waysIn.isBusy || isLastWayIn,
-      onClick: () => waysIn.onUnlink(identity.id),
+      onChange: () =>
+        identity ? waysIn.onUnlink(identity.id) : waysIn.onLink(provider),
     })
   },
 

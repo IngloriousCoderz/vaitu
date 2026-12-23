@@ -144,6 +144,21 @@ alter table public.account_erasures enable row level security;
 
 revoke all on table public.account_erasures from anon, authenticated;
 
+-- The refresh tokens of Sign in with Apple, one per Apple client (the web's
+-- Services ID, the iOS app's bundle ID), for erase-account to revoke them, as
+-- Apple asks. Only the Edge Functions read them.
+create table public.apple_tokens (
+  user_id uuid not null references auth.users (id) on delete cascade,
+  client_id text not null,
+  refresh_token text not null,
+  created_at timestamptz not null default now(),
+  primary key (user_id, client_id)
+);
+
+alter table public.apple_tokens enable row level security;
+
+revoke all on table public.apple_tokens from anon, authenticated;
+
 -- Runs however the account goes, so the app, the dashboard and any later tool
 -- all leave the same anonymous history behind.
 create or replace function public.erase_profile_activity()

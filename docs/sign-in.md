@@ -4,7 +4,7 @@ People sign in with Supabase Auth: a password, a code sent by email, Google, App
 
 Only sign-up creates an account by email, with a name and the terms accepted. A provider creates one on its first sign-in, with the name it gives (Apple tells it to the app alone, on the first sign-in, and the app puts it on the account, which fills the profile), and the buttons sit above the same notice of the terms. A new account goes to the onboarding either way. Once signed in, the profile page's **Ways to log in** connects the other providers to the account and disconnects them, all but the last way in, and adds a passkey, which signs in from then on. Supabase links a provider by itself only when it gives the same address as the account; connecting it by hand covers the rest, such as Apple's Hide My Email or a Gmail address typed with dots that Google gives without. A provider account that already logs in to another Vaitu account can't be connected.
 
-Until they go live, the providers stay hidden: a browser that opens the app with `?social-login=true`, such as `https://app.vaitu.net/?social-login=true`, shows them from then on, and `?social-login=false` hides them again. The apps never show them, and passkeys don't depend on it.
+A provider's button shows once the provider is on in Supabase (Authentication → Sign In / Providers, `enabled` in `supabase/config.toml` locally), and for Google and Apple once their client ID is in the environment: `supabaseAuth` reads Supabase Auth's settings when the app starts. Turning a provider off hides its button, with no deploy. The apps leave the providers out until a store build brings their native setup; passkeys don't depend on it.
 
 ## How each one works
 
@@ -36,6 +36,16 @@ The rest, client IDs and secrets, go to Supabase only. The local stack reads the
 - The App ID has Sign in with Apple on; `native.ios.entitlements` already asks for it.
 - The Services ID is configured for `app.vaitu.net`, with `https://app.vaitu.net` as return URL. Apple accepts no `localhost`: try the web sign-in on the deployed site.
 - In Supabase, the Apple provider takes the Services ID and `it.ingloriouscoderz.vaitu`, separated by a comma. An ID token needs no secret.
+
+Apple asks for an account's tokens to be revoked when it is erased. After each Apple sign-in or connection, `supabaseAuth` calls the `apple-token` Edge Function, which trades Apple's authorization code for a refresh token and keeps it in `apple_tokens`, read only by the Edge Functions; `erase-account` revokes those tokens before erasing the account. Both sign their calls to Apple with a Sign in with Apple key, created under Apple Developer → Keys for the App ID, whose `.p8` file Apple gives only once. In `supabase/functions/.env`, then `pnpm secrets:push`:
+
+| Variable            | Value                                                   |
+| ------------------- | ------------------------------------------------------- |
+| `APPLE_TEAM_ID`     | The team's ID, `native.ios.teamId`                      |
+| `APPLE_KEY_ID`      | The key's ID                                            |
+| `APPLE_PRIVATE_KEY` | The `.p8` file's contents, on one line with `\n` breaks |
+
+Without the key, Apple sign-in still works, but no token is kept and erasure revokes nothing.
 
 ### Microsoft, Facebook and LinkedIn
 

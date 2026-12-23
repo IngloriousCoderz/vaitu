@@ -1,9 +1,9 @@
 import { Form } from "@inglorious/web/form"
 import { pageRouteChange } from "@inglorious/web/router"
 
+import { PROVIDERS } from "../../common/providers.js"
 import { t } from "../../i18n/index.js"
 import { paths } from "../../routes.js"
-import { PROVIDERS } from "../authentication/other-ways.js"
 import * as handlers from "./handlers.js"
 import { closeAvatarCrop } from "./handlers.js"
 import { template } from "./template.js"

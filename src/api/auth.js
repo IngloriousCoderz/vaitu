@@ -12,6 +12,7 @@ const auth = supabaseAuth(supabase, {
   captcha,
   accountExistsFunction: "check-email",
   codeCreatesAccount: false,
+  appleTokenFunction: "apple-token",
 })
 
 /**

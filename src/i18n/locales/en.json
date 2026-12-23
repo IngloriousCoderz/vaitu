@@ -446,9 +446,7 @@
     "deleteAccount": "Delete account",
     "passkeyAdd": "Add a passkey",
     "passkeyAdded": "Passkey added: next time, log in with it.",
-    "waysIn": "Ways to log in",
-    "connect": "Connect {{provider}}",
-    "disconnect": "Disconnect {{provider}}"
+    "waysIn": "Ways to log in"
   },
   "preferences": {
     "title": "Preferences",

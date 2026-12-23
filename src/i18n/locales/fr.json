@@ -454,9 +454,7 @@
     "deleteAccount": "Supprimer le compte",
     "passkeyAdd": "Ajouter une clé d'accès",
     "passkeyAdded": "Clé d'accès ajoutée : la prochaine fois, connectez-vous avec.",
-    "waysIn": "Moyens de connexion",
-    "connect": "Associer {{provider}}",
-    "disconnect": "Dissocier {{provider}}"
+    "waysIn": "Moyens de connexion"
   },
   "preferences": {
     "title": "Préférences",

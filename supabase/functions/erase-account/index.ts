@@ -2,11 +2,12 @@ import "jsr:@supabase/functions-js@2/edge-runtime.d.ts"
 
 import { STATUS_CODE } from "jsr:@std/http@1/status"
 import {
+  appleKeyFromEnv,
   currentUser,
   eraseUser,
   json,
   serve,
-} from "npm:@inglorious/supabase@^0.10.0/edge"
+} from "npm:@inglorious/supabase@^0.18.0/edge"
 
 import { sha256Hex } from "../_shared/erasure.ts"
 import { admin } from "../_shared/supabase.ts"
@@ -39,7 +40,10 @@ serve(
       userId = user.id
     }
 
-    await eraseUser(db, userId, { buckets: USER_BUCKETS })
+    await eraseUser(db, userId, {
+      buckets: USER_BUCKETS,
+      apple: appleKeyFromEnv(),
+    })
     return json({ erased: true })
   },
   { fallbackError: "erase failed" },

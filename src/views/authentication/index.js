@@ -1,7 +1,9 @@
+import { isNative } from "@inglorious/web/app"
 import { createAuth } from "@inglorious/web/auth"
 import { Form } from "@inglorious/web/form"
 
 import { authAdapter, passkey, socialLogin } from "../../api/auth.js"
+import { PROVIDERS } from "../../common/providers.js"
 import { sessionUser } from "../../common/session/index.js"
 import { MIN_PASSWORD_LENGTH } from "../../constants/index.js"
 import {
@@ -11,25 +13,15 @@ import {
 } from "../../store/guards.js"
 import * as handlers from "./handlers.js"
 import { clearAuthErrors } from "./handlers.js"
-import { PROVIDERS } from "./other-ways.js"
 import { template } from "./template.js"
 
 const ROUTER = "router"
-const SOCIAL_LOGIN_PARAM = "social-login"
-const SOCIAL_LOGIN_KEY = "vaitu-social-login"
 
 const auth = createAuth({
   adapter: authAdapter,
-  methods: [
-    "password",
-    "code",
-    "google",
-    "apple",
-    "microsoft",
-    "facebook",
-    "linkedin",
-    "passkey",
-  ],
+  // The providers show once they are on in Supabase. The apps leave them out
+  // until a store build brings their native setup.
+  methods: ["password", "code", ...(isNative() ? [] : PROVIDERS), "passkey"],
   minPasswordLength: MIN_PASSWORD_LENGTH,
   socialLogin,
   passkey,
@@ -43,11 +35,6 @@ export const Authentication = {
 
   create(entity, payload, api) {
     auth.create(entity, payload, api)
-    if (!isSocialLoginShown()) {
-      entity.methods = entity.methods.filter(
-        (method) => !PROVIDERS.includes(method),
-      )
-    }
     entity.initialValues = {
       email: "",
       password: "",
@@ -157,16 +144,4 @@ function open(entity, tokenHash) {
   entity.isCodeResent = false
   clearAuthErrors(entity)
   Form.reset(entity)
-}
-
-// Until they go live, the providers show only in a browser that opened the
-// app with `?social-login=true`, and hide again with `?social-login=false`.
-function isSocialLoginShown() {
-  const storage = globalThis.localStorage
-  const param = new URLSearchParams(globalThis.location?.search).get(
-    SOCIAL_LOGIN_PARAM,
-  )
-  if (param === "true") storage?.setItem(SOCIAL_LOGIN_KEY, param)
-  if (param === "false") storage?.removeItem(SOCIAL_LOGIN_KEY)
-  return storage?.getItem(SOCIAL_LOGIN_KEY) === "true"
 }

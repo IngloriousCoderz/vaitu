@@ -439,9 +439,7 @@
     "deleteAccount": "アカウントを削除",
     "passkeyAdd": "パスキーを追加",
     "passkeyAdded": "パスキーを追加しました。次回からはパスキーでログインできます。",
-    "waysIn": "ログイン方法",
-    "connect": "{{provider}}を連携",
-    "disconnect": "{{provider}}の連携を解除"
+    "waysIn": "ログイン方法"
   },
   "preferences": {
     "title": "設定",

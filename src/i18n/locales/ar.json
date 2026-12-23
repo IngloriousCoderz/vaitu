@@ -472,9 +472,7 @@
     "deleteAccount": "حذف الحساب",
     "passkeyAdd": "إضافة مفتاح مرور",
     "passkeyAdded": "تمت إضافة مفتاح المرور: سجّل الدخول به في المرة القادمة.",
-    "waysIn": "طرق تسجيل الدخول",
-    "connect": "ربط {{provider}}",
-    "disconnect": "إلغاء ربط {{provider}}"
+    "waysIn": "طرق تسجيل الدخول"
   },
   "preferences": {
     "title": "التفضيلات",
