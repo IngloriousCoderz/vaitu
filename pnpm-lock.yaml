@@ -210,22 +210,22 @@ importers:
         version: 2.1.2(typescript@7.1.2)
       '@inglorious/motion':
         specifier: ^9.1.0
-        version: 9.1.0(@inglorious/web@6.41.1(@inglorious/store@12.11.1(@inglorious/utils@5.15.0)))
+        version: 9.1.0(@inglorious/web@6.42.0(@inglorious/store@12.11.1(@inglorious/utils@5.15.0)))
       '@inglorious/store':
         specifier: ^12.11.1
         version: 12.11.1(@inglorious/utils@5.15.0)
       '@inglorious/supabase':
-        specifier: ^0.20.0
-        version: 0.20.0(@supabase/supabase-js@2.121.0(@opentelemetry/api@1.10.0))
+        specifier: ^0.21.0
+        version: 0.21.0(@supabase/supabase-js@2.121.0(@opentelemetry/api@1.10.0))
       '@inglorious/ui':
         specifier: ^9.23.1
-        version: 9.23.1(@inglorious/store@12.11.1(@inglorious/utils@5.15.0))(@inglorious/utils@5.15.0)(@inglorious/web@6.41.1(@inglorious/store@12.11.1(@inglorious/utils@5.15.0)))
+        version: 9.23.1(@inglorious/store@12.11.1(@inglorious/utils@5.15.0))(@inglorious/utils@5.15.0)(@inglorious/web@6.42.0(@inglorious/store@12.11.1(@inglorious/utils@5.15.0)))
       '@inglorious/utils':
         specifier: ^5.15.0
         version: 5.15.0
       '@inglorious/web':
-        specifier: ^6.41.1
-        version: 6.41.1(@inglorious/store@12.11.1(@inglorious/utils@5.15.0))
+        specifier: ^6.42.0
+        version: 6.42.0(@inglorious/store@12.11.1(@inglorious/utils@5.15.0))
       '@supabase/supabase-js':
         specifier: ^2.121.0
         version: 2.121.0(@opentelemetry/api@1.10.0)
@@ -1541,8 +1541,8 @@ packages:
     peerDependencies:
       '@inglorious/utils': ^5.13.0
 
-  '@inglorious/supabase@0.20.0':
-    resolution: {integrity: sha512-TVs6Ew0s8jzdLhssY/TRzRKujgWQqggL3VPvM8SEQHKp62XS4JlimKq0B8PUOUxG3JG8KQplbyfkNXQk1ImYBw==}
+  '@inglorious/supabase@0.21.0':
+    resolution: {integrity: sha512-4Ru6PJV51bABBwqK2+lBN5iEy0sadHJFnlAxCm/ptXb3r3G7ADle/jS7ITO17LVelywd4v8DaHXo5iRNU4lx2g==}
     engines: {node: '>= 26'}
     hasBin: true
     peerDependencies:
@@ -1566,8 +1566,8 @@ packages:
     peerDependencies:
       vite: ^7.1.3 || ^8.0.0
 
-  '@inglorious/web@6.41.1':
-    resolution: {integrity: sha512-X/qeJRzrR+OoGpaw951Ri2udc3KVeuWPDo92tI018Ylb6huWRFUZJYDDqZ4iRNQ4AIWhaQwMer73POHq9o3N5w==}
+  '@inglorious/web@6.42.0':
+    resolution: {integrity: sha512-zuL/4ZT322zzlYUnM4Zsbrr/h9RPkbmTvrlDOWR9kmBJjyO6H+LrSmovvW8J2EtFnO9J8m1SqtYN0ubH724ADg==}
     engines: {node: '>= 26'}
     peerDependencies:
       '@inglorious/store': ^12.11.1
@@ -5805,25 +5805,25 @@ snapshots:
     transitivePeerDependencies:
       - typescript
 
-  '@inglorious/motion@9.1.0(@inglorious/web@6.41.1(@inglorious/store@12.11.1(@inglorious/utils@5.15.0)))':
+  '@inglorious/motion@9.1.0(@inglorious/web@6.42.0(@inglorious/store@12.11.1(@inglorious/utils@5.15.0)))':
     dependencies:
-      '@inglorious/web': 6.41.1(@inglorious/store@12.11.1(@inglorious/utils@5.15.0))
+      '@inglorious/web': 6.42.0(@inglorious/store@12.11.1(@inglorious/utils@5.15.0))
 
   '@inglorious/store@12.11.1(@inglorious/utils@5.15.0)':
     dependencies:
       '@inglorious/utils': 5.15.0
       mutative: 2.0.2
 
-  '@inglorious/supabase@0.20.0(@supabase/supabase-js@2.121.0(@opentelemetry/api@1.10.0))':
+  '@inglorious/supabase@0.21.0(@supabase/supabase-js@2.121.0(@opentelemetry/api@1.10.0))':
     dependencies:
       '@supabase/supabase-js': 2.121.0(@opentelemetry/api@1.10.0)
       fflate: 0.8.4
 
-  '@inglorious/ui@9.23.1(@inglorious/store@12.11.1(@inglorious/utils@5.15.0))(@inglorious/utils@5.15.0)(@inglorious/web@6.41.1(@inglorious/store@12.11.1(@inglorious/utils@5.15.0)))':
+  '@inglorious/ui@9.23.1(@inglorious/store@12.11.1(@inglorious/utils@5.15.0))(@inglorious/utils@5.15.0)(@inglorious/web@6.42.0(@inglorious/store@12.11.1(@inglorious/utils@5.15.0)))':
     dependencies:
       '@inglorious/store': 12.11.1(@inglorious/utils@5.15.0)
       '@inglorious/utils': 5.15.0
-      '@inglorious/web': 6.41.1(@inglorious/store@12.11.1(@inglorious/utils@5.15.0))
+      '@inglorious/web': 6.42.0(@inglorious/store@12.11.1(@inglorious/utils@5.15.0))
 
   '@inglorious/utils@5.15.0': {}
 
@@ -5833,7 +5833,7 @@ snapshots:
       magic-string: 1.5.2
       vite: 8.4.5(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)
 
-  '@inglorious/web@6.41.1(@inglorious/store@12.11.1(@inglorious/utils@5.15.0))':
+  '@inglorious/web@6.42.0(@inglorious/store@12.11.1(@inglorious/utils@5.15.0))':
     dependencies:
       '@inglorious/store': 12.11.1(@inglorious/utils@5.15.0)
       '@inglorious/utils': 5.15.0
