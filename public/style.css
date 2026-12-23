@@ -8,6 +8,17 @@ html {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Every link in the app. An element selector, so component classes win. */
+a {
+  color: var(--vemphasis);
+  text-decoration: underline;
+  text-underline-offset: 0.125rem;
+}
+
+a.iw-description-list-link {
+  text-decoration: underline;
+}
+
 button:focus:not(:focus-visible),
 a:focus:not(:focus-visible),
 [role="button"]:focus:not(:focus-visible) {

@@ -37,11 +37,6 @@
   font-size: var(--iw-font-size-sm);
 }
 
-.link {
-  color: var(--vemphasis);
-  text-decoration: none;
-}
-
 .version {
   margin-top: var(--iw-space-8);
   text-align: center;

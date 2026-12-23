@@ -126,12 +126,6 @@
   font-size: var(--iw-font-size-lg);
 }
 
-.metaLink {
-  color: var(--vemphasis);
-  text-decoration: underline;
-  text-underline-offset: 0.125rem;
-}
-
 .links {
   display: flex;
   flex-direction: column;

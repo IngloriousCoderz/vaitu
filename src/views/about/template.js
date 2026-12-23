@@ -81,18 +81,10 @@ export const template = {
 
           <h2 class=${styles.sectionTitle}>${t("about.legalTitle")}</h2>
           <p class=${styles.links}>
-            <a
-              class=${styles.link}
-              href=${legalUrl("privacy")}
-              target="_blank"
-              rel="noopener"
+            <a href=${legalUrl("privacy")} target="_blank" rel="noopener"
               >${t("about.privacy")}</a
             >
-            <a
-              class=${styles.link}
-              href=${legalUrl("terms")}
-              target="_blank"
-              rel="noopener"
+            <a href=${legalUrl("terms")} target="_blank" rel="noopener"
               >${t("about.terms")}</a
             >
           </p>
@@ -114,13 +106,7 @@ export const template = {
           <span class=${styles.links}>
             ${links.map(
               ({ label, href }) => html`
-                <a
-                  class=${styles.link}
-                  href=${href}
-                  target="_blank"
-                  rel="noopener"
-                  >${label}</a
-                >
+                <a href=${href} target="_blank" rel="noopener">${label}</a>
               `,
             )}
           </span>
