@@ -41,5 +41,10 @@
         ]
       }
     ]
+  },
+  "webcredentials": {
+    "apps": [
+      "55926AF5G4.it.ingloriouscoderz.vaitu"
+    ]
   }
 }

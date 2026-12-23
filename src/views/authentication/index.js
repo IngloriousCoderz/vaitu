@@ -1,4 +1,3 @@
-import { isNative } from "@inglorious/web/app"
 import { createAuth } from "@inglorious/web/auth"
 import { Form } from "@inglorious/web/form"
 
@@ -19,9 +18,7 @@ const ROUTER = "router"
 
 const auth = createAuth({
   adapter: authAdapter,
-  // The providers show once they are on in Supabase. The apps leave them out
-  // until a store build brings their native setup.
-  methods: ["password", "code", ...(isNative() ? [] : PROVIDERS), "passkey"],
+  methods: ["password", "code", ...PROVIDERS, "passkey"],
   minPasswordLength: MIN_PASSWORD_LENGTH,
   socialLogin,
   passkey,

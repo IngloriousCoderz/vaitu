@@ -11,6 +11,7 @@ vi.mock("../../api/auth.js", () => ({
     plugin: { initialize: async () => {} },
     google: { webClientId: "web" },
     apple: { clientId: "services" },
+    callbackScheme: "it.ingloriouscoderz.vaitu",
   },
   passkey: undefined,
 }))
@@ -38,10 +39,21 @@ describe("the providers", () => {
     expect(await methods()).toEqual(["password", "code", "google", "microsoft"])
   })
 
-  it("stay out of the apps until a store build brings them", async () => {
+  it("show in the apps built with the social login plugin", async () => {
     vi.stubGlobal("Capacitor", {
       isNativePlatform: () => true,
       getPlatform: () => "android",
+      isPluginAvailable: (name) => name === "SocialLogin",
+    })
+
+    expect(await methods()).toEqual(["password", "code", "google", "microsoft"])
+  })
+
+  it("stay out of the apps built without it", async () => {
+    vi.stubGlobal("Capacitor", {
+      isNativePlatform: () => true,
+      getPlatform: () => "android",
+      isPluginAvailable: () => false,
     })
 
     expect(await methods()).toEqual(["password", "code"])
