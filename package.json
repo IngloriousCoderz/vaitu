@@ -39,6 +39,7 @@
     "capacitor:sync:after": "inglorious-capacitor configure",
     "changeset": "changeset",
     "release:version": "changeset version",
+    "emails:push": "inglorious-supabase email-templates",
     "live:keys": "inglorious-live-update keys",
     "live:release": "inglorious-live-update release",
     "prepare": "husky"
@@ -115,7 +116,7 @@
     "@inglorious/i18n": "^2.1.2",
     "@inglorious/motion": "^9.1.0",
     "@inglorious/store": "^12.11.1",
-    "@inglorious/supabase": "^0.21.0",
+    "@inglorious/supabase": "^0.22.0",
     "@inglorious/ui": "^9.23.1",
     "@inglorious/utils": "^5.15.0",
     "@inglorious/web": "^6.42.0",
