@@ -7,6 +7,8 @@
     "jsr:@supabase/functions-js@2": "2.118.0",
     "npm:@inglorious/supabase@0.10": "0.10.0_@supabase+supabase-js@2.121.0",
     "npm:@inglorious/supabase@0.18": "0.18.0_@supabase+supabase-js@2.121.0",
+    "npm:@inglorious/supabase@0.19": "0.19.0_@supabase+supabase-js@2.121.0",
+    "npm:@inglorious/supabase@0.20": "0.20.0_@supabase+supabase-js@2.121.0",
     "npm:@inglorious/supabase@0.4": "0.4.0_@supabase+supabase-js@2.121.0",
     "npm:@supabase/supabase-js@2": "2.121.0",
     "npm:openai@^4.52.5": "4.104.0",
@@ -37,6 +39,22 @@
     },
     "@inglorious/supabase@0.18.0_@supabase+supabase-js@2.121.0": {
       "integrity": "sha512-VGb8+Bpf0MNwOn1vz9mRWw3C5ClI7x1WYtr9OE9yswSI66Jpe5NYpoCUeHffczDzVl8/7G2sxRIPRWnLEmhIkg==",
+      "dependencies": [
+        "@supabase/supabase-js",
+        "fflate"
+      ],
+      "bin": true
+    },
+    "@inglorious/supabase@0.19.0_@supabase+supabase-js@2.121.0": {
+      "integrity": "sha512-8D5oeJ5FPxIjP12fuL/RnYYmfNwvOenGzeUssV95o+NyogrNHtkvr2iiSZTPM8IB73M4W3CfBKDdOMNDusis8w==",
+      "dependencies": [
+        "@supabase/supabase-js",
+        "fflate"
+      ],
+      "bin": true
+    },
+    "@inglorious/supabase@0.20.0_@supabase+supabase-js@2.121.0": {
+      "integrity": "sha512-TVs6Ew0s8jzdLhssY/TRzRKujgWQqggL3VPvM8SEQHKp62XS4JlimKq0B8PUOUxG3JG8KQplbyfkNXQk1ImYBw==",
       "dependencies": [
         "@supabase/supabase-js",
         "fflate"

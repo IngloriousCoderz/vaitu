@@ -57,9 +57,15 @@ database. In production the platform injects them the same way.
 
 ```bash
 pnpm edge                     # serve with hot reload and logs in the terminal
-pnpm edge:check               # deno check + deno lint (needs Deno installed)
+pnpm edge:check               # pin @inglorious/supabase, deno check + deno lint
 pnpm test:integration         # includes the *.integration.test.js that call them
 ```
+
+`pnpm edge:check` needs Deno installed. It first runs
+`inglorious-supabase edge-imports`, which points every import of
+`@inglorious/supabase/edge` at the installed version: Deno reads the imports,
+not `package.json`, and `^0.18.0` never reaches 0.19. Run it after updating
+`@inglorious/supabase`, then deploy the functions it changed.
 
 `supabase start` already serves the functions, so `pnpm edge` is only needed
 while editing one or to read its logs. The integration tests need the local
@@ -84,7 +90,7 @@ again or restart the stack (`supabase stop && supabase start`).
      currentUser,
      json,
      serve,
-   } from "npm:@inglorious/supabase@^0.4.0/edge"
+   } from "npm:@inglorious/supabase@^0.19.0/edge"
 
    import { admin } from "../_shared/supabase.ts"
 

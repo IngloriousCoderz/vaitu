@@ -102,7 +102,7 @@ care described in [Releasing updates](releasing-updates.md#backend-changes).
 pnpm test                     # every test
 pnpm test:unit                # tests that need nothing running
 pnpm test:integration         # tests against the local Supabase (*.integration.test.js)
-pnpm edge:check               # type-check and lint the edge functions
+pnpm edge:check               # pin, type-check and lint the edge functions
 pnpm typecheck                # wrong or unknown props on components, missing imports
 pnpm security:scan            # ZAP scans of the app and the API (see Security)
 supabase status               # URLs + keys

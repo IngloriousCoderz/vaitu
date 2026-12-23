@@ -7,7 +7,7 @@ import {
   eraseUser,
   json,
   serve,
-} from "npm:@inglorious/supabase@^0.18.0/edge"
+} from "npm:@inglorious/supabase@^0.20.0/edge"
 
 import { sha256Hex } from "../_shared/erasure.ts"
 import { admin } from "../_shared/supabase.ts"

@@ -215,8 +215,8 @@ importers:
         specifier: ^12.11.1
         version: 12.11.1(@inglorious/utils@5.15.0)
       '@inglorious/supabase':
-        specifier: ^0.19.0
-        version: 0.19.0(@supabase/supabase-js@2.121.0(@opentelemetry/api@1.10.0))
+        specifier: ^0.20.0
+        version: 0.20.0(@supabase/supabase-js@2.121.0(@opentelemetry/api@1.10.0))
       '@inglorious/ui':
         specifier: ^9.23.1
         version: 9.23.1(@inglorious/store@12.11.1(@inglorious/utils@5.15.0))(@inglorious/utils@5.15.0)(@inglorious/web@6.41.0(@inglorious/store@12.11.1(@inglorious/utils@5.15.0)))
@@ -1541,8 +1541,8 @@ packages:
     peerDependencies:
       '@inglorious/utils': ^5.13.0
 
-  '@inglorious/supabase@0.19.0':
-    resolution: {integrity: sha512-8D5oeJ5FPxIjP12fuL/RnYYmfNwvOenGzeUssV95o+NyogrNHtkvr2iiSZTPM8IB73M4W3CfBKDdOMNDusis8w==}
+  '@inglorious/supabase@0.20.0':
+    resolution: {integrity: sha512-TVs6Ew0s8jzdLhssY/TRzRKujgWQqggL3VPvM8SEQHKp62XS4JlimKq0B8PUOUxG3JG8KQplbyfkNXQk1ImYBw==}
     engines: {node: '>= 26'}
     hasBin: true
     peerDependencies:
@@ -5814,7 +5814,7 @@ snapshots:
       '@inglorious/utils': 5.15.0
       mutative: 2.0.2
 
-  '@inglorious/supabase@0.19.0(@supabase/supabase-js@2.121.0(@opentelemetry/api@1.10.0))':
+  '@inglorious/supabase@0.20.0(@supabase/supabase-js@2.121.0(@opentelemetry/api@1.10.0))':
     dependencies:
       '@supabase/supabase-js': 2.121.0(@opentelemetry/api@1.10.0)
       fflate: 0.8.4
