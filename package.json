@@ -120,7 +120,7 @@
     "@inglorious/supabase": "^0.23.0",
     "@inglorious/ui": "^10.1.0",
     "@inglorious/utils": "^5.15.0",
-    "@inglorious/web": "^6.43.1",
+    "@inglorious/web": "^6.43.2",
     "@supabase/supabase-js": "^2.121.0",
     "firebase": "^13.5.1",
     "fix-webm-duration": "^1.0.6"
