@@ -3,11 +3,13 @@ import socialLeaderboardOutline from "@iconify-icons/material-symbols/social-lea
 import { Button } from "@inglorious/ui/button"
 import { Card } from "@inglorious/ui/card"
 import { CropDialog } from "@inglorious/ui/crop-dialog"
+import { DescriptionList } from "@inglorious/ui/description-list"
 import { Flex } from "@inglorious/ui/flex"
 import { Icon } from "@inglorious/ui/icon"
 import { IconButton } from "@inglorious/ui/icon-button"
 import { Input } from "@inglorious/ui/input"
 import { Progress } from "@inglorious/ui/progress"
+import { Stat } from "@inglorious/ui/stat"
 import { html, nothing } from "@inglorious/web"
 import { when } from "@inglorious/web/directives/when"
 
@@ -87,7 +89,6 @@ export const template = {
                         ? t("common.saving")
                         : t("profile.changePhoto"),
                     variant: "outline",
-                    shape: "pill",
                     size: "sm",
                     isDisabled: entity.avatarStatus === "loading",
                     accept: "image/jpeg,image/png,image/webp",
@@ -139,24 +140,24 @@ export const template = {
                   gap: "sm",
                   className: styles.stats,
                   children: [
-                    this.renderStat(
-                      entity.stats.applications_count,
-                      t("profile.applications"),
-                      "all",
-                      onOpenApplications,
-                    ),
-                    this.renderStat(
-                      entity.stats.shortlists_count,
-                      t("profile.shortlisted"),
-                      "shortlisted",
-                      onOpenApplications,
-                    ),
-                    this.renderStat(
-                      entity.stats.selections_count,
-                      t("profile.wins"),
-                      "selected",
-                      onOpenApplications,
-                    ),
+                    Stat.render({
+                      className: styles.stat,
+                      value: entity.stats.applications_count,
+                      label: t("profile.applications"),
+                      onClick: () => onOpenApplications("all"),
+                    }),
+                    Stat.render({
+                      className: styles.stat,
+                      value: entity.stats.shortlists_count,
+                      label: t("profile.shortlisted"),
+                      onClick: () => onOpenApplications("shortlisted"),
+                    }),
+                    Stat.render({
+                      className: styles.stat,
+                      value: entity.stats.selections_count,
+                      label: t("profile.wins"),
+                      onClick: () => onOpenApplications("selected"),
+                    }),
                   ],
                 }),
               )}
@@ -211,7 +212,6 @@ export const template = {
                           ? t("common.saving")
                           : t("profile.save"),
                         color: "primary",
-                        shape: "pill",
                         size: "md",
                         isFullWidth: true,
                         isDisabled: saving,
@@ -220,7 +220,6 @@ export const template = {
                       ${Button.render({
                         children: t("common.cancel"),
                         variant: "outline",
-                        shape: "pill",
                         size: "md",
                         isFullWidth: true,
                         onClick: onCancel,
@@ -229,19 +228,23 @@ export const template = {
                   })}
                 `,
                 () => html`
-                  <dl class=${styles.rows}>
-                    ${this.renderRow(
-                      t("fields.website"),
-                      websiteLabel(profile.website),
-                      displayWebsite(profile.website) || null,
-                    )}
-                    ${this.renderRow(
-                      t("fields.phone"),
-                      profile.phone,
-                      telUrl(profile.phone),
-                    )}
-                    ${this.renderRow(t("fields.country"), profile.country)}
-                  </dl>
+                  ${DescriptionList.render({
+                    className: styles.rows,
+                    items: [
+                      {
+                        label: t("fields.website"),
+                        value: websiteLabel(profile.website),
+                        href: displayWebsite(profile.website) || null,
+                        isExternal: true,
+                      },
+                      {
+                        label: t("fields.phone"),
+                        value: profile.phone,
+                        href: telUrl(profile.phone),
+                      },
+                      { label: t("fields.country"), value: profile.country },
+                    ],
+                  })}
                   ${this.renderAccountActions({
                     onEdit,
                     onOpenPreferences,
@@ -293,48 +296,6 @@ export const template = {
     )
   },
 
-  renderRow(label, value, href) {
-    return Flex.render({
-      justify: "between",
-      className: styles.row,
-      children: html`
-        <dt>${label}</dt>
-        <dd>
-          ${when(
-            href,
-            () => html`
-              <a
-                class=${styles.rowLink}
-                href=${href}
-                target="_blank"
-                rel="noopener"
-              >
-                ${value || "—"}
-              </a>
-            `,
-            () => value || "—",
-          )}
-        </dd>
-      `,
-    })
-  },
-
-  renderStat(value, label, status_filter, onOpenApplications) {
-    return Button.render({
-      children: Flex.render({
-        direction: "column",
-        align: "stretch",
-        isFullWidth: true,
-        children: html`
-          <span class=${styles.statValue}>${value}</span>
-          <span class=${styles.statLabel}>${label}</span>
-        `,
-      }),
-      className: styles.stat,
-      onClick: () => onOpenApplications(status_filter),
-    })
-  },
-
   renderEditField({
     label,
     field,
@@ -383,7 +344,6 @@ export const template = {
         Button.render({
           children: t("profile.edit"),
           variant: "outline",
-          shape: "pill",
           size: "md",
           isFullWidth: true,
           onClick: onEdit,
@@ -391,7 +351,6 @@ export const template = {
         Button.render({
           children: t("nav.preferences"),
           variant: "outline",
-          shape: "pill",
           size: "md",
           isFullWidth: true,
           onClick: onOpenPreferences,
@@ -400,7 +359,6 @@ export const template = {
           ? Button.render({
               children: t("profile.waysIn"),
               variant: "outline",
-              shape: "pill",
               size: "md",
               isFullWidth: true,
               onClick: onOpenWaysIn,
@@ -409,7 +367,6 @@ export const template = {
         Button.render({
           children: t("nav.about"),
           variant: "outline",
-          shape: "pill",
           size: "md",
           isFullWidth: true,
           onClick: onOpenAbout,
@@ -418,7 +375,6 @@ export const template = {
           children: t("profile.logOut"),
           variant: "ghost",
           color: "secondary",
-          shape: "pill",
           size: "md",
           isFullWidth: true,
           onClick: onLogout,
@@ -427,7 +383,6 @@ export const template = {
           children: t("profile.deactivateAccount"),
           variant: "ghost",
           color: "error",
-          shape: "pill",
           size: "md",
           isFullWidth: true,
           onClick: onDeactivateAsk,
@@ -436,7 +391,6 @@ export const template = {
           children: t("profile.deleteAccount"),
           variant: "ghost",
           color: "error",
-          shape: "pill",
           size: "md",
           isFullWidth: true,
           onClick: onDeleteAsk,

@@ -137,7 +137,6 @@ export const template = {
                                 deadlineTone(job) === "assigned"
                                   ? "success"
                                   : undefined,
-                              shape: "pill",
                               className: detailToneClass(job),
                             }),
                           ],
@@ -307,7 +306,6 @@ export const template = {
         ${Button.render({
           children: t("detail.backToJobs"),
           color: "primary",
-          shape: "pill",
           size: "md",
           isFullWidth: true,
           onClick: onOpenJobs,
@@ -325,7 +323,6 @@ export const template = {
         ${Button.render({
           children: t("detail.signIn"),
           color: "primary",
-          shape: "pill",
           size: "md",
           isFullWidth: true,
           onClick: onSignIn,
@@ -353,7 +350,6 @@ export const template = {
           ${Button.render({
             children: t("detail.completeProfile"),
             color: "primary",
-            shape: "pill",
             size: "md",
             isFullWidth: true,
             onClick: onCompleteProfile,
@@ -432,7 +428,6 @@ export const template = {
         ${Button.render({
           children: sending ? t("detail.sending") : t("detail.apply"),
           color: "primary",
-          shape: "pill",
           size: "md",
           isFullWidth: true,
           isDisabled: !canSubmit,

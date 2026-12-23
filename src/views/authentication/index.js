@@ -40,8 +40,6 @@ export const Authentication = {
       code: "",
     }
     Form.create(entity)
-    entity.isPasswordVisible ??= false
-    entity.isConfirmPasswordVisible ??= false
     entity.tokenHash ??= null
     entity.announcedId ??= null
     entity.isSigningInElsewhere ??= false
@@ -106,28 +104,13 @@ export const Authentication = {
             api.notify(`#${id}:providerChoose`, provider),
           onPasskey: () => api.notify(`#${id}:passkeyChoose`),
           onBackToEmail: () => api.notify(`#${id}:emailBack`),
-          onTogglePassword: (inputId) => {
-            api.notify(`#${id}:passwordToggle`)
-            restoreCursor(inputId)
-          },
-          onToggleConfirmPassword: (inputId) => {
-            api.notify(`#${id}:confirmPasswordToggle`)
-            restoreCursor(inputId)
-          },
+          onPasswordVisibility: (isVisible) =>
+            api.notify(`#${id}:passwordVisibilityChange`, isVisible),
         },
       },
       api,
     )
   },
-}
-
-function restoreCursor(inputId) {
-  requestAnimationFrame(() => {
-    const el = document.getElementById(inputId)
-    if (!el) return
-    el.focus()
-    el.setSelectionRange(el.value.length, el.value.length)
-  })
 }
 
 // A link from a confirmation email opens on its own step, behind a tap: mail
@@ -139,6 +122,7 @@ function open(entity, tokenHash) {
   entity.status = "idle"
   entity.error = null
   entity.isCodeResent = false
+  entity.isPasswordVisible = false
   clearAuthErrors(entity)
   Form.reset(entity)
 }

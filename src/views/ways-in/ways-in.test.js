@@ -6,12 +6,12 @@ import { hasWaysIn, WaysIn } from "./index.js"
 const PASSKEY = { id: "p1", createdAt: "2026-12-22T10:00:00Z" }
 const EMAIL = { id: "i1", provider: "email" }
 
-function props() {
+function props(identities = [EMAIL]) {
   const api = createMockApi({
     authentication: {
       type: "Authentication",
       methods: ["password", "google", "passkey"],
-      identities: [EMAIL],
+      identities,
       passkeys: [PASSKEY],
       isPasskeyAdded: false,
       status: "idle",
@@ -32,7 +32,7 @@ describe("the ways in", () => {
     const { waysIn } = props()
 
     expect(waysIn).toMatchObject({
-      providers: [{ provider: "google", identity: undefined }],
+      accounts: [{ id: "google", label: "Google", isConnected: false }],
       hasPasskey: true,
       passkeys: [PASSKEY],
       error: "errors.passkeyExists",
@@ -42,12 +42,28 @@ describe("the ways in", () => {
   it("link a provider and remove a passkey through the sign-in", () => {
     const { api, waysIn } = props()
 
-    waysIn.onLink("google")
+    waysIn.onConnect("google")
     waysIn.onPasskeyRemove("p1")
 
     expect(api.getEvents()).toEqual([
       { type: "#authentication:identityLink", payload: "google" },
       { type: "#authentication:passkeyRemove", payload: "p1" },
+    ])
+  })
+
+  it("disconnect a provider by its identity, but never the last way in", () => {
+    const google = { id: "i2", provider: "google", email: "a@example.com" }
+    const { api, waysIn } = props([google])
+
+    waysIn.onDisconnect("google")
+
+    expect(waysIn.accounts[0]).toMatchObject({
+      detail: "a@example.com",
+      isConnected: true,
+      isDisabled: true,
+    })
+    expect(api.getEvents()).toEqual([
+      { type: "#authentication:identityUnlink", payload: "i2" },
     ])
   })
 

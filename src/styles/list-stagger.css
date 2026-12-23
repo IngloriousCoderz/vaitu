@@ -5,13 +5,47 @@
   }
 }
 
-.vaitu-list > .vaitu-list-item {
+.vaitu-list > .vaitu-list-item,
+.vaitu-list .iw-notification-list-item {
   animation: vaitu-list-in 0.7s ease backwards;
   animation-delay: calc(var(--vaitu-list-index, 0) * 0.08s);
 }
 
+.vaitu-list .iw-notification-list-item:nth-child(2) {
+  --vaitu-list-index: 1;
+}
+
+.vaitu-list .iw-notification-list-item:nth-child(3) {
+  --vaitu-list-index: 2;
+}
+
+.vaitu-list .iw-notification-list-item:nth-child(4) {
+  --vaitu-list-index: 3;
+}
+
+.vaitu-list .iw-notification-list-item:nth-child(5) {
+  --vaitu-list-index: 4;
+}
+
+.vaitu-list .iw-notification-list-item:nth-child(6) {
+  --vaitu-list-index: 5;
+}
+
+.vaitu-list .iw-notification-list-item:nth-child(7) {
+  --vaitu-list-index: 6;
+}
+
+.vaitu-list .iw-notification-list-item:nth-child(8) {
+  --vaitu-list-index: 7;
+}
+
+.vaitu-list .iw-notification-list-item:nth-child(n + 9) {
+  --vaitu-list-index: 8;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .vaitu-list > .vaitu-list-item {
+  .vaitu-list > .vaitu-list-item,
+  .vaitu-list .iw-notification-list-item {
     animation: none;
   }
 }

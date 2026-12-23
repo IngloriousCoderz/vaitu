@@ -111,7 +111,7 @@
   --iw-button-bg-active: var(--iw-color-primary-active);
   --iw-button-text: var(--iw-color-primary-text);
   --iw-button-border: var(--iw-color-primary);
-  --iw-button-radius: var(--iw-radius-md);
+  --iw-button-radius: var(--iw-radius-full);
   --iw-button-shadow: none;
   --iw-button-shadow-hover: none;
   --iw-button-shadow-active: none;

@@ -103,3 +103,35 @@ button:global(.iw-button).avatarButton {
   overflow-x: clip;
   overflow-y: auto;
 }
+
+.promptBar :global(.iw-snackbar-content) {
+  gap: var(--iw-space-4);
+  max-width: 36rem;
+  padding: var(--iw-space-3) var(--iw-space-3) var(--iw-space-3)
+    var(--iw-space-5);
+  border: 1px solid var(--iw-color-border);
+  border-radius: var(--iw-radius-xl);
+  background: var(--iw-color-surface);
+  color: var(--iw-color-text-secondary);
+  box-shadow: var(--iw-shadow-md);
+  font-size: var(--iw-font-size-sm);
+}
+
+.promptBar :global(.iw-snackbar-message) {
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 64rem) {
+  .promptBar {
+    inset-inline-start: calc(var(--vdrawer-stripe, 0rem) + var(--iw-space-4));
+    max-width: calc(100% - var(--vdrawer-stripe, 0rem) - 2 * var(--iw-space-4));
+  }
+}
+
+:global(.iw-snackbar-bottom-center).promptBarStacked {
+  bottom: calc(
+    var(--iw-snackbar-gap, var(--iw-space-4)) +
+      var(--iw-snackbar-offset-bottom, var(--safe-area-bottom, 0px)) +
+      var(--iw-space-16)
+  );
+}

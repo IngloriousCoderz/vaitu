@@ -283,6 +283,7 @@
     "yourName": "Il tuo nome",
     "confirmPassword": "Conferma la password",
     "pleaseWait": "Attendi…",
+    "showPassword": "Mostra la password",
     "emailExample": "tu@esempio.it",
     "checkInbox": "Controlla la posta",
     "confirmationSent": "Abbiamo inviato un codice e un link a <strong>{{email}}</strong>. Inserisci il codice, o apri il link, per attivare il tuo account.",
@@ -479,6 +480,7 @@
       "hint": "La campanella nell'app mostra sempre cosa succede. Scegli in quale altro modo saperlo. Le email funzionano su ogni telefono; le notifiche push devono essere consentite sul dispositivo.",
       "email": "Email",
       "push": "Push",
+      "kind": "Notifica",
       "all": "Tutto",
       "groups": {
         "newJobs": "Nuovi lavori",
@@ -652,6 +654,7 @@
     "title": "Notifiche",
     "empty": "Ancora niente di nuovo. Una candidatura ai tuoi lavori, una decisione su una tua richiesta: compare qui.",
     "markAll": "Segna tutto come letto",
+    "unread": "Non letta",
     "unreadAria": "{{count}} notifiche non lette",
     "types": {
       "applicationReceived": "{{name}} ha inviato una candidatura per «{{title}}»!",

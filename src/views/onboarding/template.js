@@ -87,7 +87,6 @@ export const template = {
               Button.render({
                 children: saving ? t("common.saving") : t("auth.continue"),
                 color: "primary",
-                shape: "pill",
                 size: "md",
                 isFullWidth: true,
                 isDisabled: saving,

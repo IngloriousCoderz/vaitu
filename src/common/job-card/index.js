@@ -53,7 +53,6 @@ export const Card = {
           ${Badge.render({
             children: deadlineBadge(job),
             color: tone === "assigned" ? "success" : undefined,
-            shape: "pill",
             className: [styles.badge, toneClass[tone]]
               .filter(Boolean)
               .join(" "),

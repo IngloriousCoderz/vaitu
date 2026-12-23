@@ -1,4 +1,8 @@
-import { PROVIDERS } from "../../common/providers.js"
+import {
+  PROVIDER_LOGOS,
+  PROVIDER_NAMES,
+  PROVIDERS,
+} from "../../common/providers.js"
 import { t } from "../../i18n/index.js"
 import { paths } from "../../routes.js"
 import { template } from "./template.js"
@@ -35,24 +39,37 @@ export function hasWaysIn(auth) {
 
 function waysInProps(api) {
   const auth = api.getEntity(AUTHENTICATION)
-  const providers = PROVIDERS.filter((provider) =>
+  const identityOf = (provider) =>
+    auth.identities.find((way) => way.provider === provider)
+  const accounts = PROVIDERS.filter((provider) =>
     auth.methods.includes(provider),
-  ).map((provider) => ({
-    provider,
-    identity: auth.identities.find((way) => way.provider === provider),
-  }))
+  ).map((provider) => {
+    const identity = identityOf(provider)
+    return {
+      id: provider,
+      label: PROVIDER_NAMES[provider],
+      icon: PROVIDER_LOGOS[provider],
+      detail: identity?.email,
+      isConnected: Boolean(identity),
+      // The last way in stays on.
+      isDisabled:
+        Boolean(identity) && auth.identities.every((way) => way === identity),
+    }
+  })
   return {
-    providers,
+    accounts,
     hasPasskey: auth.methods.includes("passkey"),
     passkeys: auth.passkeys,
     isPasskeyAdded: auth.isPasskeyAdded,
-    identities: auth.identities,
     isBusy: auth.status === "loading",
     error: auth.error && AUTH_ERRORS[auth.error],
     onPasskeyAdd: () => api.notify(`#${AUTHENTICATION}:passkeyAdd`),
     onPasskeyRemove: (id) => api.notify(`#${AUTHENTICATION}:passkeyRemove`, id),
-    onLink: (provider) =>
+    onConnect: (provider) =>
       api.notify(`#${AUTHENTICATION}:identityLink`, provider),
-    onUnlink: (id) => api.notify(`#${AUTHENTICATION}:identityUnlink`, id),
+    onDisconnect: (provider) => {
+      const identity = identityOf(provider)
+      if (identity) api.notify(`#${AUTHENTICATION}:identityUnlink`, identity.id)
+    },
   }
 }

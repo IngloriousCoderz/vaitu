@@ -22,7 +22,7 @@ export const PROVIDER_NAMES = {
   linkedin: "LinkedIn",
 }
 
-const PROVIDER_LOGOS = {
+export const PROVIDER_LOGOS = {
   google: googleLogo,
   apple: appleLogo,
   microsoft: microsoftLogo,

@@ -32,7 +32,6 @@ export const template = {
                 ? t("eraseAccount.erasing")
                 : t("eraseAccount.confirm"),
               color: "error",
-              shape: "pill",
               size: "md",
               isFullWidth: true,
               isDisabled: !hasToken || isErasing,

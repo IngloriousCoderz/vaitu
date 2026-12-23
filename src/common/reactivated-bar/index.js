@@ -14,7 +14,6 @@ export const ReactivatedBar = {
       action: Button.render({
         children: t("reactivated.dismiss"),
         color: "primary",
-        shape: "pill",
         size: "sm",
         onClick: onDismiss,
       }),

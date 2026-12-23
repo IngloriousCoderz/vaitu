@@ -276,6 +276,7 @@
     "yourName": "お名前",
     "confirmPassword": "パスワード（確認）",
     "pleaseWait": "お待ちください…",
+    "showPassword": "パスワードを表示",
     "emailExample": "you@example.com",
     "checkInbox": "メールを確認してください",
     "confirmationSent": "<strong>{{email}}</strong> にコードとリンクを送信しました。コードを入力するか、リンクを開いてアカウントを有効にしてください。",
@@ -464,6 +465,7 @@
       "hint": "アプリのベルにはいつでも最新の動きが表示されます。ほかの受け取り方を選んでください。メールはどのスマートフォンでも届きます。プッシュ通知は端末で許可が必要です。",
       "email": "メール",
       "push": "プッシュ",
+      "kind": "通知",
       "all": "すべて",
       "groups": {
         "newJobs": "新しい仕事",
@@ -629,6 +631,7 @@
     "title": "通知",
     "empty": "まだ新着はありません。仕事への応募や、応募先からの審査結果はここに届きます。",
     "markAll": "すべて既読にする",
+    "unread": "未読",
     "unreadAria": "未読の通知が{{count}}件あります",
     "types": {
       "applicationReceived": "{{name}}さんが「{{title}}」に応募しました！",

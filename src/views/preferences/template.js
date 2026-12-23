@@ -1,6 +1,6 @@
 import { Button } from "@inglorious/ui/button"
-import { Checkbox } from "@inglorious/ui/checkbox"
 import { Flex } from "@inglorious/ui/flex"
+import { NotificationPreferences } from "@inglorious/ui/notification-preferences"
 import { Switch } from "@inglorious/ui/switch"
 import { html } from "@inglorious/web"
 import { when } from "@inglorious/web/directives/when"
@@ -9,13 +9,14 @@ import { ErrorAlert } from "../../common/error-alert/index.js"
 import { FeedInterests } from "../../common/feed-interests/index.js"
 import { LoadStatus } from "../../common/load-status/index.js"
 import { Page } from "../../common/page/index.js"
-import {
-  ALL_TYPES,
-  isMuted,
-  notificationGroups,
-} from "../../data/notification-types.js"
+import { notificationGroups } from "../../data/notification-types.js"
 import { t } from "../../i18n/index.js"
 import styles from "./style.module.css"
+
+const CHANNELS = [
+  { id: "muted_email_types", key: "email" },
+  { id: "muted_push_types", key: "push" },
+]
 
 export const template = {
   render(props, api) {
@@ -104,7 +105,6 @@ export const template = {
                         Button.render({
                           children: t("safety.unblock"),
                           variant: "outline",
-                          shape: "pill",
                           size: "sm",
                           onClick: () => onUnblock(block.blocked_id),
                         }),
@@ -128,70 +128,38 @@ export const template = {
   },
 
   renderNotifications({ entity, onNotificationToggle }) {
-    const row = (label, type) => html`
-      <div class=${styles.notificationRow}>
-        <span>${label}</span>
-        ${["muted_email_types", "muted_push_types"].map((column) =>
-          this.renderNotificationCheckbox({
-            entity,
-            column,
-            type,
-            label,
-            onNotificationToggle,
-          }),
-        )}
-      </div>
-    `
     return html`
       <h2 class=${styles.sectionTitle}>
         ${t("preferences.notifications.title")}
       </h2>
       <p class=${styles.sectionHint}>${t("preferences.notifications.hint")}</p>
-      <div class=${styles.notifications}>
-        <div class="${styles.notificationRow} ${styles.notificationHead}">
-          <span></span>
-          <span>${t("preferences.notifications.email")}</span>
-          <span>${t("preferences.notifications.push")}</span>
-        </div>
-        ${row(t("preferences.notifications.all"), ALL_TYPES)}
-        ${notificationGroups.map(
-          ({ id, types }) => html`
-            <h3 class=${styles.notificationGroup}>
-              ${t(`preferences.notifications.groups.${id}`)}
-            </h3>
-            ${types.map((type) =>
-              row(t(`preferences.notifications.types.${type}`), type),
-            )}
-          `,
-        )}
-      </div>
+      ${NotificationPreferences.render({
+        className: styles.notifications,
+        channels: CHANNELS.map(({ id, key }) => ({
+          id,
+          label: t(`preferences.notifications.${key}`),
+        })),
+        groups: notificationGroups.map(({ id, types }) => ({
+          id,
+          label: t(`preferences.notifications.groups.${id}`),
+          kinds: types.map((type) => ({
+            id: type,
+            label: t(`preferences.notifications.types.${type}`),
+          })),
+        })),
+        muted: Object.fromEntries(CHANNELS.map(({ id }) => [id, entity[id]])),
+        allLabel: t("preferences.notifications.all"),
+        kindsLabel: t("preferences.notifications.kind"),
+        onChange: ({ channel, kind, isOn }) =>
+          onNotificationToggle({
+            column: channel,
+            type: kind,
+            isReceiving: isOn,
+          }),
+      })}
       <p class=${styles.sectionHint}>
         ${t("preferences.notifications.newJobsHint")}
       </p>
     `
-  },
-
-  renderNotificationCheckbox({
-    entity,
-    column,
-    type,
-    label,
-    onNotificationToggle,
-  }) {
-    const channel = t(
-      `preferences.notifications.${
-        column === "muted_email_types" ? "email" : "push"
-      }`,
-    )
-    const muted = entity[column]
-    return html`<span class=${styles.notificationCheck}>
-      ${Checkbox.render({
-        "aria-label": `${label}: ${channel}`,
-        isChecked: !isMuted(muted, type),
-        isDisabled: type !== ALL_TYPES && muted.includes(ALL_TYPES),
-        onChange: (isReceiving) =>
-          onNotificationToggle({ column, type, isReceiving }),
-      })}
-    </span>`
   },
 }

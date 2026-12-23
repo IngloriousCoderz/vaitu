@@ -27,62 +27,12 @@
   gap: var(--iw-space-2);
 }
 
-.item {
-  border-top: 1px solid var(--iw-color-border);
+.feed {
+  --iw-notification-list-line: var(--iw-color-border);
 }
 
-/* Two classes, to outweigh .iw-flex.iw-flex-padding-none zeroing the row's
-   padding. */
-:global(.iw-flex).item {
-  padding-block: var(--iw-space-3);
-}
-
-.item:first-child {
-  border-top: none;
-}
-
-.unread .title {
-  font-weight: 600;
-  color: var(--iw-color-text);
-}
-
-.read .title {
-  color: var(--iw-color-text-secondary);
-}
-
-.glyph {
-  position: relative;
-  display: inline-flex;
-  color: var(--iw-color-text-secondary);
-}
-
-.unread .glyph {
-  color: var(--iw-color-primary);
-}
-
-.dot {
-  position: absolute;
-  top: -2px;
-  inset-inline-end: -2px;
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: var(--iw-radius-full);
-  background: var(--iw-color-primary);
-}
-
-.copy {
-  flex: 1;
-  min-width: 0;
-}
-
-.title {
+.feed :global(.iw-notification-list-title) {
   font-size: var(--iw-font-size-base);
-  overflow-wrap: anywhere;
-}
-
-.stamp {
-  font-size: var(--iw-font-size-xs);
-  color: var(--iw-color-text-secondary);
 }
 
 .markAll {

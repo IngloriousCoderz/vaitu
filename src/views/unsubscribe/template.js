@@ -33,7 +33,6 @@ export const template = {
                 ? t("unsubscribe.stopping")
                 : t("unsubscribe.confirm"),
               color: "primary",
-              shape: "pill",
               size: "md",
               isFullWidth: true,
               isDisabled: !isLinkValid || isStopping,

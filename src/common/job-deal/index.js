@@ -74,7 +74,6 @@ export const JobDeal = {
               ${Button.render({
                 children: t("deal.yesAgreed"),
                 color: "primary",
-                shape: "pill",
                 size: "md",
                 isDisabled: isBusy,
                 onClick: () => onAnswer(true),
@@ -82,7 +81,6 @@ export const JobDeal = {
               ${Button.render({
                 children: t("deal.notAgreed"),
                 variant: "outline",
-                shape: "pill",
                 size: "md",
                 isDisabled: isBusy,
                 onClick: () => onAnswer(false),
@@ -120,7 +118,6 @@ export const JobDeal = {
             ${Button.render({
               children: t("deal.propose"),
               color: "primary",
-              shape: "pill",
               size: "md",
               isDisabled: isBusy || draft === "",
               onClick: onPropose,
@@ -153,7 +150,6 @@ export const JobDeal = {
         ${Button.render({
           children: t("deal.settledYes"),
           color: "primary",
-          shape: "pill",
           size: "md",
           isDisabled: isBusy,
           onClick: () => onSettle(true),
@@ -161,7 +157,6 @@ export const JobDeal = {
         ${Button.render({
           children: t("deal.settledNo"),
           variant: "outline",
-          shape: "pill",
           size: "md",
           isDisabled: isBusy,
           onClick: () => onSettle(false),

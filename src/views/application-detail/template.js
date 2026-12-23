@@ -95,7 +95,6 @@ export const template = {
                         Button.render({
                           children: t("application.applyAgain"),
                           color: "primary",
-                          shape: "pill",
                           size: "md",
                           isFullWidth: true,
                           onClick: onApplyAgain,
@@ -137,7 +136,6 @@ export const template = {
                         ${Button.render({
                           children: t("application.googleCalendar"),
                           color: "primary",
-                          shape: "pill",
                           size: "md",
                           isFullWidth: true,
                           onClick: () => onGoogleCalendar(links.googleUrl),
@@ -145,7 +143,6 @@ export const template = {
                         ${Button.render({
                           children: t("application.downloadIcs"),
                           variant: "outline",
-                          shape: "pill",
                           size: "md",
                           isFullWidth: true,
                           onClick: () =>
@@ -178,7 +175,6 @@ export const template = {
                             ? t("common.saving")
                             : t("create.saveChanges"),
                         color: "primary",
-                        shape: "pill",
                         size: "md",
                         isFullWidth: true,
                         isDisabled: !canSave,
@@ -198,7 +194,6 @@ export const template = {
                       children: t("application.withdraw"),
                       color: "error",
                       variant: "outline",
-                      shape: "pill",
                       size: "md",
                       isFullWidth: true,
                       className: styles.withdrawButton,

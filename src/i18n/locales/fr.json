@@ -283,6 +283,7 @@
     "yourName": "Votre nom",
     "confirmPassword": "Confirmez le mot de passe",
     "pleaseWait": "Veuillez patienter…",
+    "showPassword": "Afficher le mot de passe",
     "emailExample": "vous@exemple.fr",
     "checkInbox": "Consultez votre boîte mail",
     "confirmationSent": "Nous avons envoyé un code et un lien à <strong>{{email}}</strong>. Saisissez le code, ou ouvrez le lien, pour activer votre compte.",
@@ -479,6 +480,7 @@
       "hint": "La cloche de l'application montre toujours ce qui se passe. Choisissez comment en être informé autrement. Les e-mails fonctionnent sur tous les téléphones ; les notifications push doivent être autorisées sur l'appareil.",
       "email": "E-mail",
       "push": "Push",
+      "kind": "Notification",
       "all": "Tout",
       "groups": {
         "newJobs": "Nouvelles missions",
@@ -652,6 +654,7 @@
     "title": "Notifications",
     "empty": "Rien de neuf pour l'instant. Une candidature à vos missions, une décision sur l'une des vôtres, et c'est ici.",
     "markAll": "Tout marquer comme lu",
+    "unread": "Non lue",
     "unreadAria": "{{count}} notifications non lues",
     "types": {
       "applicationReceived": "{{name}} a postulé à « {{title}} » !",

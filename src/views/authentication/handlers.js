@@ -15,14 +15,6 @@ export function fieldChange(entity, payload) {
   entity.error = null
 }
 
-export function passwordToggle(entity) {
-  entity.isPasswordVisible = !entity.isPasswordVisible
-}
-
-export function confirmPasswordToggle(entity) {
-  entity.isConfirmPasswordVisible = !entity.isConfirmPasswordVisible
-}
-
 export function clearAuthErrors(entity) {
   if (!entity.errors) return
   entity.errors.email = null
@@ -44,6 +36,7 @@ export function emailBack(entity) {
   entity.tokenHash = null
   entity.error = null
   entity.isCodeResent = false
+  entity.isPasswordVisible = false
   clearAuthErrors(entity)
 }
 

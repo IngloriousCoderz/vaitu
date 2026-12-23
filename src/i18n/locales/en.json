@@ -279,6 +279,7 @@
     "yourName": "Your name",
     "confirmPassword": "Confirm password",
     "pleaseWait": "Please wait…",
+    "showPassword": "Show password",
     "emailExample": "you@example.com",
     "checkInbox": "Check your inbox",
     "confirmationSent": "We sent a code and a link to <strong>{{email}}</strong>. Enter the code, or open the link, to activate your account.",
@@ -471,6 +472,7 @@
       "hint": "The bell in the app always shows what happens. Choose how else to hear about it. Emails work on every phone; pushes need notifications allowed on that device.",
       "email": "Email",
       "push": "Push",
+      "kind": "Notification",
       "all": "Everything",
       "groups": {
         "newJobs": "New jobs",
@@ -640,6 +642,7 @@
     "title": "Notifications",
     "empty": "Nothing new yet. When someone applies to your jobs, or one of yours is decided, it lands here.",
     "markAll": "Mark all read",
+    "unread": "Unread",
     "unreadAria": "{{count}} unread notifications",
     "types": {
       "applicationReceived": "{{name}} applied to “{{title}}”!",

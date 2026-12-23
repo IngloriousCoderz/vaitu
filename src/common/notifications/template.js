@@ -10,10 +10,11 @@ import reviewsOutline from "@iconify-icons/material-symbols/reviews-outline"
 import { Drawer } from "@inglorious/ui/drawer"
 import { Flex } from "@inglorious/ui/flex"
 import { Icon } from "@inglorious/ui/icon"
+import { NotificationList } from "@inglorious/ui/notification-list"
 import { html } from "@inglorious/web"
 import { when } from "@inglorious/web/directives/when"
 
-import { LIST_STAGGER_CAP, NO_UNREAD } from "../../constants/index.js"
+import { NO_UNREAD } from "../../constants/index.js"
 import { actorName, notificationTypes } from "../../data/notification-types.js"
 import { currentLocale, t } from "../../i18n/index.js"
 import { LoadStatus } from "../load-status/index.js"
@@ -78,10 +79,7 @@ export const template = {
                 (status === "loading" || status === "idle") && !items.length,
               isEmpty: !items.length,
               emptyText: t("notifications.empty"),
-              content: () =>
-                items.map((item, index) =>
-                  renderFeedItem({ item, onOpenRow, index }),
-                ),
+              content: () => renderFeed({ items, onOpenRow }),
             })}
           </main>
         `,
@@ -137,10 +135,7 @@ export const NotificationsPanel = {
               (status === "loading" || status === "idle") && !items.length,
             isEmpty: !items.length,
             emptyText: t("notifications.empty"),
-            content: () =>
-              items.map((item, index) =>
-                renderFeedItem({ item, onOpenRow, index }),
-              ),
+            content: () => renderFeed({ items, onOpenRow }),
           })}
         </div>
       `,
@@ -148,42 +143,19 @@ export const NotificationsPanel = {
   },
 }
 
-function renderFeedItem({ item, onOpenRow, index }) {
-  const classes = [
-    styles.item,
-    "vaitu-list-item",
-    item.is_read ? styles.read : styles.unread,
-  ]
-    .filter(Boolean)
-    .join(" ")
-  return Flex.render({
-    direction: "row",
-    align: "center",
-    gap: "sm",
-    className: classes,
-    style: `--vaitu-list-index:${Math.min(index, LIST_STAGGER_CAP)}`,
-    role: "button",
-    tabIndex: 0,
-    onClick: () => onOpenRow(item),
-    children: [
-      html`<span class=${styles.glyph}
-        >${Icon.render({
-          icon: INBOX_ICONS[item.type] ?? eventOutline,
-          size: "md",
-        })}${when(!item.is_read, () => html`<i class=${styles.dot}></i>`)}</span
-      >`,
-      Flex.render({
-        direction: "column",
-        gap: "sm",
-        className: styles.copy,
-        children: [
-          html`<span class=${styles.title}>${feedLine(item)}</span>`,
-          html`<time class=${styles.stamp} datetime=${item.created_at}
-            >${formatStamp(item.created_at)}</time
-          >`,
-        ],
-      }),
-    ],
+function renderFeed({ items, onOpenRow }) {
+  return NotificationList.render({
+    className: styles.feed,
+    items: items.map((item) => ({
+      id: item.id,
+      title: feedLine(item),
+      icon: INBOX_ICONS[item.type] ?? eventOutline,
+      time: item.created_at,
+      isRead: item.is_read,
+    })),
+    unreadLabel: t("notifications.unread"),
+    formatTime: formatStamp,
+    onOpen: (id) => onOpenRow(items.find((item) => item.id === id)),
   })
 }
 
@@ -196,8 +168,7 @@ export function feedLine(item) {
   })
 }
 
-function formatStamp(iso) {
-  const stamp = new Date(iso)
+function formatStamp(stamp) {
   const locale = currentLocale()
   const day = stamp.toLocaleDateString(locale, {
     day: "numeric",

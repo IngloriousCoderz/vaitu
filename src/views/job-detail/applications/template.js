@@ -63,7 +63,6 @@ export const template = {
           ${Button.render({
             children: t("received.reopen"),
             color: "primary",
-            shape: "pill",
             size: "md",
             isFullWidth: true,
             onClick: onAskReopen,
@@ -297,7 +296,6 @@ export const template = {
                     ${Button.render({
                       children: t("received.shortlistAction"),
                       variant: "outline",
-                      shape: "pill",
                       size: "md",
                       isDisabled: max_reached,
                       className: styles.softInfo,
@@ -310,7 +308,6 @@ export const template = {
                           children: t("received.reject"),
                           color: "error",
                           variant: "outline",
-                          shape: "pill",
                           size: "md",
                           onClick: () => onReject(item.id),
                         })}
@@ -319,7 +316,6 @@ export const template = {
                         ${Button.render({
                           children: t("received.backToPending"),
                           variant: "outline",
-                          shape: "pill",
                           size: "md",
                           onClick: () => onBackToPending(item.id),
                         })}
@@ -335,14 +331,12 @@ export const template = {
                     ${Button.render({
                       children: t("received.assign"),
                       color: "primary",
-                      shape: "pill",
                       size: "md",
                       onClick: () => onAskAssign(item.id),
                     })}
                     ${Button.render({
                       children: t("received.removeFromShortlist"),
                       variant: "outline",
-                      shape: "pill",
                       size: "md",
                       onClick: () => onBackToPending(item.id),
                     })}
@@ -478,7 +472,6 @@ export const template = {
               ? t("common.saving")
               : t("reputation.submit"),
           color: "primary",
-          shape: "pill",
           size: "md",
           isDisabled: review.status === "loading",
           onClick: () => onReviewSubmit(item.id),

@@ -81,7 +81,6 @@ export const template = {
           Button.render({
             children: t("common.close"),
             variant: "outline",
-            shape: "pill",
             size: "md",
             isFullWidth: true,
             onClick: onClose,
@@ -95,7 +94,6 @@ export const template = {
                   children: t("safety.yesBlock"),
                   color: "error",
                   variant: "outline",
-                  shape: "pill",
                   size: "md",
                   isDisabled: isBusy,
                   onClick: onBlock,
@@ -103,7 +101,6 @@ export const template = {
                 ${Button.render({
                   children: t("common.cancel"),
                   variant: "outline",
-                  shape: "pill",
                   size: "md",
                   onClick: onBlockCancel,
                 })}
@@ -113,7 +110,6 @@ export const template = {
                 ${Button.render({
                   children: isBusy ? t("common.saving") : t("safety.send"),
                   color: "primary",
-                  shape: "pill",
                   size: "md",
                   isDisabled: isBusy,
                   onClick: onReport,
@@ -123,7 +119,6 @@ export const template = {
                     children: t("safety.block"),
                     color: "error",
                     variant: "ghost",
-                    shape: "pill",
                     size: "md",
                     onClick: onBlockAsk,
                   }),

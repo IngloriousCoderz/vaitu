@@ -209,7 +209,6 @@ export const template = {
                   ? t("create.saveChanges")
                   : t("create.saveJob"),
               color: "primary",
-              shape: "pill",
               size: "md",
               isFullWidth: true,
               isDisabled: busy,
@@ -383,7 +382,6 @@ export const template = {
       actions: Button.render({
         children: t("create.fillMyself"),
         variant: "outline",
-        shape: "pill",
         size: "md",
         isFullWidth: true,
         onClick: onVoiceWaitDismiss,
@@ -431,7 +429,6 @@ export const template = {
             ${Button.render({
               children: t("create.stop"),
               variant: "outline",
-              shape: "pill",
               size: "md",
               isFullWidth: true,
               onClick: onRecordStop,
@@ -484,7 +481,6 @@ export const template = {
                     Button.render({
                       children: t("create.recordAgain"),
                       variant: "outline",
-                      shape: "pill",
                       size: "md",
                       isFullWidth: true,
                       onClick: onRecordStart,
@@ -492,7 +488,6 @@ export const template = {
                     Button.render({
                       children: t("create.remove"),
                       variant: "outline",
-                      shape: "pill",
                       size: "md",
                       isFullWidth: true,
                       onClick: onRemoveAudio,
@@ -504,7 +499,6 @@ export const template = {
                 ${Button.render({
                   children: t("create.start"),
                   color: "primary",
-                  shape: "pill",
                   size: "md",
                   isFullWidth: true,
                   onClick: onRecordStart,
@@ -562,7 +556,6 @@ export const template = {
       ${Button.render({
         children: coverSrc ? t("create.changeCover") : t("create.addCover"),
         variant: "outline",
-        shape: "pill",
         size: "md",
         isFullWidth: true,
         isDisabled: busy,
@@ -601,7 +594,6 @@ export const template = {
       ${Button.render({
         children: t("create.addGalleryPhotos"),
         variant: "outline",
-        shape: "pill",
         size: "md",
         isFullWidth: true,
         isDisabled: busy || galleryCount >= galleryMax,

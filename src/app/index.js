@@ -7,6 +7,7 @@ import { ConsentBanner } from "@inglorious/ui/consent-banner"
 import { Flex } from "@inglorious/ui/flex"
 import { Icon } from "@inglorious/ui/icon"
 import { IconButton } from "@inglorious/ui/icon-button"
+import { PromptBar } from "@inglorious/ui/prompt-bar"
 import { html, nothing } from "@inglorious/web"
 import { when } from "@inglorious/web/directives/when"
 
@@ -16,7 +17,6 @@ import { NotificationsPanel, pathFor } from "../common/notifications/index.js"
 import notificationStyles from "../common/notifications/style.module.css"
 import { OfflineBar } from "../common/offline-bar/index.js"
 import { ProfileAvatar } from "../common/profile-avatar/index.js"
-import { PromptBar } from "../common/prompt-bar/index.js"
 import { ReactivatedBar } from "../common/reactivated-bar/index.js"
 import { UpdateBar } from "../common/update-bar/index.js"
 import { NO_UNREAD, NOTIFICATION_BADGE_MAX } from "../constants/index.js"
@@ -184,7 +184,9 @@ export const App = {
       message: t("push.prompt"),
       askLabel: t("push.ask"),
       declineLabel: t("push.decline"),
-      isStacked: Boolean(update),
+      className: [styles.promptBar, update && styles.promptBarStacked]
+        .filter(Boolean)
+        .join(" "),
       onAsk: () => api.notify("#pushPrompt:pushAsk"),
       onDecline: () => api.notify("#pushPrompt:pushDecline"),
     })
@@ -257,7 +259,6 @@ export const App = {
     return Button.render({
       children: t("auth.logIn"),
       color: "primary",
-      shape: "pill",
       size: "md",
       onClick: () =>
         api.notify(
@@ -287,7 +288,6 @@ export const App = {
               <span>${t("nav.newJob")}</span>
             `,
             color: "primary",
-            shape: "pill",
             size: "md",
             onClick: () => api.notify("#router:navigate", paths.newJob),
           }),

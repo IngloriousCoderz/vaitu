@@ -14,7 +14,6 @@ export const UpdateBar = {
       action: Button.render({
         children: t("pwa.refresh"),
         color: "primary",
-        shape: "pill",
         size: "sm",
         onClick: onRefresh,
       }),
