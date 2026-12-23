@@ -1,3 +1,5 @@
+import { sessionUser } from "@inglorious/supabase"
+
 import {
   DAY_MS,
   MIN_TEXT_LENGTH,
@@ -11,9 +13,7 @@ const ICS_BUCKET = "job-ics"
 const ICS_LINK_SECONDS = DAY_MS / MS_PER_SECOND
 
 export async function fetchMyApplications() {
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+  const user = await sessionUser(supabase)
   if (!user) throw new Error("errors.notLoggedIn")
   const { data, error } = await supabase
     .from("applications")
@@ -40,9 +40,7 @@ export async function fetchMyApplications() {
  * @returns {Promise<{ appliedMap: Record<string, string>, wonJobIds: string[] }>}
  */
 export async function fetchMyApplicationMap(today) {
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+  const user = await sessionUser(supabase)
   if (!user) return { appliedMap: {}, wonJobIds: [] }
   const { data, error } = await supabase
     .from("applications")
@@ -61,9 +59,7 @@ export async function fetchMyApplicationMap(today) {
 }
 
 export async function fetchApplicationDetail(application_id) {
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+  const user = await sessionUser(supabase)
   if (!user) throw new Error("errors.notLoggedIn")
   const { data, error } = await supabase
     .from("applications")
@@ -153,9 +149,7 @@ export async function fetchApplicants(application_ids) {
 }
 
 export async function uploadIcsFile(application_id, ics) {
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+  const user = await sessionUser(supabase)
   if (!user) throw new Error("errors.notLoggedIn")
   const path = `${user.id}/${application_id}.ics`
   const { error } = await supabase.storage

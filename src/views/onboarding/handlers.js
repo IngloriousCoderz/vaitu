@@ -1,4 +1,5 @@
 import { handleRequest } from "@inglorious/store/async"
+import { sessionUser } from "@inglorious/supabase"
 import { Form, getFieldValue } from "@inglorious/web/form"
 
 import { supabase } from "../../api/client.js"
@@ -19,9 +20,7 @@ export const skip = handleRequest(
   "skip",
   {
     async run() {
-      const {
-        data: { user },
-      } = await supabase.auth.getUser()
+      const user = await sessionUser(supabase)
       if (!user) throw new Error("errors.notLoggedIn")
       const { error } = await supabase
         .from("profiles")
@@ -52,9 +51,7 @@ export const save = handleRequest(
   "save",
   {
     async run({ country, website, phone, professions }) {
-      const {
-        data: { user },
-      } = await supabase.auth.getUser()
+      const user = await sessionUser(supabase)
       if (!user) throw new Error("errors.notLoggedIn")
       const site = (website ?? "").trim().toLowerCase()
       const { error } = await supabase

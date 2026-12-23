@@ -1,4 +1,5 @@
 import { handleRequest } from "@inglorious/store/async"
+import { sessionUser } from "@inglorious/supabase"
 
 import { supabase } from "../../api/client.js"
 import { errorKey } from "../../api/errors.js"
@@ -15,9 +16,7 @@ export const tiersLoad = handleRequest(
         .select("key, value")
       if (error) throw error
       const tiers = tiersFromConfig(data)
-      const {
-        data: { user },
-      } = await supabase.auth.getUser()
+      const user = await sessionUser(supabase)
       let mine = { points: 0, tier: null }
       if (user) {
         const stats = (await fetchProfileStats([user.id]))[user.id]

@@ -103,6 +103,7 @@ export const Profile = {
 }
 
 function open(entity, _, api) {
+  if (entity.status === "loading") return
   api.notify(`#${entity.id}:load`)
 }
 

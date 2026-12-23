@@ -1,3 +1,5 @@
+import { sessionUser } from "@inglorious/supabase"
+
 import { NOT_FOUND } from "../constants/index.js"
 import { randomId } from "../text/index.js"
 import { supabase } from "./client.js"
@@ -55,9 +57,7 @@ export function imageRefFromUrl(url) {
 async function uploadImage(file, bucket) {
   const extension = imageExtension(file.type)
   if (!extension) throw new Error("Unsupported image")
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+  const user = await sessionUser(supabase)
   if (!user) throw new Error("errors.notLoggedIn")
   const path = `${user.id}/${randomId()}.${extension}`
   const { error } = await supabase.storage.from(bucket).upload(path, file, {

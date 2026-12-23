@@ -1,4 +1,5 @@
 import { handleRequest } from "@inglorious/store/async"
+import { sessionUser } from "@inglorious/supabase"
 import { Form, getFieldValue } from "@inglorious/web/form"
 
 import { supabase } from "../../api/client.js"
@@ -72,9 +73,7 @@ export const apply = handleRequest(
   "apply",
   {
     async run({ job_id, full_name, website, phone, motivation }) {
-      const {
-        data: { user },
-      } = await supabase.auth.getUser()
+      const user = await sessionUser(supabase)
       if (!user) throw new Error("errors.notLoggedIn")
       const { error: profileError } = await supabase
         .from("profiles")

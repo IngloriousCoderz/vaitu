@@ -1,4 +1,5 @@
 import { handleRequest } from "@inglorious/store/async"
+import { sessionUser } from "@inglorious/supabase"
 import { cropImage } from "@inglorious/ui/image-cropper"
 import { Form } from "@inglorious/web/form"
 
@@ -81,25 +82,22 @@ export const load = handleRequest(
 )
 
 async function fetchProfile() {
-  const {
-    data: { user },
-    error: userError,
-  } = await supabase.auth.getUser()
-  // The real reason, so a failed fetch isn't read as a dead session.
-  if (userError) throw userError
+  const user = await sessionUser(supabase)
   if (!user) throw new Error("errors.notLoggedIn")
-  const { data: profile, error } = await supabase
-    .from("profiles")
-    .select(
-      "id, full_name, country, website, phone, locale, avatar_url, onboarded_at",
-    )
-    .eq("id", user.id)
-    .single()
+  const [{ data: profile, error }, stats, { data: config }] = await Promise.all(
+    [
+      supabase
+        .from("profiles")
+        .select(
+          "id, full_name, country, website, phone, locale, avatar_url, onboarded_at",
+        )
+        .eq("id", user.id)
+        .single(),
+      fetchProfileStats([user.id]).then((byId) => byId[user.id]),
+      supabase.from("app_config").select("key, value"),
+    ],
+  )
   if (error) throw error
-  const stats = (await fetchProfileStats([user.id]))[user.id]
-  const { data: config } = await supabase
-    .from("app_config")
-    .select("key, value")
   return {
     profile: { ...profile, email: user.email },
     stats: stats ?? {
@@ -118,9 +116,7 @@ export const save = handleRequest(
   "save",
   {
     async run(profile) {
-      const {
-        data: { user },
-      } = await supabase.auth.getUser()
+      const user = await sessionUser(supabase)
       if (!user) throw new Error("errors.notLoggedIn")
       const website = (profile.website ?? "").trim().toLowerCase()
       const { error } = await supabase
@@ -183,9 +179,7 @@ export const avatarSave = handleRequest(
     async run({ rect }) {
       const file = avatarFile
       if (!file || !rect) throw new Error("errors.imageCrop")
-      const {
-        data: { user },
-      } = await supabase.auth.getUser()
+      const user = await sessionUser(supabase)
       if (!user) throw new Error("errors.notLoggedIn")
 
       let blob

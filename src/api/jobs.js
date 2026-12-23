@@ -1,3 +1,5 @@
+import { sessionUser } from "@inglorious/supabase"
+
 import {
   DAY_MS,
   FIRST_INDEX,
@@ -187,9 +189,7 @@ async function fetchMyApplicationStatus(job_id, applicant_id) {
 }
 
 export async function fetchMyJobs() {
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+  const user = await sessionUser(supabase)
   if (!user) return []
   const { data: jobs, error } = await supabase
     .from("jobs")
@@ -384,9 +384,7 @@ function escapeLike(text) {
 
 export async function createJob(payload) {
   const row = prepareJob(payload)
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+  const user = await sessionUser(supabase)
   if (!user) throw new Error("errors.notLoggedIn")
   const { data, error } = await supabase
     .from("jobs")
@@ -400,9 +398,7 @@ export async function createJob(payload) {
 }
 
 export async function fetchJobForEdit(job_id) {
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+  const user = await sessionUser(supabase)
   if (!user) throw new Error("errors.notLoggedIn")
   const { data, error } = await supabase
     .from("jobs")
@@ -475,9 +471,7 @@ export async function fetchMyFeedDefaults() {
     interested_settings: [],
     professions: [],
   }
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+  const user = await sessionUser(supabase)
   if (!user) return none
   const { data, error } = await supabase
     .from("profiles")

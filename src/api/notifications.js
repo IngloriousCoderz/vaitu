@@ -1,11 +1,11 @@
+import { sessionUser } from "@inglorious/supabase"
+
 import { FEED_LIMIT, REQUEST_TIMEOUT_MS } from "../constants/index.js"
 import { fetchApplicants } from "./applications.js"
 import { supabase } from "./client.js"
 
 export async function fetchMyNotifications() {
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+  const user = await sessionUser(supabase)
   if (!user) throw new Error("errors.notLoggedIn")
   const { data, error } = await supabase
     .from("notifications")
@@ -49,9 +49,7 @@ async function fetchPosterNames(job_ids) {
 }
 
 export async function markNotificationRead(id) {
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+  const user = await sessionUser(supabase)
   if (!user) throw new Error("errors.notLoggedIn")
   const { data, error } = await supabase
     .from("notifications")
@@ -66,9 +64,7 @@ export async function markNotificationRead(id) {
 }
 
 export async function markAllNotificationsRead() {
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+  const user = await sessionUser(supabase)
   if (!user) throw new Error("errors.notLoggedIn")
   const { data, error } = await supabase
     .from("notifications")

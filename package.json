@@ -117,7 +117,7 @@
     "@inglorious/i18n": "^2.1.2",
     "@inglorious/motion": "^9.1.0",
     "@inglorious/store": "^12.11.1",
-    "@inglorious/supabase": "^0.22.0",
+    "@inglorious/supabase": "^0.23.0",
     "@inglorious/ui": "^10.1.0",
     "@inglorious/utils": "^5.15.0",
     "@inglorious/web": "^6.43.1",

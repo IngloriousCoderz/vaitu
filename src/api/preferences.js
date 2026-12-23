@@ -1,3 +1,5 @@
+import { sessionUser } from "@inglorious/supabase"
+
 import { REQUEST_TIMEOUT_MS } from "../constants/index.js"
 import { supabase } from "./client.js"
 
@@ -5,9 +7,7 @@ const COLUMNS =
   "interested_settings, professions, favorite_regions, muted_email_types, muted_push_types"
 
 export async function fetchMyPreferences() {
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+  const user = await sessionUser(supabase)
   if (!user) throw new Error("errors.notLoggedIn")
   const { data, error } = await supabase
     .from("profiles")
@@ -24,9 +24,7 @@ export async function fetchMyPreferences() {
  * @param {Object} fields - Any of the columns above.
  */
 export async function savePreferences(fields) {
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+  const user = await sessionUser(supabase)
   if (!user) throw new Error("errors.notLoggedIn")
   const { error } = await supabase
     .from("profiles")
