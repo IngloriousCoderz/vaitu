@@ -249,8 +249,8 @@ importers:
         specifier: ^3.2.0
         version: 3.2.0
       '@inglorious/capacitor':
-        specifier: ^0.8.0
-        version: 0.8.0(@types/node@26.6.12)
+        specifier: ^0.9.1
+        version: 0.9.1(@types/node@26.6.12)
       '@inglorious/eslint-config':
         specifier: ^1.2.2
         version: 1.2.2(@eslint/js@10.0.1(eslint@10.17.0(jiti@2.7.0)))(eslint-plugin-simple-import-sort@14.0.0(eslint@10.17.0(jiti@2.7.0)))(eslint@10.17.0(jiti@2.7.0))
@@ -1486,8 +1486,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@inglorious/capacitor@0.8.0':
-    resolution: {integrity: sha512-62zGozhdTx2Qf42kIrPxOVW6VhBd4IWz+HYouaNvZaT4b+R+hLhc2bhRKzMS/0zay0+j7n7NDf6Tdxy46xLZCQ==}
+  '@inglorious/capacitor@0.9.1':
+    resolution: {integrity: sha512-/ZuZZ1yNG79pl1JZNZbKnRjBXAKeo8wyBNoOZy7i5ggJvBjygWQKrtD75YtcpBkeqQgcWjO+pQK+oPt2jM/OHg==}
     engines: {node: '>= 26'}
     hasBin: true
 
@@ -5770,7 +5770,7 @@ snapshots:
   '@img/sharp-win32-x64@0.35.6':
     optional: true
 
-  '@inglorious/capacitor@0.8.0(@types/node@26.6.12)':
+  '@inglorious/capacitor@0.9.1(@types/node@26.6.12)':
     dependencies:
       '@capacitor/assets': 4.0.0(@types/node@26.6.12)
       '@trapezedev/project': 7.1.13

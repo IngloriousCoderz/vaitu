@@ -1,6 +1,6 @@
 {
   "name": "vaitu",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "type": "module",
   "private": true,
   "description": "Pass on the jobs you can't take, and find the ones you can",
@@ -128,7 +128,7 @@
     "@capacitor/cli": "^9.2.0",
     "@capacitor/ios": "^9.2.0",
     "@changesets/cli": "^3.2.0",
-    "@inglorious/capacitor": "^0.8.0",
+    "@inglorious/capacitor": "^0.9.1",
     "@inglorious/eslint-config": "^1.2.2",
     "@inglorious/vite-plugin-hmr": "^1.1.1",
     "@vite-pwa/assets-generator": "^2.0.0",

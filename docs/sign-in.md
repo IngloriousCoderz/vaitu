@@ -65,10 +65,10 @@ Connecting providers needs manual linking: `supabase/config.toml` turns it on lo
 
 The apps offer passkeys only once they are built with `@capgo/capacitor-passkey`: an older build, running newer code from a live update, leaves them out.
 
-The local stack has passkeys on, with `localhost` as relying party: open the app at `http://localhost:5173`, not at the LAN address, since passkeys need a secure page. In the cloud project, turn passkeys on under Authentication, with `app.vaitu.net` as relying party ID and `https://app.vaitu.net` as origin, plus `android:apk-key-hash:<hash>` for each key that signs the Android app, `<hash>` being its SHA-256 fingerprint in base64url:
+The local stack has passkeys on, with `localhost` as relying party: open the app at `http://localhost:5173`, not at the LAN address, since passkeys need a secure page. In the cloud project, turn passkeys on under Authentication, with `app.vaitu.net` as relying party ID and, as origins, the ones this prints: `https://app.vaitu.net` and an `android:apk-key-hash:` one for each key in `native.android.sha256`, the keys that sign the Android app.
 
 ```bash
-echo C1:0B:…:07 | tr -d : | xxd -r -p | base64 | tr '+/' '-_' | tr -d =
+pnpm exec inglorious-capacitor passkey-origins
 ```
 
 `pnpm mobile:sync` adds `webcredentials` to `public/.well-known/apple-app-site-association` and `get_login_creds` to `assetlinks.json`, which the site serves once deployed.
