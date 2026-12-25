@@ -168,34 +168,34 @@ importers:
     dependencies:
       '@capacitor-firebase/analytics':
         specifier: ^9.0.0
-        version: 9.0.0(@capacitor/core@9.2.0)(firebase@13.5.1)
+        version: 9.0.0(@capacitor/core@9.2.1)(firebase@13.5.1)
       '@capacitor-firebase/messaging':
         specifier: ^9.0.0
-        version: 9.0.0(@capacitor/core@9.2.0)(firebase@13.5.1)
+        version: 9.0.0(@capacitor/core@9.2.1)(firebase@13.5.1)
       '@capacitor/app':
-        specifier: ^9.0.2
-        version: 9.0.2(@capacitor/core@9.2.0)
+        specifier: ^9.0.3
+        version: 9.0.3(@capacitor/core@9.2.1)
       '@capacitor/core':
-        specifier: ^9.2.0
-        version: 9.2.0
+        specifier: ^9.2.1
+        version: 9.2.1
       '@capacitor/preferences':
-        specifier: ^9.0.2
-        version: 9.0.2(@capacitor/core@9.2.0)
+        specifier: ^9.0.3
+        version: 9.0.3(@capacitor/core@9.2.1)
       '@capacitor/share':
-        specifier: ^9.0.2
-        version: 9.0.2(@capacitor/core@9.2.0)
+        specifier: ^9.0.3
+        version: 9.0.3(@capacitor/core@9.2.1)
       '@capawesome/capacitor-live-update':
-        specifier: ^9.0.2
-        version: 9.0.2(@capacitor/core@9.2.0)
+        specifier: ^9.1.0
+        version: 9.1.0(@capacitor/core@9.2.1)
       '@capgo/capacitor-native-biometric':
         specifier: ^9.0.2
-        version: 9.0.2(@capacitor/core@9.2.0)
+        version: 9.0.2(@capacitor/core@9.2.1)
       '@capgo/capacitor-passkey':
         specifier: ^9.0.2
-        version: 9.0.2(@capacitor/core@9.2.0)
+        version: 9.0.2(@capacitor/core@9.2.1)
       '@capgo/capacitor-social-login':
         specifier: ^9.0.3
-        version: 9.0.3(@capacitor/core@9.2.0)
+        version: 9.0.3(@capacitor/core@9.2.1)
       '@iconify-icons/logos':
         specifier: ^2.0.8
         version: 2.0.8
@@ -204,7 +204,7 @@ importers:
         version: 2.0.13
       '@inglorious/firebase':
         specifier: ^1.0.0
-        version: 1.0.0(@capacitor-firebase/analytics@9.0.0(@capacitor/core@9.2.0)(firebase@13.5.1))(@capacitor-firebase/messaging@9.0.0(@capacitor/core@9.2.0)(firebase@13.5.1))(@capacitor/core@9.2.0)(firebase@13.5.1)
+        version: 1.0.0(@capacitor-firebase/analytics@9.0.0(@capacitor/core@9.2.1)(firebase@13.5.1))(@capacitor-firebase/messaging@9.0.0(@capacitor/core@9.2.1)(firebase@13.5.1))(@capacitor/core@9.2.1)(firebase@13.5.1)
       '@inglorious/i18n':
         specifier: ^2.1.2
         version: 2.1.2(typescript@7.1.2)
@@ -237,14 +237,14 @@ importers:
         version: 1.0.6
     devDependencies:
       '@capacitor/android':
-        specifier: ^9.2.0
-        version: 9.2.0(@capacitor/core@9.2.0)
+        specifier: ^9.2.1
+        version: 9.2.1(@capacitor/core@9.2.1)
       '@capacitor/cli':
-        specifier: ^9.2.0
-        version: 9.2.0
+        specifier: ^9.2.1
+        version: 9.2.1
       '@capacitor/ios':
-        specifier: ^9.2.0
-        version: 9.2.0(@capacitor/core@9.2.0)
+        specifier: ^9.2.1
+        version: 9.2.1(@capacitor/core@9.2.1)
       '@changesets/cli':
         specifier: ^3.2.0
         version: 3.2.0
@@ -850,13 +850,13 @@ packages:
       firebase:
         optional: true
 
-  '@capacitor/android@9.2.0':
-    resolution: {integrity: sha512-vhBUIK8FPp2fMJdCUMoaEKw6Rc775360Jvyn8rUaY8HlB+sEdToPu1WHThWjivF4Xne7MkQigsMoQU+cZD+53w==}
+  '@capacitor/android@9.2.1':
+    resolution: {integrity: sha512-6U/jg0N04i8FUIYlUOOp6020K4jQm5d57Vv+cq45bdNlMtQ9EbtXBJ2Jt3N+FKMnujU85z1zvo5OReLCApoXmQ==}
     peerDependencies:
       '@capacitor/core': ^9.2.0
 
-  '@capacitor/app@9.0.2':
-    resolution: {integrity: sha512-uTlqFQC+bEBcTyH04CuxlObCEpM4vckKTsydJmt7jZViKv/+j1unhqIRI85EPB7DBnEDq+mfJBKksvdEEfJMqA==}
+  '@capacitor/app@9.0.3':
+    resolution: {integrity: sha512-Ln9rf8k3gjJFNeSy7jReeytLGnZFM6OGvnl5Vh2UMV6o9pg/8ypHz6/yO5Mo6gfFpAZNhpgT5V+d0YthzJLW8w==}
     peerDependencies:
       '@capacitor/core': '>=9.0.0'
 
@@ -865,31 +865,31 @@ packages:
     engines: {node: '>=20.9.0'}
     hasBin: true
 
-  '@capacitor/cli@9.2.0':
-    resolution: {integrity: sha512-/TOfn66hinspi23kd/7+aVCDsW2R/SJ/J4Dm+sdhLPHx7GFEYePxwf3/BWsDHmIYlKNPbbke7AaZiQDaV5uzag==}
+  '@capacitor/cli@9.2.1':
+    resolution: {integrity: sha512-A/8/TcO5Syp3YIwsAat1/dpyokXT15We46xcNvgSaiEQzAFdkwh/kMIRAIsn2NfKUyDYlXcG+jjyOpKBJQI5hw==}
     engines: {node: '>=24.0.0'}
     hasBin: true
 
-  '@capacitor/core@9.2.0':
-    resolution: {integrity: sha512-9vQsUqeDrHHhfZPcqbgcg2X/0QEy3rzIlt6UxL2ozgSnET3ELJBDxJedMl9bHyfeCrOnEmdYBLDyuGPgEVUiWA==}
+  '@capacitor/core@9.2.1':
+    resolution: {integrity: sha512-yckk7ImcP0zO3Ic9bK1SMx32YN8l86Hkfd69a5jBYtwPjfjjsEWrk37vukJLw/15jrUyKkbSvEZ5IHxbXPO8+w==}
 
-  '@capacitor/ios@9.2.0':
-    resolution: {integrity: sha512-sX3RhBCYgggdPcHUkj/hmR23u47spBHZBOCUWDVKtJiFtLMvFye4aOBqx9rraeRcobfzn35Sr98QobsHA1aHqw==}
+  '@capacitor/ios@9.2.1':
+    resolution: {integrity: sha512-+BuxY5Q/N85J4MRp94SoUx8F9hjwgWWMLatb+x4Bk9ElEAOGTqsYrWTj8NI8nX5MzAYAbBK66+c4Hhce7p7pGg==}
     peerDependencies:
       '@capacitor/core': ^9.2.0
 
-  '@capacitor/preferences@9.0.2':
-    resolution: {integrity: sha512-erygUSk9qOgDEmaKlxPGCtKjbVDnaO+EOBeNJCIycS5ohGKMipMz2pfCqPNQwqFT+DUVMVIZU11nq9t/h+k9pQ==}
+  '@capacitor/preferences@9.0.3':
+    resolution: {integrity: sha512-osnNB4vdpMF8bqiicvm1eZ7Aujhky0yO/XzKtEplluYU7kxRUsVWX8jrQXRuPhjVh3I6OPMaPbRwDtuPbeq7kA==}
     peerDependencies:
       '@capacitor/core': '>=9.0.0'
 
-  '@capacitor/share@9.0.2':
-    resolution: {integrity: sha512-xWbMyQNSSXX+FXGjJJoYClf86xFlVDjl40A6ucjJmK8h55eFwYA7DobuENOO2EGPYQwEHmPoMa/GFT1DlutAwg==}
+  '@capacitor/share@9.0.3':
+    resolution: {integrity: sha512-0vpyFfZob0f0dLu2ZnDkVwBb926eqMPg6hrHM2/fJ32XpVMO90PXJZt6QHOjtmU1c8RjM2hSjzLIMlHBi1n0EA==}
     peerDependencies:
       '@capacitor/core': '>=9.0.0'
 
-  '@capawesome/capacitor-live-update@9.0.2':
-    resolution: {integrity: sha512-CF/ezzF9N70DaRGlQvQazBGf1fwLluuzBXDzmHeTCB1zCX8cWi924+TmCSvFCxnwbJlVLbQ2EEAVc4UysKBK1w==}
+  '@capawesome/capacitor-live-update@9.1.0':
+    resolution: {integrity: sha512-AsUthfuUf+wjCi1k8CzmbP+r7wKLeS1nkckpioKg8t24d/k1NvaUpX/28dPTIPbsm8u8IiQSIe4mHz/rAUeK9w==}
     peerDependencies:
       '@capacitor/core': '>=9.0.0'
       '@capawesome/capacitor-electron': '>=0.2.0'
@@ -5023,25 +5023,25 @@ snapshots:
 
   '@canvas/image-data@1.1.0': {}
 
-  '@capacitor-firebase/analytics@9.0.0(@capacitor/core@9.2.0)(firebase@13.5.1)':
+  '@capacitor-firebase/analytics@9.0.0(@capacitor/core@9.2.1)(firebase@13.5.1)':
     dependencies:
-      '@capacitor/core': 9.2.0
+      '@capacitor/core': 9.2.1
     optionalDependencies:
       firebase: 13.5.1
 
-  '@capacitor-firebase/messaging@9.0.0(@capacitor/core@9.2.0)(firebase@13.5.1)':
+  '@capacitor-firebase/messaging@9.0.0(@capacitor/core@9.2.1)(firebase@13.5.1)':
     dependencies:
-      '@capacitor/core': 9.2.0
+      '@capacitor/core': 9.2.1
     optionalDependencies:
       firebase: 13.5.1
 
-  '@capacitor/android@9.2.0(@capacitor/core@9.2.0)':
+  '@capacitor/android@9.2.1(@capacitor/core@9.2.1)':
     dependencies:
-      '@capacitor/core': 9.2.0
+      '@capacitor/core': 9.2.1
 
-  '@capacitor/app@9.0.2(@capacitor/core@9.2.0)':
+  '@capacitor/app@9.0.3(@capacitor/core@9.2.1)':
     dependencies:
-      '@capacitor/core': 9.2.0
+      '@capacitor/core': 9.2.1
 
   '@capacitor/assets@4.0.0(@types/node@26.6.12)':
     dependencies:
@@ -5062,7 +5062,7 @@ snapshots:
       - encoding
       - supports-color
 
-  '@capacitor/cli@9.2.0':
+  '@capacitor/cli@9.2.1':
     dependencies:
       '@ionic/cli-framework-output': 2.2.8
       '@ionic/utils-subprocess': 3.0.1
@@ -5086,25 +5086,25 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@capacitor/core@9.2.0':
+  '@capacitor/core@9.2.1':
     dependencies:
       tslib: 2.9.1
 
-  '@capacitor/ios@9.2.0(@capacitor/core@9.2.0)':
+  '@capacitor/ios@9.2.1(@capacitor/core@9.2.1)':
     dependencies:
-      '@capacitor/core': 9.2.0
+      '@capacitor/core': 9.2.1
 
-  '@capacitor/preferences@9.0.2(@capacitor/core@9.2.0)':
+  '@capacitor/preferences@9.0.3(@capacitor/core@9.2.1)':
     dependencies:
-      '@capacitor/core': 9.2.0
+      '@capacitor/core': 9.2.1
 
-  '@capacitor/share@9.0.2(@capacitor/core@9.2.0)':
+  '@capacitor/share@9.0.3(@capacitor/core@9.2.1)':
     dependencies:
-      '@capacitor/core': 9.2.0
+      '@capacitor/core': 9.2.1
 
-  '@capawesome/capacitor-live-update@9.0.2(@capacitor/core@9.2.0)':
+  '@capawesome/capacitor-live-update@9.1.0(@capacitor/core@9.2.1)':
     dependencies:
-      '@capacitor/core': 9.2.0
+      '@capacitor/core': 9.2.1
       '@capawesome/electron-live-update': 0.4.1
     transitivePeerDependencies:
       - electron
@@ -5113,17 +5113,17 @@ snapshots:
     dependencies:
       yauzl: 3.4.0
 
-  '@capgo/capacitor-native-biometric@9.0.2(@capacitor/core@9.2.0)':
+  '@capgo/capacitor-native-biometric@9.0.2(@capacitor/core@9.2.1)':
     dependencies:
-      '@capacitor/core': 9.2.0
+      '@capacitor/core': 9.2.1
 
-  '@capgo/capacitor-passkey@9.0.2(@capacitor/core@9.2.0)':
+  '@capgo/capacitor-passkey@9.0.2(@capacitor/core@9.2.1)':
     dependencies:
-      '@capacitor/core': 9.2.0
+      '@capacitor/core': 9.2.1
 
-  '@capgo/capacitor-social-login@9.0.3(@capacitor/core@9.2.0)':
+  '@capgo/capacitor-social-login@9.0.3(@capacitor/core@9.2.1)':
     dependencies:
-      '@capacitor/core': 9.2.0
+      '@capacitor/core': 9.2.1
       tslib: 2.9.1
 
   '@changesets/apply-release-plan@8.2.0':
@@ -5791,13 +5791,13 @@ snapshots:
       eslint-plugin-simple-import-sort: 14.0.0(eslint@10.17.0(jiti@2.7.0))
       globals: 17.15.0
 
-  '@inglorious/firebase@1.0.0(@capacitor-firebase/analytics@9.0.0(@capacitor/core@9.2.0)(firebase@13.5.1))(@capacitor-firebase/messaging@9.0.0(@capacitor/core@9.2.0)(firebase@13.5.1))(@capacitor/core@9.2.0)(firebase@13.5.1)':
+  '@inglorious/firebase@1.0.0(@capacitor-firebase/analytics@9.0.0(@capacitor/core@9.2.1)(firebase@13.5.1))(@capacitor-firebase/messaging@9.0.0(@capacitor/core@9.2.1)(firebase@13.5.1))(@capacitor/core@9.2.1)(firebase@13.5.1)':
     dependencies:
-      '@capacitor/core': 9.2.0
+      '@capacitor/core': 9.2.1
       firebase: 13.5.1
     optionalDependencies:
-      '@capacitor-firebase/analytics': 9.0.0(@capacitor/core@9.2.0)(firebase@13.5.1)
-      '@capacitor-firebase/messaging': 9.0.0(@capacitor/core@9.2.0)(firebase@13.5.1)
+      '@capacitor-firebase/analytics': 9.0.0(@capacitor/core@9.2.1)(firebase@13.5.1)
+      '@capacitor-firebase/messaging': 9.0.0(@capacitor/core@9.2.1)(firebase@13.5.1)
 
   '@inglorious/i18n@2.1.2(typescript@7.1.2)':
     dependencies:
