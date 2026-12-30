@@ -8,7 +8,7 @@ import {
   WEEK_DAYS,
 } from "../../constants/index.js"
 import { detailLabel } from "../../data/job-taxonomy.js"
-import { currentLocale, t } from "../../i18n/index.js"
+import { formatDate, t } from "../../i18n/index.js"
 
 export function monogram(title) {
   const parts = title.split(" ").filter((word) => word && word !== "&")
@@ -52,10 +52,7 @@ export function thumbGradient(hue) {
 }
 
 export function jobSubtitle(job) {
-  const date = new Intl.DateTimeFormat(currentLocale(), {
-    month: "short",
-    day: "2-digit",
-  }).format(new Date(`${job.job_date}T00:00`))
+  const date = formatDate(job.job_date, { month: "short", day: "2-digit" })
   return [job.place, date].filter(Boolean).join(" • ")
 }
 

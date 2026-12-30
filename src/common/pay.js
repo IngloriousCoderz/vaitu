@@ -1,5 +1,5 @@
 import { PERCENT_MAX } from "../constants/index.js"
-import { currentLocale, t } from "../i18n/index.js"
+import { formatNumber, t } from "../i18n/index.js"
 
 /**
  * @typedef {{
@@ -13,11 +13,11 @@ import { currentLocale, t } from "../i18n/index.js"
  */
 
 export function formatAmount(amount, currency) {
-  return new Intl.NumberFormat(currentLocale(), {
+  return formatNumber(amount, {
     style: "currency",
     currency,
     maximumFractionDigits: 0,
-  }).format(amount)
+  })
 }
 
 /**
@@ -46,10 +46,10 @@ export function formatFee(pay) {
   if (pay.fee_kind === "to_agree") return t("pay.toAgree")
   if (pay.fee_kind === "fixed")
     return formatAmount(pay.fee_amount, pay.currency)
-  const percent = new Intl.NumberFormat(currentLocale(), {
+  const percent = formatNumber(pay.fee_amount / PERCENT_MAX, {
     style: "percent",
     maximumFractionDigits: 1,
-  }).format(pay.fee_amount / PERCENT_MAX)
+  })
   return t("pay.feePercentOf", { percent })
 }
 

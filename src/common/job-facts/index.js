@@ -2,7 +2,7 @@ import { Flex } from "@inglorious/ui/flex"
 import { html } from "@inglorious/web"
 
 import { detailLabel } from "../../data/job-taxonomy.js"
-import { currentLocale, t } from "../../i18n/index.js"
+import { formatDate, t } from "../../i18n/index.js"
 import { detailsFor } from "../../views/job-list/job-settings.js"
 import { jobTypeTags } from "../job-card/index.js"
 import { formatFee, formatPay } from "../pay.js"
@@ -70,7 +70,7 @@ function place(job) {
 
 function formatDay(iso) {
   if (!iso) return null
-  return new Date(`${iso}T00:00`).toLocaleDateString(currentLocale(), {
+  return formatDate(iso, {
     weekday: "long",
     day: "numeric",
     month: "long",
@@ -80,7 +80,7 @@ function formatDay(iso) {
 
 function formatInstant(iso) {
   if (!iso) return null
-  return new Date(iso).toLocaleString(currentLocale(), {
+  return formatDate(iso, {
     day: "numeric",
     month: "long",
     hour: "numeric",

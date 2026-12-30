@@ -4,7 +4,7 @@ import { nothing } from "@inglorious/web"
 
 import { ErrorAlert } from "../../common/error-alert/index.js"
 import { Page } from "../../common/page/index.js"
-import { currentLocale, t } from "../../i18n/index.js"
+import { formatDate, t } from "../../i18n/index.js"
 import styles from "./style.module.css"
 
 export const template = {
@@ -39,7 +39,9 @@ export const template = {
       emptyText: t("waysIn.noPasskeys"),
       defaultName: t("waysIn.passkeyName"),
       formatCreated: (date) =>
-        t("waysIn.passkeyCreated", { date: formatDate(date) }),
+        t("waysIn.passkeyCreated", {
+          date: formatDate(date, { dateStyle: "medium" }),
+        }),
       removeLabel: t("waysIn.passkeyRemove"),
       addLabel: t("waysIn.passkeyAdd"),
       addedText: t("waysIn.passkeyAdded"),
@@ -50,10 +52,4 @@ export const template = {
       onRemove: waysIn.onPasskeyRemove,
     })
   },
-}
-
-function formatDate(date) {
-  return new Intl.DateTimeFormat(currentLocale(), {
-    dateStyle: "medium",
-  }).format(date)
 }

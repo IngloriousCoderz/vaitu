@@ -16,7 +16,7 @@ import { when } from "@inglorious/web/directives/when"
 
 import { NO_UNREAD } from "../../constants/index.js"
 import { actorName, notificationTypes } from "../../data/notification-types.js"
-import { currentLocale, t } from "../../i18n/index.js"
+import { formatDate, t } from "../../i18n/index.js"
 import { LoadStatus } from "../load-status/index.js"
 import { Page } from "../page/index.js"
 import styles from "./style.module.css"
@@ -169,12 +169,11 @@ export function feedLine(item) {
 }
 
 function formatStamp(stamp) {
-  const locale = currentLocale()
-  const day = stamp.toLocaleDateString(locale, {
+  const day = formatDate(stamp, {
     day: "numeric",
     month: "short",
   })
-  const time = stamp.toLocaleTimeString(locale, {
+  const time = formatDate(stamp, {
     hour: "2-digit",
     minute: "2-digit",
   })

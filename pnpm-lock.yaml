@@ -206,8 +206,8 @@ importers:
         specifier: ^1.0.0
         version: 1.0.0(@capacitor-firebase/analytics@9.0.0(@capacitor/core@9.2.1)(firebase@13.5.1))(@capacitor-firebase/messaging@9.0.0(@capacitor/core@9.2.1)(firebase@13.5.1))(@capacitor/core@9.2.1)(firebase@13.5.1)
       '@inglorious/i18n':
-        specifier: ^2.1.2
-        version: 2.1.2(typescript@7.1.2)
+        specifier: ^2.2.0
+        version: 2.2.0(typescript@7.1.2)
       '@inglorious/motion':
         specifier: ^9.1.0
         version: 9.1.0(@inglorious/web@6.43.2(@inglorious/store@12.11.1(@inglorious/utils@5.15.0)))
@@ -1525,8 +1525,8 @@ packages:
       '@capacitor-firebase/messaging':
         optional: true
 
-  '@inglorious/i18n@2.1.2':
-    resolution: {integrity: sha512-7s1pEzpI+uN3fG0I7+XPV6uZ+H0wu0t7w0MaxYI0wguM1NdC/MR3860NTlItWAXWhjHKZU4FLvdrM6yiK5rkQA==}
+  '@inglorious/i18n@2.2.0':
+    resolution: {integrity: sha512-DHas0i6VyJ6xkhc/GSBuVWLPmYSBAg0Wiz5VcvzMJcxpsyRj3Oz0EKg2n40jPNwGtBumymEaUz5oVAsUn4gExA==}
     engines: {node: '>= 26'}
 
   '@inglorious/motion@9.1.0':
@@ -5799,7 +5799,7 @@ snapshots:
       '@capacitor-firebase/analytics': 9.0.0(@capacitor/core@9.2.1)(firebase@13.5.1)
       '@capacitor-firebase/messaging': 9.0.0(@capacitor/core@9.2.1)(firebase@13.5.1)
 
-  '@inglorious/i18n@2.1.2(typescript@7.1.2)':
+  '@inglorious/i18n@2.2.0(typescript@7.1.2)':
     dependencies:
       i18next: 27.2.16(typescript@7.1.2)
     transitivePeerDependencies:

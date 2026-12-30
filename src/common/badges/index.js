@@ -2,7 +2,7 @@ import { Chip } from "@inglorious/ui/chip"
 import { Flex } from "@inglorious/ui/flex"
 
 import { TENTHS_PER_STAR } from "../../constants/index.js"
-import { currentLocale, t } from "../../i18n/index.js"
+import { formatNumber, t } from "../../i18n/index.js"
 
 const colors = {
   top_rated: "success",
@@ -18,9 +18,7 @@ export const BADGES = Object.keys(colors)
 
 const thresholds = {
   top_rated: (tiers) => ({
-    stars: (tiers.topRatedMinTenths / TENTHS_PER_STAR).toLocaleString(
-      currentLocale(),
-    ),
+    stars: formatNumber(tiers.topRatedMinTenths / TENTHS_PER_STAR),
     reviews: tiers.topRatedMinReviews,
   }),
   reliable: (tiers) => ({ jobs: tiers.reliableMinJobs }),

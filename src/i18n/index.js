@@ -8,6 +8,8 @@ const {
   languages,
   localized,
   currentLocale,
+  formatDate,
+  formatNumber,
 } = createI18n({
   catalogues: import.meta.glob("./locales/*.json"),
   // fr, ja and ar stay translated, but launch offers only these.
@@ -19,7 +21,16 @@ const {
     api.notify("#preferences:localeSave", locale),
 })
 
-export { currentLocale, languages, localized, ready, t, trans }
+export {
+  currentLocale,
+  formatDate,
+  formatNumber,
+  languages,
+  localized,
+  ready,
+  t,
+  trans,
+}
 
 export const I18n = [
   BaseI18n,
