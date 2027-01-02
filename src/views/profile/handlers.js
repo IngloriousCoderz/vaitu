@@ -225,6 +225,33 @@ export const avatarSave = handleRequest(
   },
 )
 
+export const avatarRemove = handleRequest(
+  "avatarRemove",
+  {
+    async run() {
+      const user = await sessionUser(supabase)
+      if (!user) throw new Error("errors.notLoggedIn")
+      const { error } = await supabase
+        .from("profiles")
+        .update({ avatar_url: null })
+        .eq("id", user.id)
+      if (error) throw error
+    },
+    success(entity) {
+      const previous = imageRefFromUrl(entity.profile?.avatar_url)
+      entity.profile = { ...entity.profile, avatar_url: null }
+      if (previous) {
+        void deleteImage(previous.path, previous.bucket).catch(() => {})
+      }
+    },
+  },
+  {
+    status: "avatarStatus",
+    error: "avatarError",
+    toError: (error) => errorKey(error, "errors.saveProfile"),
+  },
+)
+
 export function accountDeactivateAsk(entity) {
   entity.isConfirmingDeactivate = true
   entity.deactivateError = null

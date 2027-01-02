@@ -442,6 +442,7 @@
     "wins": "Remportés",
     "edit": "Modifier le profil",
     "changePhoto": "Changer la photo",
+    "removePhoto": "Retirer la photo",
     "cropTitle": "Recadrer la photo de profil",
     "cropHint": "Faites glisser le cadre pour le déplacer. Tirez un coin pour le redimensionner, ou pincez pour le mettre à l'échelle.",
     "cropApply": "Utiliser la photo",

@@ -7,7 +7,7 @@ import {
   json,
   serve,
   upstreamError,
-} from "npm:@inglorious/supabase@^0.24.1/edge"
+} from "npm:@inglorious/supabase@^0.25.0/edge"
 
 import { alertProviderLimit, alertVoiceBudget } from "../_shared/alerts.ts"
 import { admin } from "../_shared/supabase.ts"

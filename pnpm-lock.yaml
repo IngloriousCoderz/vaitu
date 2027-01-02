@@ -210,22 +210,22 @@ importers:
         version: 2.2.0(typescript@7.1.2)
       '@inglorious/motion':
         specifier: ^9.1.0
-        version: 9.1.0(@inglorious/web@6.45.1(@inglorious/store@12.11.2(@inglorious/utils@5.16.0)))
+        version: 9.1.0(@inglorious/web@6.46.0(@inglorious/store@12.11.2(@inglorious/utils@5.16.0)))
       '@inglorious/store':
         specifier: ^12.11.2
         version: 12.11.2(@inglorious/utils@5.16.0)
       '@inglorious/supabase':
-        specifier: ^0.24.1
-        version: 0.24.1(@supabase/supabase-js@2.121.0(@opentelemetry/api@1.10.0))
+        specifier: ^0.25.0
+        version: 0.25.0(@supabase/supabase-js@2.121.0(@opentelemetry/api@1.10.0))
       '@inglorious/ui':
-        specifier: ^10.4.0
-        version: 10.4.0(@inglorious/store@12.11.2(@inglorious/utils@5.16.0))(@inglorious/utils@5.16.0)(@inglorious/web@6.45.1(@inglorious/store@12.11.2(@inglorious/utils@5.16.0)))
+        specifier: ^10.5.1
+        version: 10.5.1(@inglorious/store@12.11.2(@inglorious/utils@5.16.0))(@inglorious/utils@5.16.0)(@inglorious/web@6.46.0(@inglorious/store@12.11.2(@inglorious/utils@5.16.0)))
       '@inglorious/utils':
         specifier: ^5.16.0
         version: 5.16.0
       '@inglorious/web':
-        specifier: ^6.45.1
-        version: 6.45.1(@inglorious/store@12.11.2(@inglorious/utils@5.16.0))
+        specifier: ^6.46.0
+        version: 6.46.0(@inglorious/store@12.11.2(@inglorious/utils@5.16.0))
       '@supabase/supabase-js':
         specifier: ^2.121.0
         version: 2.121.0(@opentelemetry/api@1.10.0)
@@ -1541,20 +1541,20 @@ packages:
     peerDependencies:
       '@inglorious/utils': ^5.15.1
 
-  '@inglorious/supabase@0.24.1':
-    resolution: {integrity: sha512-jiw4m/0mldw7jG4zMVoXjlOpRffKefHMYOzp5Cq0V2cTT5jEcsu5eyidFmwvadLQS3LlJ1EhH/yIp8fNsYK2cg==}
+  '@inglorious/supabase@0.25.0':
+    resolution: {integrity: sha512-LAfch7gMoSsKestdq2u2414KAmaZJwT9GuejTd58GdxQTpShBarggZbC6H4HUiocMiQPEjsQ3jIshUNxqWLogw==}
     engines: {node: '>= 26'}
     hasBin: true
     peerDependencies:
       '@supabase/supabase-js': ^2.121.0
 
-  '@inglorious/ui@10.4.0':
-    resolution: {integrity: sha512-cxE0s+hf9rNtMFB6LbYkQGC1cRAh8656dF7sjTsKvIMNUamVshdARgi9c4K/1QAruPLoZ0SYoxEaSTv85NpqlQ==}
+  '@inglorious/ui@10.5.1':
+    resolution: {integrity: sha512-Jy/p4jj4ba2w3YMk3QnuTQqVnNiwrcb6AExmYljsWV//ZJENg0q8NVdNqV1EUqEX7EHCEeRkTB9bML5FQhaFrg==}
     engines: {node: '>= 26'}
     peerDependencies:
       '@inglorious/store': ^12.11.2
       '@inglorious/utils': ^5.16.0
-      '@inglorious/web': ^6.45.1
+      '@inglorious/web': ^6.46.0
 
   '@inglorious/utils@5.16.0':
     resolution: {integrity: sha512-L8LwM95vnRJ+yUwtXtnnvQ9d+zGr1aWS2zk64t5a2Rvf0x29Cjvyu0cV+icpgzaJF9ZdrrH2rcfTrJKPPSv8Aw==}
@@ -1566,8 +1566,8 @@ packages:
     peerDependencies:
       vite: ^7.1.3 || ^8.0.0
 
-  '@inglorious/web@6.45.1':
-    resolution: {integrity: sha512-2xu9+7H8ZvKDmRlfP9oe3tbxpjygejnscwQC0Q+z+vk4T6MdbJLkLMwtNaytajn3VHtQQume+kMLp/QTBhH5Jw==}
+  '@inglorious/web@6.46.0':
+    resolution: {integrity: sha512-GufSax3N63UwRWm7+Duh7/zdyzDxcbtroh2afIBe0B5yb5pf7FM9y1cklJbs6ffKVKjkPfc9STFj9T2nUp4bvw==}
     engines: {node: '>= 26'}
     peerDependencies:
       '@inglorious/store': ^12.11.2
@@ -5805,25 +5805,25 @@ snapshots:
     transitivePeerDependencies:
       - typescript
 
-  '@inglorious/motion@9.1.0(@inglorious/web@6.45.1(@inglorious/store@12.11.2(@inglorious/utils@5.16.0)))':
+  '@inglorious/motion@9.1.0(@inglorious/web@6.46.0(@inglorious/store@12.11.2(@inglorious/utils@5.16.0)))':
     dependencies:
-      '@inglorious/web': 6.45.1(@inglorious/store@12.11.2(@inglorious/utils@5.16.0))
+      '@inglorious/web': 6.46.0(@inglorious/store@12.11.2(@inglorious/utils@5.16.0))
 
   '@inglorious/store@12.11.2(@inglorious/utils@5.16.0)':
     dependencies:
       '@inglorious/utils': 5.16.0
       mutative: 2.0.2
 
-  '@inglorious/supabase@0.24.1(@supabase/supabase-js@2.121.0(@opentelemetry/api@1.10.0))':
+  '@inglorious/supabase@0.25.0(@supabase/supabase-js@2.121.0(@opentelemetry/api@1.10.0))':
     dependencies:
       '@supabase/supabase-js': 2.121.0(@opentelemetry/api@1.10.0)
       fflate: 0.8.4
 
-  '@inglorious/ui@10.4.0(@inglorious/store@12.11.2(@inglorious/utils@5.16.0))(@inglorious/utils@5.16.0)(@inglorious/web@6.45.1(@inglorious/store@12.11.2(@inglorious/utils@5.16.0)))':
+  '@inglorious/ui@10.5.1(@inglorious/store@12.11.2(@inglorious/utils@5.16.0))(@inglorious/utils@5.16.0)(@inglorious/web@6.46.0(@inglorious/store@12.11.2(@inglorious/utils@5.16.0)))':
     dependencies:
       '@inglorious/store': 12.11.2(@inglorious/utils@5.16.0)
       '@inglorious/utils': 5.16.0
-      '@inglorious/web': 6.45.1(@inglorious/store@12.11.2(@inglorious/utils@5.16.0))
+      '@inglorious/web': 6.46.0(@inglorious/store@12.11.2(@inglorious/utils@5.16.0))
 
   '@inglorious/utils@5.16.0': {}
 
@@ -5833,7 +5833,7 @@ snapshots:
       magic-string: 1.5.2
       vite: 8.4.5(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)
 
-  '@inglorious/web@6.45.1(@inglorious/store@12.11.2(@inglorious/utils@5.16.0))':
+  '@inglorious/web@6.46.0(@inglorious/store@12.11.2(@inglorious/utils@5.16.0))':
     dependencies:
       '@inglorious/store': 12.11.2(@inglorious/utils@5.16.0)
       '@inglorious/utils': 5.16.0

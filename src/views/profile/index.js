@@ -17,6 +17,7 @@ const {
   accountDelete,
   logout,
   avatarSave,
+  avatarRemove,
   ...syncHandlers
 } = handlers
 
@@ -29,6 +30,7 @@ export const Profile = {
   ...accountDelete,
   ...logout,
   ...avatarSave,
+  ...avatarRemove,
   ...template,
 
   sessionStart(entity, _, api) {
@@ -79,6 +81,7 @@ export const Profile = {
         onSave: () => api.notify(`#${id}:save`, { ...entity.values }),
         onEdit: () => api.notify(`#${id}:editStart`),
         onPhoto: (file) => api.notify(`#${id}:avatarCropOpen`, file),
+        onPhotoRemove: () => api.notify(`#${id}:avatarRemove`),
         onPhotoCropCancel: () => api.notify(`#${id}:avatarCropCancel`),
         onPhotoCropApply: (rect) => api.notify(`#${id}:avatarSave`, { rect }),
         onLogout: () => api.notify(`#${id}:logout`),

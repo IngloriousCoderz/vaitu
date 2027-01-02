@@ -40,6 +40,7 @@ export const template = {
       onSave,
       onEdit,
       onPhoto,
+      onPhotoRemove,
       onPhotoCropCancel,
       onPhotoCropApply,
       onLogout,
@@ -82,6 +83,9 @@ export const template = {
                     name: profile.full_name,
                     src: profile.avatar_url,
                     size: "2xl",
+                    onRemove: onPhotoRemove,
+                    removeLabel: t("profile.removePhoto"),
+                    isRemoveDisabled: entity.avatarStatus === "loading",
                   }),
                   Button.render({
                     children:

@@ -434,6 +434,7 @@
     "wins": "Wins",
     "edit": "Edit profile",
     "changePhoto": "Change photo",
+    "removePhoto": "Remove photo",
     "cropTitle": "Crop profile photo",
     "cropHint": "Drag the frame to move it. Pull a corner to resize it, or pinch to scale it.",
     "cropApply": "Use photo",
