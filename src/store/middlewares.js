@@ -1,17 +1,17 @@
 import { createDevtools } from "@inglorious/store/client/devtools"
-import { withTransitions } from "@inglorious/ui/view-transitions"
+import { towardsTab, withTransitions } from "@inglorious/ui/view-transitions"
 
 import { WIDE_QUERY } from "../constants/index.js"
 
-// Tab bar order: a tab switch slides towards the tab that was tapped.
-const TAB_POSITIONS = {
-  jobList: 0,
-  applicationList: 1,
-  applicationDetail: 1,
-  myJobs: 2,
-  notifications: 3,
-  profile: 4,
-}
+// The pages of each tab, in the order of the tab bar.
+const TABS = [
+  "jobList",
+  ["applicationList", "applicationDetail"],
+  "myJobs",
+  "notifications",
+  "profile",
+]
+const TAB_ROUTES = new Set(TABS.flat())
 
 const SLIDING_ROUTES = new Set([
   "jobDetail",
@@ -22,9 +22,11 @@ const SLIDING_ROUTES = new Set([
 ])
 
 function isTabSwitch({ from, to }) {
-  const fromTab = TAB_POSITIONS[from.route]
-  const toTab = TAB_POSITIONS[to.route]
-  return fromTab != null && toTab != null && fromTab !== toTab
+  return (
+    from.route !== to.route &&
+    TAB_ROUTES.has(from.route) &&
+    TAB_ROUTES.has(to.route)
+  )
 }
 
 export const middlewares = [
@@ -36,13 +38,7 @@ export const middlewares = [
       (isTabSwitch(navigation) ||
         SLIDING_ROUTES.has(navigation.from.route) ||
         SLIDING_ROUTES.has(navigation.to.route)),
-    direction: (navigation) => {
-      if (!isTabSwitch(navigation)) return navigation.type
-      const { from, to } = navigation
-      return TAB_POSITIONS[to.route] > TAB_POSITIONS[from.route]
-        ? "forward"
-        : "back"
-    },
+    direction: towardsTab(TABS),
   }),
 ]
 

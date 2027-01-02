@@ -8,7 +8,7 @@ import {
   revokeAppleTokens,
   saveAppleToken,
   serve,
-} from "npm:@inglorious/supabase@^0.20.0/edge"
+} from "npm:@inglorious/supabase@^0.24.1/edge"
 
 import { admin } from "../_shared/supabase.ts"
 

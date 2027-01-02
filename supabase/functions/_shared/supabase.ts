@@ -1,4 +1,4 @@
-import { env } from "npm:@inglorious/supabase@^0.20.0/edge"
+import { env } from "npm:@inglorious/supabase@^0.24.1/edge"
 import { createClient } from "npm:@supabase/supabase-js@2"
 
 export function admin() {
