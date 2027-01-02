@@ -5,7 +5,7 @@
   "private": true,
   "description": "Pass on the jobs you can't take, and find the ones you can",
   "author": "Matteo Antony Mistretta <antony.mistretta@gmail.com> (https://ingloriouscoderz.it)",
-  "license": "MIT",
+  "license": "UNLICENSED",
   "scripts": {
     "format": "prettier --write .",
     "lint": "eslint . --fix",
