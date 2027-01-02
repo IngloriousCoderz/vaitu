@@ -1,4 +1,4 @@
-import { env } from "npm:@inglorious/supabase@^0.25.0/edge"
+import { env } from "npm:@inglorious/supabase@^0.25.2/edge"
 
 import { sendEmail } from "./email.ts"
 import {

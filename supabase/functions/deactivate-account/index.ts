@@ -6,7 +6,7 @@ import {
   env,
   json,
   serve,
-} from "npm:@inglorious/supabase@^0.25.0/edge"
+} from "npm:@inglorious/supabase@^0.25.2/edge"
 
 import { sendEmail } from "../_shared/email.ts"
 import { sha256Hex } from "../_shared/erasure.ts"

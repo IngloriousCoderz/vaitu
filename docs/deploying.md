@@ -33,10 +33,8 @@ as secrets.
 
 Vaitu is live, so a schema change must leave the data in place: a new file in
 `supabase/migrations/`, which `supabase db push` applies on its own, or a
-[small change](#small-schema-changes). The free tier
-has no automatic backups, so take one first:
-`supabase db dump --linked --data-only -f backup.sql`. It holds personal data, so
-keep it out of the repository.
+[small change](#small-schema-changes). Take a
+[backup](#backups) first.
 
 Check what is actually live:
 
@@ -67,6 +65,41 @@ alter table public.jobs add constraint jobs_setting_check
 That is the statement for adding a setting; the first line is for a constraint
 that already exists. `supabase db diff --linked` then shows whether production
 matches the migrations. Data stays in place, unless the change itself removes it.
+
+### Backups
+
+The free tier has no automatic backups, so take one every week and before each
+schema change:
+
+```bash
+pnpm backup ~/Backups/vaitu --keep 14
+```
+
+It saves the data, accounts included, and the files of the `avatars`,
+`job-images` and `job-ics` buckets in a new folder, then deletes the copies
+beyond the latest 14. `live-updates` stays out: a release fills it again. It
+needs Docker and the Supabase CLI signed in. A copy holds people's data: keep it
+in a private place, never in a repository, which the command refuses.
+
+To prove that a copy works, load it into the local stack:
+
+```bash
+pnpm backup:restore ~/Backups/vaitu/<copy> --yes
+```
+
+⚠️ It replaces all the local data. It checks every table and file, and writes
+the date and outcome in `restore-log.md`, next to the copies. The restored copy
+has its cron jobs off and can't wake `push-notify`, so it doesn't write to real
+people by itself. If the local Supabase lacks a table of the copy, it is older
+than production: `supabase link`, `supabase stop` and `supabase start` update it.
+
+When done, `supabase stop --no-backup` and `supabase start` delete the copy from
+the local stack, files included, and bring the seeds back.
+
+A copy has no Vault values, function secrets or Auth settings: on a new project,
+`pnpm vault:push`, `pnpm secrets:push`, `pnpm emails:push` and the
+[dashboard settings](#dashboard-settings-that-no-migration-can-set) bring them
+back.
 
 ### Starting over
 

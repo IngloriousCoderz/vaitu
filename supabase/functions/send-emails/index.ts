@@ -7,7 +7,7 @@ import {
   env,
   json,
   serve,
-} from "npm:@inglorious/supabase@^0.25.0/edge"
+} from "npm:@inglorious/supabase@^0.25.2/edge"
 
 import { alertProviderLimit } from "../_shared/alerts.ts"
 import { sendEmails } from "../_shared/email.ts"
